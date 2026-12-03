@@ -520,7 +520,7 @@ bool xmlConfigLoader::saveLangFile()
 	_errorMessage = "";
 	tinyxml2::XMLDocument doc;
 
-	std::string langFileEng = (_appConfig->_appLocation + "/Lang/english.xml");
+	std::string langFileEng = (_appConfig->_appLocation + "/lang/english.xml");
 	doc.LoadFile(langFileEng.c_str());
 
 	auto root = doc.FirstChildElement("Language");

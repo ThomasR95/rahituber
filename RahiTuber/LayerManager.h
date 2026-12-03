@@ -873,7 +873,7 @@ private:
 	std::vector<std::string> _hoveredLayers;
 
 	std::map<std::string, LayerManager::CropInfo> _croppedImages;
-	bool _storePreCropPivot = false;
+	bool _storePreCropPivot = true;
 
 	void AppendStateToOrder(StatesInfo* state)
 	{

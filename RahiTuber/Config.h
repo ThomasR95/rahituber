@@ -15,6 +15,8 @@
 
 #include "defines.h"
 
+#include "language.h"
+
 #include "TextureManager.h"
 
 #include <fstream>
@@ -558,7 +560,7 @@ inline bool AddResetButton(const char* id, T& value, T resetValue, AppConfig* ap
 		cursorPos->x += btnIndent;
 	}
 
-	ToolTip("Reset this value", &appConfig->_hoverTimer);
+	ToolTip(LangCStr("lm.ResetTT"), &appConfig->_hoverTimer);
 
 	curPos.x += btnIndent;
 

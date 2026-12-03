@@ -5,6 +5,8 @@
 #include <sstream>
 
 #include "defines.h"
+
+#include "language.h"
 #include "Shaders.h"
 
 #include "EffectManager.h"
@@ -606,7 +608,7 @@ void LayerManager::DrawOldLayerSetUI()
 		ImGui::TableNextColumn();
 
 		ImGui::AlignTextToFramePadding();
-		ImGui::Text("Layer Set:");
+		ImGui::Text((LangStr("lm.LayerSet")+":").c_str());
 
 		ImGui::TableNextColumn();
 
@@ -634,16 +636,16 @@ void LayerManager::DrawOldLayerSetUI()
 			UpdateWindowTitle();
 
 		}
-		ToolTip("Enter the name of a layer set to load.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.LayerSetTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 
 		_loadXMLOpen = ImGui::Button("...", { 30 * uiScale,ImGui::GetFrameHeight() });
-		ToolTip("Browse for a layer set (.xml) file.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.MenuOpenTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 
-		_saveXMLOpen = ImGui::Button(_loadedXMLExists ? "Overwrite" : "Save", { uiScale * 80 , ImGui::GetFrameHeight() }) && !_loadedXMLRelPath.empty();
+		_saveXMLOpen = ImGui::Button(_loadedXMLExists ? LangCStr("common.Overwrite") : LangCStr("common.Save"), { uiScale * 80 , ImGui::GetFrameHeight() }) && !_loadedXMLRelPath.empty();
 		if (_saveXMLOpen)
 		{
 			_fullLoadedXMLPath = fs::absolute(_loadedXMLAbsDirectory).append(_layerSetName).replace_extension(".xml").string();
@@ -651,17 +653,17 @@ void LayerManager::DrawOldLayerSetUI()
 			_loadedXMLRelDirectory = proximateXMLPath.parent_path().string();
 			_loadedXMLRelPath = proximateXMLPath.replace_extension("").string();
 		}
-		ToolTip("Save the current layer set.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.MenuSaveTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 
 		if (_loadedXMLExists)
 		{
 			ImGui::PushID("loadXMLBtn"); {
-				_reloadXMLOpen = ImGui::Button("Load", { uiScale * 80 , ImGui::GetFrameHeight() });
+				_reloadXMLOpen = ImGui::Button(LangCStr("common.Load"), { uiScale * 80 , ImGui::GetFrameHeight() });
 			}ImGui::PopID();
 		}
-		ToolTip("Load the specified layer set.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.MenuLoadTT"), &_appConfig->_hoverTimer);
 		ImGui::EndTable();
 	}
 
@@ -670,20 +672,20 @@ void LayerManager::DrawOldLayerSetUI()
 	{
 		ImGui::TableNextColumn();
 
-		_newLayerOpen = ImGui::Button("Add Layer", { -1, ImGui::GetFrameHeight() });
-		ToolTip("Adds a new layer to the list.", &_appConfig->_hoverTimer);
+		_newLayerOpen = ImGui::Button(LangCStr("lm.NewLayer"), { -1, ImGui::GetFrameHeight() });
+		ToolTip(LangCStr("lm.NewLayerTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
-		_newFolderOpen = ImGui::Button("Add Folder", { -1, ImGui::GetFrameHeight() });
-		ToolTip("Adds a new layer to the list.", &_appConfig->_hoverTimer);
+		_newFolderOpen = ImGui::Button(LangCStr("lm.NewFolder"), { -1, ImGui::GetFrameHeight() });
+		ToolTip(LangCStr("lm.NewFolderTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
-		_clearLayersOpen = ImGui::Button("Remove All", { -1, ImGui::GetFrameHeight() });
-		ToolTip("Removes all layers from the list.", &_appConfig->_hoverTimer);
+		_clearLayersOpen = ImGui::Button(LangCStr("lm.RemoveLayers"), { -1, ImGui::GetFrameHeight() });
+		ToolTip(LangCStr("lm.RemoveLayersTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
-		_editStatesOpen = ImGui::Button("States", { -1, ImGui::GetFrameHeight() });
-		ToolTip("Opens the States setup menu.", &_appConfig->_hoverTimer);
+		_editStatesOpen = ImGui::Button(LangCStr("lm.States"), { -1, ImGui::GetFrameHeight() });
+		ToolTip(LangCStr("lm.EditStatesTT"), &_appConfig->_hoverTimer);
 
 		ImGui::EndTable();
 	}
@@ -760,14 +762,14 @@ void LayerManager::DoMenuBarLogic()
 	fs::path appFolder = fs::absolute(_appConfig->_appLocation);
 
 	ImGui::PushID("newXMLBtn"); {
-		static imgui_ext::file_browser_modal newFolderSelect("New Layer Set");
+		static imgui_ext::file_browser_modal newFolderSelect((LangStr("common.New") + " " + LangStr("lm.LayerSet")).c_str());
 		newFolderSelect._acceptedExt = { ".xml" };
 		//_newXMLOpen = ImGui::Button("New", { -1, ImGui::GetFrameHeight() });
 
 		bool showOpenWindow = _newXMLOpen;
 
-		switch (ConfirmModal("Start new Layer Set", &_newXMLOpen, _newXMLOpen,
-			"This will start a new layer set, discarding any unsaved changes.\nContinue?"))
+		switch (ConfirmModal(LangCStr("lm.ConfirmNew1"), &_newXMLOpen, _newXMLOpen,
+			LangCStr("lm.ConfirmNew2")))
 		{
 		case -1:
 		case 0:
@@ -777,7 +779,6 @@ void LayerManager::DoMenuBarLogic()
 			showOpenWindow = true;
 			break;
 		}
-
 
 		if (showOpenWindow)
 			newFolderSelect.SetStartingDir(appFolder);
@@ -812,7 +813,7 @@ void LayerManager::DoMenuBarLogic()
 	//////////////////////////////// OPEN ///////////////////////////////////
 
 	ImGui::PushID("openXMLBtn"); {
-		static imgui_ext::file_browser_modal fileBrowserXML("Load Layer Set", &_mergingLayerSet);
+		static imgui_ext::file_browser_modal fileBrowserXML((LangStr("common.Load") + " " + LangStr("lm.LayerSet")).c_str(), &_mergingLayerSet);
 		fileBrowserXML._acceptedExt = { ".xml" };
 		//_loadXMLOpen = ImGui::Button("Open", { -1, ImGui::GetFrameHeight() });
 		if (_loadXMLOpen)
@@ -843,61 +844,59 @@ void LayerManager::DoMenuBarLogic()
 
 	//////////////////////////////// SAVE ///////////////////////////////////
 
-	static imgui_ext::file_browser_modal folderSelect("Save Layer Set", nullptr, &_saveLayersPortable, &_optimisePortable);
+	static imgui_ext::file_browser_modal folderSelect((LangStr("common.Save") + " " + LangStr("lm.LayerSet")).c_str(), nullptr, &_saveLayersPortable, &_optimisePortable);
 	folderSelect._acceptedExt = { ".xml" };
 
 	if (_makePortableOpen)
 	{
-		ImGui::OpenPopup("Model Options");
+		ImGui::OpenPopup(LangCStr("lm.MenuModel"));
 		//_makePortableOpen = false;
 		//_saveLayersPortable = false;
 		//_copyImagesPortable = false;
 	}
 
-	if (ImGui::BeginPopupModal("Model Options"))
+	if (ImGui::BeginPopupModal(LangCStr("lm.MenuModel")))
 	{
 
 		ImGui::SetWindowSize({ 400 * _appConfig->scalingFactor, -1.f });
 
-		ImGui::SeparatorText("Make Portable");
+		ImGui::SeparatorText(LangCStr("model.MakePortable"));
 
-		std::string dirName = _appConfig->_savePortableRelativeToXML ? "" : " in RahiTuber's directory";
-		std::string dirName2 = _appConfig->_savePortableRelativeToXML ? " the XML's location" : " RahiTuber's directory";
+		std::string dirName = _appConfig->_savePortableRelativeToXML ? "" : LangCStr("model.RahiTuberDir1");
+		std::string dirName2 = _appConfig->_savePortableRelativeToXML ? LangCStr("model.XMLDir") : LangCStr("model.RahiTuberDir2");
 
 
 		if(_appConfig->_savePortableRelativeToXML)
-			ImGui::TextWrapped("This function creates a version of your layer set where all file paths are relative to the location of the Layer Set XML file.\n\n\
-This works best when all your sprite images are located in a subfolder of the XML's directory.\nAs long as the XML stays in the same position relative to the images, it can be saved anywhere.\n\nWould you like to copy the images to a folder alongside your new XML?");
+			ImGui::TextWrapped(LangCStr("model.PortableTip1"));
 		else
-			ImGui::TextWrapped("This function creates a version of your layer set where all file paths are relative to the location of RahiTuber.\n\n\
-This works best when all your sprite images are located in a subfolder of RahiTuber's directory.\n\nCopy them there now?");
+			ImGui::TextWrapped(LangCStr("model.PortableTip2"));
 
-		if (ImGui::Button("Copy files and create portable XML", { -1, ImGui::GetFrameHeight() }))
+		if (ImGui::Button(LangCStr("model.PortableCopy"), { -1, ImGui::GetFrameHeight() }))
 		{
 			_saveAsXMLOpen = true;
 			_saveLayersPortable = true;
 			_copyImagesPortable = true;
 			ImGui::CloseCurrentPopup();
 		}
-		ToolTip(("You will be prompted to save a new XML\nfile"+dirName+".\nA folder will be created next to it with the\nsame name, and your sprites copied there.").c_str(), &_appConfig->_hoverTimer);
+		ToolTip((LangStr("model.PortableTT1") +dirName+ LangCStr("model.PortableTT2a")).c_str(), &_appConfig->_hoverTimer);
 
-		if (LesserButton("Create portable XML only", { -1, ImGui::GetFrameHeight() }))
+		if (LesserButton(LangCStr("model.PortableOnly"), { -1, ImGui::GetFrameHeight() }))
 		{
 			_saveAsXMLOpen = true;
 			_saveLayersPortable = true;
 			_copyImagesPortable = false;
 			ImGui::CloseCurrentPopup();
 		}
-		ToolTip(("You will be prompted to save a new XML\nfile" + dirName + ". \nThe original sprite image locations will still be used,\nso this may yield awkward results if they are not already in a \nsubfolder of" + dirName2 + ".").c_str(), & _appConfig->_hoverTimer);
+		ToolTip((LangStr("model.PortableTT1") + dirName + LangCStr("model.PortableTT2b") + dirName2 + ".").c_str(), & _appConfig->_hoverTimer);
 
-		ImGui::SeparatorText("Optimised Portable");
+		ImGui::SeparatorText(LangCStr("model.OptPortable"));
 
-		ImGui::TextWrapped("This function creates a portable copy of your sprites and layer set, and automatically crops the transparency away.");
+		ImGui::TextWrapped(LangCStr("model.OptPortableTip"));
 
-		ImGui::Checkbox("Store old pivots to keep physics consistent", &_storePreCropPivot);
-		ToolTip("With this enabled, each sprite will store its old pivot so that\nold physics settings continue to work.\nThis is not needed if you're optimising before setting up physics.", &_appConfig->_hoverTimer);
+		ImGui::Checkbox(LangCStr("model.StorePivots"), &_storePreCropPivot);
+		ToolTip(LangCStr("model.StorePivotsTT"), &_appConfig->_hoverTimer);
 
-		if (ImGui::Button("Optimise", { -1, ImGui::GetFrameHeight() }))
+		if (ImGui::Button(LangCStr("model.Optimise"), { -1, ImGui::GetFrameHeight() }))
 		{
 			_saveAsXMLOpen = true;
 			_saveLayersPortable = true;
@@ -907,14 +906,14 @@ This works best when all your sprite images are located in a subfolder of RahiTu
 
 		ImGui::SeparatorText("");
 
-		if (LesserButton("Cancel", { -1, ImGui::GetFrameHeight() }))
+		if (LesserButton(LangCStr("common.Cancel"), {-1, ImGui::GetFrameHeight()}))
 		{
 			_saveLayersPortable = false;
 			_optimisePortable = false;
 			_copyImagesPortable = false;
 			ImGui::CloseCurrentPopup();
 		}
-		ToolTip("Cancels the popup and leaves your files unchanged.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("model.CancelTT"), &_appConfig->_hoverTimer);
 
 
 		ImGui::EndPopup();
@@ -966,8 +965,8 @@ This works best when all your sprite images are located in a subfolder of RahiTu
 
 	//////////////////////////////// RELOAD ///////////////////////////////////
 
-	if (ConfirmModal("Reload Layer Set", &_reloadXMLOpen, _reloadXMLOpen,
-		"This will reload the current layer set, discarding any unsaved changes. Continue?") == 1)
+	if (ConfirmModal( LangStr("common.Reload") + " " + LangStr("lm.LayerSet"), &_reloadXMLOpen, _reloadXMLOpen,
+		LangStr("lm.ConfirmReload")) == 1)
 	{
 		_reloadXMLOpen = false;
 		if (_loadedXMLExists)
@@ -990,7 +989,7 @@ This works best when all your sprite images are located in a subfolder of RahiTu
 		_newFolderOpen = false;
 	}
 
-	if(ConfirmModal("Remove All Layers", &_clearLayersOpen, _clearLayersOpen) == 1)
+	if(ConfirmModal(LangCStr("lm.RemoveLayers"), &_clearLayersOpen, _clearLayersOpen, LangStr("lm.RemoveLayersTT")) == 1)
 	{
 		_layers.clear();
 		_clearLayersOpen = false;
@@ -1002,7 +1001,7 @@ This works best when all your sprite images are located in a subfolder of RahiTu
 		_editStatesOpen = false;
 	}
 
-	if (ConfirmModal("Remove All States", &_clearStatesOpen, _clearStatesOpen) == 1)
+	if (ConfirmModal(LangCStr("lm.RemoveStates"), &_clearStatesOpen, _clearStatesOpen, LangStr("lm.RemoveStatesTT")) == 1)
 	{
 		ResetStates();
 		_states.clear();
@@ -1020,22 +1019,22 @@ void LayerManager::DrawButtonsLayerSetUI()
 	{
 		ImGui::TableNextColumn();
 		_newXMLOpen = ImGui::ImageButton("##newFile", *_newFileIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("New", "Start a new layer set.\n(discards unsaved changes!)", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.New"), LangCStr("lm.MenuNewTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_loadXMLOpen = ImGui::ImageButton("##Open", *_openFileIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Open", "Browse for a layer set (.xml) file.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.Open"), LangCStr("lm.MenuOpenTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_saveXMLOpen = ImGui::ImageButton("##save", *_saveIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Save", "Save the current layer set.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.Save"), LangCStr("lm.MenuSaveTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_saveAsXMLOpen = ImGui::ImageButton("##saveAs", *_saveAsIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Save As", "Save the current layer set with a new name.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.SaveAs"), LangCStr("lm.MenuSaveAsTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_makePortableOpen = ImGui::ImageButton("##makePortable", *_makePortableIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Model Options", "Options for porting and optimising your model", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.MenuModel"), LangCStr("lm.MenuModelTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_reloadXMLOpen = ImGui::ImageButton("##reload", *_reloadIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Reload", "Reload the specified layer set.\n(discards unsaved changes!)", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.Reload"), LangCStr("lm.MenuReloadTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		ImGui::SetCursorPosY(ImGui::GetCursorPosY() + separatorY);
@@ -1043,10 +1042,10 @@ void LayerManager::DrawButtonsLayerSetUI()
 
 		ImGui::TableNextColumn();
 		_newLayerOpen = ImGui::ImageButton("##newLayer", *_newLayerIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Add Layer", "Add a new Layer to the top of the list.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.NewLayer"), LangCStr("lm.NewLayerTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_newFolderOpen = ImGui::ImageButton("##newFolder", *_newFolderIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("Add Folder", "Add a new Folder to the top of the list.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.NewFolder"), LangCStr("lm.NewFolderTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		ImGui::SetCursorPosY(ImGui::GetCursorPosY() + separatorY);
@@ -1054,7 +1053,7 @@ void LayerManager::DrawButtonsLayerSetUI()
 
 		ImGui::TableNextColumn();
 		_editStatesOpen = ImGui::ImageButton("##states", *_statesIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip("States", "Configure the States for this Layer Set.", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.States"), LangCStr("lm.EditStatesTT"), &_appConfig->_hoverTimer);
 
 		ImGui::EndTable();
 	}
@@ -1100,13 +1099,14 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 			ImGui::TableNextColumn();
 
 			ImGui::SetNextItemOpen(_canvasBarOpen);
-			_canvasBarOpen = ImGui::CollapsingHeader("Canvas Settings", ImGuiTreeNodeFlags_FramePadding);
-			ToolTip("Global position/scale/rotation settings\n(to change the size/position of the whole scene).", &_appConfig->_hoverTimer);
+			_canvasBarOpen = ImGui::CollapsingHeader(LangCStr("lm.Canvas"), ImGuiTreeNodeFlags_FramePadding);
+			ToolTip(LangCStr("lm.CanvasTT"), &_appConfig->_hoverTimer);
 
 			ImGui::TableNextColumn();
 
 			ImGui::SetNextItemOpen(_tagsBarOpen);
-			_tagsBarOpen = ImGui::CollapsingHeader("Tags & Filters", ImGuiTreeNodeFlags_FramePadding);
+			_tagsBarOpen = ImGui::CollapsingHeader(LangCStr("lm.TagFilters"), ImGuiTreeNodeFlags_FramePadding);
+			ToolTip(LangCStr("lm.TagFiltersTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndTable();
 		}
@@ -1128,16 +1128,16 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 			if (_tagList.size() == 0)
 			{
 				ImGui::NewLine();
-				ImGui::TextWrapped("No tags yet! Add some using the rename menu on each layer.");
+				ImGui::TextWrapped(LangCStr("lm.NoTags"));
 				ImGui::NewLine();
 			}
 			else if (ImGui::BeginTable("tagSettings", 4, ImGuiTableFlags_BordersV | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg, { 0.0f, ImGui::GetFrameHeight()*6.f }))
 			{
-				ImGui::TableSetupColumn("Tag Name", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthStretch);
+				ImGui::TableSetupColumn(LangCStr("lm.TagName"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthStretch);
 
-				ImGui::TableSetupColumn("Visible", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
-				ImGui::TableSetupColumn("Filter", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
-				ImGui::TableSetupColumn("Delete", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+				ImGui::TableSetupColumn(LangCStr("lm.Visible"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+				ImGui::TableSetupColumn(LangCStr("lm.Filter"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+				ImGui::TableSetupColumn(LangCStr("common.Delete"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
 
 				sf::Vector2f headerBtnSize = { ImGui::GetFrameHeight() - 2, ImGui::GetFrameHeight() - 2 };
 				auto btnColor = toSFColor(style.Colors[ImGuiCol_Text]);
@@ -1184,7 +1184,7 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 					ImGui::TableNextRow();
 				}
 
-				if (ConfirmModal("Delete Tag", nullptr, _tagDeleteOpen, "Are you sure you want to delete the tag '" + deleteTag + "' from all layers?") == 1)
+				if (ConfirmModal(LangCStr("lm.DeleteTag"), nullptr, _tagDeleteOpen, LangCStr("lm.DeleteTagMsg1") + deleteTag + LangCStr("lm.DeleteTagMsg2")) == 1)
 				{
 					_tagList.erase(deleteTag);
 
@@ -1201,7 +1201,7 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 
 		if (_canvasBarOpen && !_tagsBarOpen)
 		{
-			ToolTip("Global position/scale/rotation settings\n(to change the size/position of the whole scene).", &_appConfig->_hoverTimer);
+			ToolTip(LangCStr("lm.CanvasTT"), &_appConfig->_hoverTimer);
 
 			DrawCanvasPresetGUI();
 
@@ -1211,20 +1211,20 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 
 			AddResetButton("pos", _globalPos, sf::Vector2f(0.0, 0.0), _appConfig, &style);
 			float pos[2] = { _globalPos.x, _globalPos.y };
-			if (Float2SliderDrag("Position", pos, -1000.0, 1000.f, "%.0f", 0, _uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("lm.Position"), pos, -1000.0, 1000.f, "%.0f", 0, _uiConfig->_numberEditType))
 			{
 				_globalPos.x = pos[0];
 				_globalPos.y = pos[1];
 			}
-			ToolTip("Change the position for all layers", &_appConfig->_hoverTimer, true);
+			ToolTip(LangCStr("lm.CPosTT"), &_appConfig->_hoverTimer, true);
 
 			AddResetButton("rot", _globalRot, 0.f, _appConfig, &style);
-			FloatSliderDrag("Rotation", &_globalRot, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
-			ToolTip("Change the rotation for all layers", &_appConfig->_hoverTimer, true);
+			FloatSliderDrag(LangCStr("lm.Rotation"), &_globalRot, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
+			ToolTip(LangCStr("lm.CRotTT"), &_appConfig->_hoverTimer, true);
 
 			AddResetButton("scale", _globalScale, sf::Vector2f(1.0, 1.0), _appConfig, &style);
 			float scale[2] = { _globalScale.x, _globalScale.y };
-			if (Float2SliderDrag("Scale", scale, 0.0, 5.f, "%.2f", 0, _uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("lm.Scale"), scale, 0.0, 5.f, "%.2f", 0, _uiConfig->_numberEditType))
 			{
 				if (!_globalKeepAspect)
 				{
@@ -1241,10 +1241,10 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 				}
                 _globalScale = Max(_globalScale, sf::Vector2f(0.0001f,0.0001f));
 			}
-			ToolTip("Change the scale for all layers", &_appConfig->_hoverTimer, true);
+			ToolTip(LangCStr("lm.CScaleTT"), &_appConfig->_hoverTimer, true);
 
-			ImGui::Checkbox("Constrain", &_globalKeepAspect);
-			ToolTip("Keeps the Scale x/y values the same.", &_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("lm.Constrain"), &_globalKeepAspect);
+			ToolTip(LangCStr("lm.ConstrainTT"), &_appConfig->_hoverTimer);
 		}
 
 		ImGui::Separator();
@@ -1411,14 +1411,14 @@ void LayerManager::DrawLoadingMessage()
 	if (_loadingPath != "")
 	{
 		ImGui::AlignTextToFramePadding();
-		std::string txt = "Loading " + _loadingProgress + "...";
+		std::string txt = LangStr("common.Loading") + " " + _loadingProgress + "...";
 		TextCentered(ANSIToUTF8(txt).c_str());
 	}
 }
 
 void LayerManager::DrawCanvasPresetGUI()
 {
-	ImGuiID presetPopupID = ImGui::GetID("Edit Canvas Preset");
+	ImGuiID presetPopupID = ImGui::GetID(LangCStr("lm.CEditPreset"));
 
 	if (ImGui::BeginTable("PresetsTable", 5, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_NoPadInnerX))
 	{
@@ -1438,7 +1438,7 @@ void LayerManager::DrawCanvasPresetGUI()
 				ImGui::OpenPopup(presetPopupID);
 			}
 		}
-		ToolTip("New", "Make a new preset", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.New"), LangCStr("common.CNewPresetTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		//ImGui::SameLine(btnSize*0.6);
@@ -1451,7 +1451,7 @@ void LayerManager::DrawCanvasPresetGUI()
 				ImGui::OpenPopup(presetPopupID);
 			}
 		}
-		ToolTip("Rename", "Rename the current preset", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.Rename"), LangCStr("common.CRenamePresetTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		//ImGui::SameLine(btnSize * 0.6);
@@ -1466,7 +1466,7 @@ void LayerManager::DrawCanvasPresetGUI()
 				thisPreset._rot = _globalRot;
 			}
 		}
-		ToolTip("Save", "Save the current preset", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.Save"), LangCStr("common.CSavePresetTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		//ImGui::SameLine(btnSize * 0.6);
@@ -1478,19 +1478,19 @@ void LayerManager::DrawCanvasPresetGUI()
 				_globalPresets.erase(_globalPresets.begin() + _currentGlobalPreset);
 		}
 		PopDeleteStyle();
-		ToolTip("Delete", "Delete the current preset", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("common.Delete"), LangCStr("common.CDeletePresetTT"), &_appConfig->_hoverTimer);
 
 		ImGui::PopStyleVar();
 
 		ImGui::TableNextColumn();
 		//ImGui::SameLine(btnSize * 0.6);
 
-		std::string presetName = "None";
+		std::string presetName = LangCStr("common.None");
 		if (_currentGlobalPreset != -1 && _currentGlobalPreset < _globalPresets.size())
 		{
 			presetName = _globalPresets[_currentGlobalPreset]._name;
 		}
-		if (ImGui::BeginCombo("Preset", presetName.c_str()))
+		if (ImGui::BeginCombo(LangCStr("common.Preset"), presetName.c_str()))
 		{
 			for (int gp = 0; gp < _globalPresets.size(); gp++)
 			{
@@ -1511,7 +1511,7 @@ void LayerManager::DrawCanvasPresetGUI()
 	}
 
 	ImGui::SetNextWindowSize({ ImGui::GetFrameHeight() * 10, ImGui::GetFrameHeight() * 4 }, ImGuiCond_Appearing);
-	if (ImGui::BeginPopupModal("Edit Canvas Preset", &_canvasPresetMenuOpen))
+	if (ImGui::BeginPopupModal(LangCStr("lm.CEditPreset"), &_canvasPresetMenuOpen))
 	{
 		if (_currentGlobalPreset != -1 && _currentGlobalPreset < _globalPresets.size())
 		{
@@ -1533,7 +1533,7 @@ void LayerManager::DrawCanvasPresetGUI()
 			thisPreset._name = UTF8ToANSI(inputStr);
 			ImGui::SameLine();
 
-			bool saved = ImGui::Button("Save");
+			bool saved = ImGui::Button(LangCStr("common.Save"));
 			if (saved || edited)
 			{
 				_canvasPresetMenuOpen = false;
@@ -1553,54 +1553,54 @@ void LayerManager::DrawMenusLayerSetUI()
 	{
 		ImGui::TableNextColumn();
 		ImGui::SetNextItemWidth(-1);
-		if (ImGui::BeginCombo("##FileMenu", "File", ImGuiComboFlags_NoArrowButton))
+		if (ImGui::BeginCombo("##FileMenu", LangCStr("lm.File"), ImGuiComboFlags_NoArrowButton))
 		{
-			_newXMLOpen = ImGui::Selectable("New");
-			ToolTip("Start a new layer set.\n(discards unsaved changes!)", &_appConfig->_hoverTimer);
+			_newXMLOpen = ImGui::Selectable(LangCStr("common.New"));
+			ToolTip(LangCStr("lm.MenuNewTT"), &_appConfig->_hoverTimer);
 
-			_loadXMLOpen = ImGui::Selectable("Open");
-			ToolTip("Browse for a layer set (.xml) file.", &_appConfig->_hoverTimer);
+			_loadXMLOpen = ImGui::Selectable(LangCStr("common.Open"));
+			ToolTip(LangCStr("lm.MenuOpenTT"), &_appConfig->_hoverTimer);
 
-			_saveXMLOpen = ImGui::Selectable("Save");
-			ToolTip("Save the current layer set.", &_appConfig->_hoverTimer);
+			_saveXMLOpen = ImGui::Selectable(LangCStr("common.Save"));
+			ToolTip(LangCStr("lm.MenuSaveTT"), &_appConfig->_hoverTimer);
 
-			_saveAsXMLOpen = ImGui::Selectable("Save As");
-			ToolTip("Save the current layer set with a new name.", &_appConfig->_hoverTimer);
+			_saveAsXMLOpen = ImGui::Selectable(LangCStr("common.SaveAs"));
+			ToolTip(LangCStr("lm.MenuSaveAsTT"), &_appConfig->_hoverTimer);
 
-			_makePortableOpen = ImGui::Selectable("Model Options");
-			ToolTip("Options for porting and optimising your model", &_appConfig->_hoverTimer);
+			_makePortableOpen = ImGui::Selectable(LangCStr("lm.MenuModel"));
+			ToolTip(LangCStr("lm.MenuModelTT"), &_appConfig->_hoverTimer);
 
-			_reloadXMLOpen = ImGui::Selectable("Reload");
-			ToolTip("Reload the specified layer set.\n(discards unsaved changes!)", &_appConfig->_hoverTimer);
+			_reloadXMLOpen = ImGui::Selectable(LangCStr("common.Reload"));
+			ToolTip(LangCStr("lm.MenuReloadTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndCombo();
 		}
 
 		ImGui::TableNextColumn();
 		ImGui::SetNextItemWidth(-1);
-		if (ImGui::BeginCombo("##LayersMenu", "Layers", ImGuiComboFlags_NoArrowButton))
+		if (ImGui::BeginCombo("##LayersMenu", LangCStr("lm.Layers"), ImGuiComboFlags_NoArrowButton))
 		{
-			_newLayerOpen = ImGui::Selectable("New Layer");
-			ToolTip("Add a new Layer to the top of the list.", &_appConfig->_hoverTimer);
+			_newLayerOpen = ImGui::Selectable(LangCStr("lm.NewLayer"));
+			ToolTip(LangCStr("lm.NewLayerTT"), &_appConfig->_hoverTimer);
 
-			_newFolderOpen = ImGui::Selectable("New Folder");
-			ToolTip("Add a new Folder to the top of the list.", &_appConfig->_hoverTimer);
+			_newFolderOpen = ImGui::Selectable(LangCStr("lm.NewFolder"));
+			ToolTip(LangCStr("lm.NewFolderTT"), &_appConfig->_hoverTimer);
 
-			_clearLayersOpen = ImGui::Selectable("Remove All Layers");
-			ToolTip("Removes all layers and folders from the list.", &_appConfig->_hoverTimer);
+			_clearLayersOpen = ImGui::Selectable(LangCStr("lm.RemoveLayers"));
+			ToolTip(LangCStr("lm.RemoveLayersTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndCombo();
 		}
 
 		ImGui::TableNextColumn();
 		ImGui::SetNextItemWidth(-1);
-		if (ImGui::BeginCombo("##StatesMenu", "States", ImGuiComboFlags_NoArrowButton))
+		if (ImGui::BeginCombo("##StatesMenu", LangCStr("lm.States"), ImGuiComboFlags_NoArrowButton))
 		{
-			_editStatesOpen = ImGui::Selectable("Edit States");
-			ToolTip("Configure the States for this Layer Set.", &_appConfig->_hoverTimer);
+			_editStatesOpen = ImGui::Selectable(LangCStr("lm.EditStates"));
+			ToolTip(LangCStr("lm.EditStatesTT"), &_appConfig->_hoverTimer);
 
-			_clearStatesOpen = ImGui::Selectable("Remove All States");
-			ToolTip("Removes all States.", &_appConfig->_hoverTimer);
+			_clearStatesOpen = ImGui::Selectable(LangCStr("lm.RemoveStates"));
+			ToolTip(LangCStr("lm.RemoveStatesTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndCombo();
 		}

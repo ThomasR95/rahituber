@@ -52,13 +52,24 @@ static void InitLangEN()
 	SetLangStr("common.Popout", "Popout");
 	SetLangStr("common.Dock", "Dock");
 	SetLangStr("common.OK", "OK");
+	SetLangStr("common.Sure?", "Are you sure?");
 	SetLangStr("common.Yes", "Yes");
 	SetLangStr("common.No", "No");
 	SetLangStr("common.Cancel", "Cancel");
+	SetLangStr("common.New", "New");
 	SetLangStr("common.Save", "Save");
+	SetLangStr("common.SaveAs", "Save As");
 	SetLangStr("common.Update", "Update");
 	SetLangStr("common.Overwrite", "Overwrite");
+	SetLangStr("common.Open", "Open");
 	SetLangStr("common.Load", "Load");
+	SetLangStr("common.Reload", "Reload");
+	SetLangStr("common.Loading", "Loading");
+	SetLangStr("common.Delete", "Delete");
+	SetLangStr("common.None", "None");
+	SetLangStr("common.Preset", "Preset");
+	SetLangStr("common.Name", "Name");
+	SetLangStr("common.Rename", "Rename");
 
 	SetLangStr("common.LoadingMsg", "RahiTuber is Loading");
 
@@ -260,11 +271,83 @@ static void InitLangEN()
 
 	SetLangStr("menuP.WndPresets", "Window Presets");
 	SetLangStr("menuP.WndPresetsTxt", "Save or load presets for window attributes");
-	SetLangStr("menuP.Preset", "Preset");
 	SetLangStr("menuP.SavePreset", "Save Preset");
 	SetLangStr("menuP.Name", "Name");
 	SetLangStr("menuP.UseCurrent", "Use Current");
 
+	SetLangStr("lm.Position", "Position");
+	SetLangStr("lm.Rotation", "Rotation");
+	SetLangStr("lm.Scale", "Scale");
+	SetLangStr("lm.Constrain", "Constrain");
+	SetLangStr("lm.ConstrainTT", "Keeps the Scale x/y values the same.");
+	SetLangStr("lm.ResetTT", "Reset this value");
+
+	SetLangStr("lm.Canvas", "Canvas Settings");
+	SetLangStr("lm.CanvasTT", "Global position/scale/rotation settings\n(to change the size/position of the whole scene).");	
+	SetLangStr("lm.CPosTT", "Change the position for all layers");
+	SetLangStr("lm.CRotTT", "Change the rotation for all layers");
+	SetLangStr("lm.CScaleTT", "Change the scale for all layers");
+	SetLangStr("lm.CEditPreset", "Edit Canvas Preset");
+	SetLangStr("lm.CNewPresetTT", "Make a new preset");
+	SetLangStr("lm.CRenamePresetTT", "Rename the current preset");
+	SetLangStr("lm.CSavePresetTT", "Save the current preset");
+	SetLangStr("lm.CDeletePresetTT", "Delete the current preset");
+
+	SetLangStr("lm.TagFilters", "Tags & Filters");
+	SetLangStr("lm.TagFiltersTT", "View Tags used throughout the Layer Set.\nCan be used to filter & hide multiple layers.");
+
+	SetLangStr("lm.NoTags", "No tags yet! Add some using the rename menu on each layer.");
+	SetLangStr("lm.TagName", "Tag Name");
+	SetLangStr("lm.Visible", "Visible");
+	SetLangStr("lm.Filter", "Filter");
+	SetLangStr("lm.DeleteTag", "Delete Tag");
+	SetLangStr("lm.DeleteTagMsg1", "Are you sure you want to delete the tag '");
+	SetLangStr("lm.DeleteTagMsg2", "' from all layers?");
+
+	SetLangStr("lm.File", "File");
+	SetLangStr("lm.MenuNewTT", "Start a new layer set.\n(discards unsaved changes!)");
+	SetLangStr("lm.ConfirmNew1", "Start a new layer set");
+	SetLangStr("lm.ConfirmNew2", "This will start a new layer set, discarding any unsaved changes.\nContinue?");
+	SetLangStr("lm.MenuOpenTT", "Browse for a layer set (.xml) file.");
+	SetLangStr("lm.MenuSaveTT", "Save the current layer set.");
+	SetLangStr("lm.MenuSaveAsTT", "Save the current layer set with a new name.");
+	SetLangStr("lm.MenuModel", "Model Options");
+	SetLangStr("lm.MenuModelTT", "Options for porting and optimising your model");
+	SetLangStr("lm.MenuReloadTT", "Reload the specified layer set.\n(discards unsaved changes!)");
+	SetLangStr("lm.ConfirmReload", "This will start a new layer set, discarding any unsaved changes.\nContinue?");
+	SetLangStr("lm.MenuLoadTT", "Load the specified layer set.\n(discards unsaved changes!)");
+	SetLangStr("lm.Layers", "Layers");
+	SetLangStr("lm.LayerSet", "Layer Set");
+	SetLangStr("lm.LayerSetTT", "Enter the name of a layer set to load.");
+	SetLangStr("lm.NewLayer", "Add Layer");
+	SetLangStr("lm.NewLayerTT", "Add a new Layer to the top of the list.");
+	SetLangStr("lm.NewFolder", "Add Folder");
+	SetLangStr("lm.NewFolderTT", "Add a new Folder to the top of the list.");
+	SetLangStr("lm.RemoveLayers", "Remove All");
+	SetLangStr("lm.RemoveLayersTT", "Remove all layers and folders from this Layer Set.");
+	SetLangStr("lm.States", "States");
+	SetLangStr("lm.EditStates", "Edit States");
+	SetLangStr("lm.EditStatesTT", "Configure the States for this Layer Set.");
+	SetLangStr("lm.RemoveStates", "Remove All");
+	SetLangStr("lm.RemoveStatesTT", "Delete all States from this Layer Set.");
+
+	SetLangStr("model.MakePortable", "Make Portable");
+	SetLangStr("model.RahiTuberDir1", " in RahiTuber's directory");
+	SetLangStr("model.RahiTuberDir2", " RahiTuber's directory");
+	SetLangStr("model.XMLDir", " the XML's location");
+	SetLangStr("model.PortableTip1", "This function creates a version of your layer set where all file paths are relative to the location of the Layer Set XML file.\n\nThis works best when all your sprite images are located in a subfolder of the XML's directory.\nAs long as the XML stays in the same position relative to the images, it can be saved anywhere.\n\nWould you like to copy the images to a folder alongside your new XML?");
+	SetLangStr("model.PortableTip2", "This function creates a version of your layer set where all file paths are relative to the location of RahiTuber.\n\nThis works best when all your sprite images are located in a subfolder of RahiTuber's directory.\n\nCopy them there now?");
+	SetLangStr("model.PortableCopy", "Copy files and create portable XML");
+	SetLangStr("model.PortableOnly", "Create portable XML only");
+	SetLangStr("model.PortableTT1", "You will be prompted to save a new XML\nfile");
+	SetLangStr("model.PortableTT2a", ".\nA folder will be created next to it with the\nsame name, and your sprites copied there.");
+	SetLangStr("model.PortableTT2b", ". \nThe original sprite image locations will still be used,\nso this may yield awkward results if they are not already in a \nsubfolder of");
+	SetLangStr("model.OptPortable", "Optimised Portable");
+	SetLangStr("model.OptPortableTip", "This function creates a portable copy of your sprites and layer set, and automatically crops the transparency away.");
+	SetLangStr("model.StorePivots", "Store old pivots to keep physics consistent");
+	SetLangStr("model.StorePivotsTT", "With this enabled, each sprite will store its old pivot so that\nold physics settings continue to work.\nThis is not needed if you're optimising before setting up physics.");
+	SetLangStr("model.Optimise", "Optimise");
+	SetLangStr("model.CancelTT", "Cancels the popup and leaves your files unchanged.");
 
 
 }

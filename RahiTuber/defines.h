@@ -13,6 +13,8 @@
 #include <map>
 #include <deque>
 
+#include "language.h"
+
 #include <filesystem>
 namespace fs = std::filesystem;
 
@@ -841,16 +843,16 @@ static inline int ConfirmModal(const std::string& title, bool* value, bool& open
 		if (extraMsg != "")
 			ImGui::TextWrapped(extraMsg.c_str());
 		else
-			ImGui::Text("Are you sure?");
+			ImGui::Text(LangCStr("common.Sure?"));
 		
 		ImGui::Columns(2, 0, false);
 
-		if (LesserButton(customNo ? customNo : "No", { -1,ImGui::GetFrameHeight() }))
+		if (LesserButton(customNo ? customNo : LangCStr("common.No"), { -1,ImGui::GetFrameHeight() }))
 			result = 0;
 
 		ImGui::NextColumn();
 
-		if (ImGui::Button(customYes ? customYes : "Yes", { -1,ImGui::GetFrameHeight() }))
+		if (ImGui::Button(customYes ? customYes : LangCStr("common.Yes"), { -1,ImGui::GetFrameHeight() }))
 			result = 1;
 
 		ImGui::Columns(1);
