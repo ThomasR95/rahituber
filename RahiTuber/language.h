@@ -70,6 +70,8 @@ static void InitLangEN()
 	SetLangStr("common.Preset", "Preset");
 	SetLangStr("common.Name", "Name");
 	SetLangStr("common.Rename", "Rename");
+	SetLangStr("common.Off", "Off");
+	SetLangStr("common.Multiple", "Multiple");
 
 	SetLangStr("common.LoadingMsg", "RahiTuber is Loading");
 
@@ -348,6 +350,52 @@ static void InitLangEN()
 	SetLangStr("model.StorePivotsTT", "With this enabled, each sprite will store its old pivot so that\nold physics settings continue to work.\nThis is not needed if you're optimising before setting up physics.");
 	SetLangStr("model.Optimise", "Optimise");
 	SetLangStr("model.CancelTT", "Cancels the popup and leaves your files unchanged.");
+
+	SetLangStr("sprite.Idle", "Idle");
+	SetLangStr("sprite.Talk", "Talk");
+	SetLangStr("sprite.Blink", "Blink");
+	SetLangStr("sprite.TalkBlink", "TalkBlink");
+	SetLangStr("sprite.Scream", "Scream");
+	SetLangStr("sprite.Open", "Open 'A'");
+	SetLangStr("sprite.Wide", "Wide 'E'");
+	SetLangStr("sprite.Sibilance", "Sibilance 'S'");
+	SetLangStr("sprite.Plosive", "Plosive 'P/B'");
+	SetLangStr("sprite.Narrow", "Narrow 'oo'");
+
+	SetLangStr("sprite.AnimBtnTT", "Animation Settings");
+	SetLangStr("sprite.OffsetBtnTT", "Offset Settings");
+	SetLangStr("sprite.PathTT", "Edit the current image path (This will reload the sprite texture!)");
+
+	SetLangStr("bm.Normal", "Normal");
+	SetLangStr("bm.Lighten", "Lighten");
+	SetLangStr("bm.Darken", "Darken");
+	SetLangStr("bm.Add", "Add");
+	SetLangStr("bm.Multiply", "Multiply");
+	SetLangStr("bm.Subtract", "Subtract");
+	SetLangStr("bm.Overwrite", "Overwrite");
+	SetLangStr("bm.Erase", "Erase");
+	SetLangStr("bm.Clip", "Clip to Backdrop");
+	SetLangStr("bm.Stencil", "Stencil");
+
+	SetLangStr("layer.RestartVis", "Restart anims on becoming visible");
+	SetLangStr("layer.RestartVisTT", "Restarts all this layer's sprite-sheets whenever\nthis layer is made visible");
+	
+	SetLangStr("comp.Compositing", "Compositing...");
+	SetLangStr("comp.ScaleFilter", "Scale Filter");
+	SetLangStr("comp.Linear", "Linear");
+	SetLangStr("comp.LinearTT", "Smooth (linear) interpolation when the image is not actual size");
+	SetLangStr("comp.Nearest", "Nearest Pixel");
+	SetLangStr("comp.NearestTT", "Nearest-neighbour interpolation, sharp pixels at any size");
+	SetLangStr("comp.Cutoff", "Alpha Cutoff");
+	SetLangStr("comp.CutoffTT", "Define the minimum alpha (transparency) needed for visibility.\nValues below this will be fully transparent.\nUseful for removing unwanted soft edges from the Linear filter.\nSet to 0.0 to use the default from Preferences.");
+	SetLangStr("comp.BlendMode", "Blend Mode");
+	SetLangStr("comp.BlendModeTT", "Define how this layer's color should be\nblended onto the layers below it");
+	SetLangStr("comp.ClipLayer", "Clip Layer");
+	SetLangStr("comp.ClipLayerTT", "Clip this layer to the transparency\nof any other layer");
+	SetLangStr("comp.ClipInvert", "Invert Clip (Mask)");
+	SetLangStr("comp.ClipInvertTT", "Use the clip layer as a mask (cutout) instead");
+	SetLangStr("comp.ClipMulti", "Clip to Multiple");
+	SetLangStr("comp.ClipMultiTT", "Select multiple layers to clip this layer to");
 
 
 }

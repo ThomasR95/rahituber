@@ -6024,7 +6024,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						float blinkBtnSize = _blinkWhileTalking ? smlImageBtnWidth : imgBtnWidth;
 
 						ImGui::AlignTextToFramePadding();
-						ImGui::Text("Blink");
+						ImGui::Text(LangCStr(g_spriteNames[SP_BLINK]));
 						SpriteSelectGUI(SP_BLINK, blinkBtnSize, animBtnWidth, btnColor, uiScale, true);
 
 						if (_blinkWhileTalking)
@@ -6038,22 +6038,22 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				}
 
 				ImGui::SetCursorPosY(checkboxPos);
-				ImGui::Checkbox("Restart anims on becoming visible", &_restartAnimsOnVisible);
-				ToolTip("Restarts all this layer's sprite-sheets whenever\nthis layer is made visible", &_pLayerMan->_appConfig->_hoverTimer);
+				ImGui::Checkbox(LangCStr("layer.RestartVis"), &_restartAnimsOnVisible);
+				ToolTip(LangCStr("layer.RestartVisTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-				if (LesserCollapsingHeader("Compositing..."))
+				if (LesserCollapsingHeader(LangCStr("comp.Compositing")))
 				{
 					BetterIndent(indentSize, _id + "comp");
 					{
-						bool scaleFilterChanged = SwapButtons("Scale Filter", {
+						bool scaleFilterChanged = SwapButtons(LangCStr("comp.ScaleFilter"), {
 							{
-								"Linear",
-								"Smooth (linear) interpolation when the image is not actual size",
+								LangCStr("comp.Linear"),
+								LangCStr("comp.LinearTT"),
 								1
 							},
 							{
-								"Nearest Pixel",
-								"Nearest-neighbour interpolation, sharp pixels at any size",
+								LangCStr("comp.Nearest"),
+								LangCStr("comp.NearestTT"),
 								0
 							},
 							}, _scaleFiltering, &_pLayerMan->_appConfig->_hoverTimer);
@@ -6067,35 +6067,35 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						}
 
 						AddResetButton("alphaCutoff", _alphaClip, 0.0f, _pLayerMan->_appConfig, &style);
-						FloatSliderDrag("Alpha Cutoff", &_alphaClip, 0.0, 1.0, "%.3f", ImGuiSliderFlags_ClampOnInput, _pLayerMan->_uiConfig->_numberEditType);
-						ToolTip("Define the minimum alpha (transparency) needed for visibility.\nValues below this will be fully transparent.\nUseful for removing unwanted soft edges from the Linear filter.\nSet to 0.0 to use the default from Advanced Settings.", &_pLayerMan->_appConfig->_hoverTimer);
+						FloatSliderDrag(LangCStr("comp.Cutoff"), &_alphaClip, 0.0, 1.0, "%.3f", ImGuiSliderFlags_ClampOnInput, _pLayerMan->_uiConfig->_numberEditType);
+						ToolTip(LangCStr("comp.CutoffTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						sf::BlendMode oldBlendMode = _blendMode;
 						std::string bmName = "";
 						for (auto& bm : g_blendmodes)
 							if (bm.second == oldBlendMode)
 								bmName = bm.first;
-						if (ImGui::BeginCombo("Blend Mode", bmName.c_str()))
+						if (ImGui::BeginCombo(LangCStr("comp.BlendMode"), bmName.c_str()))
 						{
 							for (auto& bm : g_blendmodes)
 							{
-								if (ImGui::Selectable(bm.first.c_str(), bm.second == oldBlendMode))
+								if (ImGui::Selectable(LangCStr(bm.first), bm.second == oldBlendMode))
 								{
 									_blendMode = bm.second;
 								}
 							}
 							ImGui::EndCombo();
 						}
-						ToolTip("Define how this layer's color should be\nblended onto the layers below it", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("comp.BlendModeTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						LayerInfo* oldClip = _pLayerMan->GetLayer(_clipID);
-						std::string clipName = oldClip ? oldClip->_name : "Off";
+						std::string clipName = oldClip ? oldClip->_name : LangCStr("common.Off");
 						if (_clipToMultiple)
 						{
-							clipName = _clipIDs.size() > 0 ? "Multiple" : "Off";
+							clipName = _clipIDs.size() > 0 ? LangCStr("common.Multiple") : LangCStr("common.Off");
 						}
 
-						const char* comboID = "Clip Layer";
+						const char* comboID = LangCStr("comp.ClipLayer");
 						std::string& selectID = _clipID;
 						std::function<bool(const LayerManager::LayerInfo&)> comboFilter = [&](const LayerManager::LayerInfo& fLayer) {
 							if (fLayer._id != _id && fLayer._clipID != _id)// && fLayer._isFolder == false)
@@ -6106,22 +6106,22 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 						LayerSelectCombo(comboID, clipName, selectID, comboFilter, _clipToMultiple ? &_clipIDs : nullptr);
 
-						ToolTip("Clip this layer to the transparency\nof any other layer", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("comp.ClipLayerTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-						if (ImGui::Checkbox("Invert Clip (Mask)", &_isClipInverted))
+						if (ImGui::Checkbox(LangCStr("comp.ClipInvert"), &_isClipInverted))
 						{
 							std::cout << "Invert Clip: " << _isClipInverted << std::endl;
 						}
-						ToolTip("Use the clip layer as a mask (cutout) instead", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("comp.ClipInvertTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						ImGui::SameLine();
 
-						if (ImGui::Checkbox("Clip to Multiple", &_clipToMultiple))
+						if (ImGui::Checkbox(LangCStr("comp.ClipMulti"), &_clipToMultiple))
 						{
 							if (_clipToMultiple && _clipIDs.size() == 0 && oldClip != nullptr)
 								_clipIDs.push_back(_clipID);
 						}
-						ToolTip("Select multiple layers to clip this layer to", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("comp.ClipMultiTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 
 					}
@@ -7758,7 +7758,7 @@ void LayerManager::LayerInfo::DrawRenamePopupGUI()
 void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, float imgBtnWidth, float animBtnWidth, sf::Color& btnColor, float uiScale, bool minimised, bool disableTint)
 {
 
-	std::string spriteTitle = g_spriteNames[UISprite];
+	std::string spriteTitle = LangCStr(g_spriteNames[UISprite]);
 	std::string sectionID = std::string(spriteTitle) + "import";
 	std::string imgID = std::string(spriteTitle) + "imgbtn";
 	std::string animID = std::string(spriteTitle) + "animbtn";
@@ -7783,7 +7783,7 @@ void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, float imgBtnW
 		auto offsetBtnPos = ImGui::GetCursorPos();
 		ImGui::PushID(animID.c_str()); {
 			_sprites[UISprite].spriteOpen |= ImGui::ImageButton(animID.c_str(), *_animIcon, sf::Vector2f(animBtnWidth, animBtnWidth), sf::Color::Transparent, btnColor);
-			ToolTip("Animation Settings", &_pLayerMan->_appConfig->_hoverTimer);
+			ToolTip(LangCStr("sprite.AnimBtnTT"), &_pLayerMan->_appConfig->_hoverTimer);
 			AnimPopup(*_sprites[UISprite], _sprites[UISprite].spriteOpen, _sprites[UISprite].oldSpriteOpen);
 		}ImGui::PopID();
 
@@ -7806,7 +7806,7 @@ void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, float imgBtnW
 			ImGui::SetCursorPos(offsetBtnPos);
 			ImGui::PushID(offsetID.c_str()); {
 				_sprites[UISprite].offsetOpen |= ImGui::ImageButton(offsetID.c_str(), *_moveIcon, sf::Vector2f(animBtnWidth, animBtnWidth), sf::Color::Transparent, btnColor);
-				ToolTip("Offset Settings", &_pLayerMan->_appConfig->_hoverTimer);
+				ToolTip(LangCStr("sprite.OffsetBtnTT"), &_pLayerMan->_appConfig->_hoverTimer);
 				OffsetPopup(*_sprites[UISprite], _sprites[UISprite].offsetOpen, _sprites[UISprite].oldOffsetOpen);
 			}ImGui::PopID();
 		}
@@ -7832,7 +7832,7 @@ void LayerManager::LayerInfo::SpriteSelectGUI(SpriteType UISprite, float imgBtnW
 				}
 			}
 		}ImGui::PopID();
-		ToolTip("Edit the current image path (This will reload the sprite texture!)", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("sprite.PathTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 
 	}ImGui::PopID();
