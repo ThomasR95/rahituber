@@ -366,16 +366,16 @@ static void InitLangEN()
 	SetLangStr("sprite.OffsetBtnTT", "Offset Settings");
 	SetLangStr("sprite.PathTT", "Edit the current image path (This will reload the sprite texture!)");
 
-	SetLangStr("bm.Normal", "Normal");
-	SetLangStr("bm.Lighten", "Lighten");
-	SetLangStr("bm.Darken", "Darken");
-	SetLangStr("bm.Add", "Add");
-	SetLangStr("bm.Multiply", "Multiply");
-	SetLangStr("bm.Subtract", "Subtract");
-	SetLangStr("bm.Overwrite", "Overwrite");
-	SetLangStr("bm.Erase", "Erase");
-	SetLangStr("bm.Clip", "Clip to Backdrop");
-	SetLangStr("bm.Stencil", "Stencil");
+	SetLangStr("bm.00Normal", "Normal");
+	SetLangStr("bm.01Lighten", "Lighten");
+	SetLangStr("bm.02Darken", "Darken");
+	SetLangStr("bm.03Add", "Add");
+	SetLangStr("bm.04Multiply", "Multiply");
+	SetLangStr("bm.05Subtract", "Subtract");
+	SetLangStr("bm.06Overwrite", "Overwrite");
+	SetLangStr("bm.07Erase", "Erase");
+	SetLangStr("bm.08Clip", "Clip to Backdrop");
+	SetLangStr("bm.09Stencil", "Stencil");
 
 	SetLangStr("layer.RestartVis", "Restart anims on becoming visible");
 	SetLangStr("layer.RestartVisTT", "Restarts all this layer's sprite-sheets whenever\nthis layer is made visible");
