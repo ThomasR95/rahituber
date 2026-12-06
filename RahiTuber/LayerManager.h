@@ -72,11 +72,11 @@ enum MotionStretchType {
 };
 
 static const char* const g_motionStretchNames[MotionStretch_End] = {
-	"None", "Linear", "Preserve Volume"//, "Circular"
+	"common.None", "stretch.Linear", "stretch.PrsvVolume"//, "Circular"
 };
 
 static const char* const g_trackingNames[4] = {
-	"None", "Mouse", "Controller Axis", "Combined"
+	"common.None", "track.Mouse", "track.CtrlAxis", "track.Combined"
 };
 
 static const char* const g_trackingAxisNames[3] = {

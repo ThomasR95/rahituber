@@ -6150,51 +6150,51 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 				AddResetButton("talkThresh", _talkThreshold, 0.15f, _pLayerMan->_appConfig, &style, true);
 				ImVec2 barPos = ImGui::GetCursorScreenPos();
-				ImGui::SliderFloat("Talk Threshold", &_talkThreshold, 0.0, 1.0, "%.3f");
+				ImGui::SliderFloat(LangCStr("layer.TalkThreshold"), &_talkThreshold, 0.0, 1.0, "%.3f");
 				barPos.x += style.GrabMinSize * 0.5;
 				barPos.y += ImGui::GetItemRectSize().y;
 				float barWidth = ImGui::CalcItemWidth() - (style.GrabMinSize + UIUnit + style.ItemSpacing.x*2);
-				ToolTip("The audio level needed to trigger the talking state", &_pLayerMan->_appConfig->_hoverTimer);
+				ToolTip(LangCStr("layer.TalkThresholdTT"), &_pLayerMan->_appConfig->_hoverTimer);
 				ImGui::NewLine();
 
 				DrawThresholdBar(_lastTalkFactor, _talkThreshold, barPos, uiScale, barWidth);
 
-				ImGui::Checkbox("Use Talk Sprite", &_swapWhenTalking);
-				ToolTip("Swap to the 'talk' sprite when Talk Threshold is reached", &_pLayerMan->_appConfig->_hoverTimer);
+				ImGui::Checkbox(LangCStr("layer.TalkSprite"), &_swapWhenTalking);
+				ToolTip(LangCStr("layer.TalkSpriteTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 				if (ImGui::BeginTable("smoothinputtable", 2, ImGuiTableFlags_SizingFixedFit))
 				{
 					ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
 					ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
 					ImGui::TableNextColumn();
-					ImGui::Checkbox("Smooth Input", &_smoothTalkFactor);
-					ToolTip("Smooth the audio input coming into this layer", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.SmoothInput"), &_smoothTalkFactor);
+					ToolTip(LangCStr("layer.SmoothInputTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 					ImGui::TableNextColumn();
 					if (_smoothTalkFactor)
 					{
 						FloatSliderDrag("##Amount", &_smoothTalkFactorSize, 0.0, 50.0, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-						ToolTip("Set how much smoothing to apply.", &_pLayerMan->_appConfig->_hoverTimer, true);
+						ToolTip(LangCStr("layer.SmoothInputTT2"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					}
 					ImGui::EndTable();
 				}
 
-				if (LesserCollapsingHeader("More Talk settings..."))
+				if (LesserCollapsingHeader(LangCStr("layer.MoreTalkSettings")))
 				{
 					BetterIndent(indentSize, _id + "talk");
 
-					ImGui::Checkbox("Restart talk anim when activated", &_restartTalkAnim);
-					ToolTip("Restarts the 'talk' anim when swapping to it", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.RestartTalkAnim"), &_restartTalkAnim);
+					ToolTip(LangCStr("layer.RestartTalkAnimTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-					ImGui::Checkbox("Smooth Tint", &_smoothTalkTint);
-					ToolTip("Smoothly transition between the Idle and Talk tint colors", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.SmoothTint"), &_smoothTalkTint);
+					ToolTip(LangCStr("layer.SmoothTintTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-					ImGui::Checkbox("Phoneme Detection", &_usePhonemes);
-					ToolTip("Use phoneme detection to switch sprites when talking", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.PhonemeDetect"), &_usePhonemes);
+					ToolTip(LangCStr("layer.PhonemeDetectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 					ImGui::SameLine();
-					ImGui::Checkbox("Separate Tints", &_separatePhonemeTints);
-					ToolTip("Define separate tint colours for each phoneme", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.SeparateTint"), &_separatePhonemeTints);
+					ToolTip(LangCStr("layer.SeparateTintTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 					if (_usePhonemes)
 					{
@@ -6249,9 +6249,9 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				//////////////////////////////////////// SCREAMING /////////////////////////////////////////////////////////////////////////////
 
 				ImVec2 subHeaderBtnPos = { ImGui::GetWindowWidth() - headerBtnSize.x * 8, ImGui::GetCursorPosY() };
-				if (ImGui::CollapsingHeader("Screaming", ImGuiTreeNodeFlags_AllowOverlap))
+				if (ImGui::CollapsingHeader(LangCStr("layer.Screaming"), ImGuiTreeNodeFlags_AllowOverlap))
 				{
-					ToolTip("Swap to a different sprite when reaching a second audio threshold", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.ScreamingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					BetterIndent(indentSize, "screaming" + _id);
 
 					ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { 1,1 });
@@ -6307,34 +6307,34 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					AddResetButton("screamThresh", _screamThreshold, 0.15f, _pLayerMan->_appConfig, &style, true, &barPos);
 					ImVec2 barPos = ImGui::GetCursorScreenPos();
 
-					ImGui::SliderFloat("Scream Threshold", &_screamThreshold, 0.0, 1.0, "%.3f");
+					ImGui::SliderFloat(LangCStr("layer.ScreamThreshold"), &_screamThreshold, 0.0, 1.0, "%.3f");
 					barPos.x += style.GrabMinSize * 0.5;
 					barPos.y += ImGui::GetItemRectSize().y;
 					float barWidth = ImGui::CalcItemWidth() - (style.GrabMinSize + UIUnit + style.ItemSpacing.x * 2);
-					ToolTip("The audio level needed to trigger the screaming state", &_pLayerMan->_appConfig->_hoverTimer, true);
+					ToolTip(LangCStr("layer.ScreamThresholdTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					ImGui::NewLine();
 
 					DrawThresholdBar(_lastTalkFactor, _screamThreshold, barPos, uiScale, barWidth);
 
 					AddResetButton("minscream", _minScreamTime, 0.2f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag("Min Time", &_minScreamTime, 0.0, 5.0, "%.1f s", 0, _pLayerMan->_uiConfig->_numberEditType);
-					ToolTip("The minimum time the scream sprite should appear for\n(To eliminate flickering at the threshold)", &_pLayerMan->_appConfig->_hoverTimer, true);
+					FloatSliderDrag(LangCStr("layer.MinScreamTime"), &_minScreamTime, 0.0, 5.0, "%.1f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					ToolTip(LangCStr("layer.MinScreamTimeTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
-					ImGui::Checkbox("Vibrate", &_screamVibrate);
-					ToolTip("Randomly shake the sprite whilst screaming", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.Vibrate"), &_screamVibrate);
+					ToolTip(LangCStr("layer.VibrateTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					AddResetButton("vibamt", _screamVibrateAmount, 5.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag("Vibrate Amount", &_screamVibrateAmount, 0.0, 50.0, "%.1f px", 0, _pLayerMan->_uiConfig->_numberEditType);
-					ToolTip("The distance of the vibration", &_pLayerMan->_appConfig->_hoverTimer, true);
+					FloatSliderDrag(LangCStr("layer.VibrateAmt"), &_screamVibrateAmount, 0.0, 50.0, "%.1f px", 0, _pLayerMan->_uiConfig->_numberEditType);
+					ToolTip(LangCStr("layer.VibrateAmtTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					AddResetButton("vibspeed", _screamVibrateSpeed, 1.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag("Vibrate Speed", &_screamVibrateSpeed, 0.0, 5.0, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-					ToolTip("The speed of the vibration", &_pLayerMan->_appConfig->_hoverTimer, true);
+					FloatSliderDrag(LangCStr("layer.VibrateSpd"), &_screamVibrateSpeed, 0.0, 5.0, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+					ToolTip(LangCStr("layer.VibrateSpdTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 					ImGui::PopStyleVar();
 
 					BetterUnindent("screaming" + _id);
 				}
 				else
-					ToolTip("Swap to a different sprite when reaching a second audio threshold", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.ScreamingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 				auto oldCursorPos = ImGui::GetCursorPos();
 				ImGui::SetCursorPos(subHeaderBtnPos);
@@ -6344,25 +6344,25 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				/////////////////////////////////////////////////// BLINKING ////////////////////////////////////////////////////////////////////////////////////////
 
 				subHeaderBtnPos = { ImGui::GetWindowWidth() - headerBtnSize.x * 8, ImGui::GetCursorPosY() };
-				if (ImGui::CollapsingHeader("Blinking", ImGuiTreeNodeFlags_AllowOverlap))
+				if (ImGui::CollapsingHeader(LangCStr("layer.Blinking"), ImGuiTreeNodeFlags_AllowOverlap))
 				{
-					ToolTip("Show a blinking sprite at random intervals", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.BlinkingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					BetterIndent(indentSize, "blinking" + _id);
 
-					ImGui::Checkbox("Blink While Talking", &_blinkWhileTalking);
-					ToolTip("Show another blinking sprite whilst talking", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::Checkbox(LangCStr("layer.BlinkTalk"), &_blinkWhileTalking);
+					ToolTip(LangCStr("layer.BlinkTalkTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 					ImGui::BeginDisabled(blinkSyncID != "");
 
 					AddResetButton("blinkdur", _blinkDuration, 0.2f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag("Blink Duration", &_blinkDuration, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
-					ToolTip("The amount of time to show the blinking sprite", &_pLayerMan->_appConfig->_hoverTimer, true);
+					FloatSliderDrag(LangCStr("layer.BlinkDur"), &_blinkDuration, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					ToolTip(LangCStr("layer.BlinkDurTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					AddResetButton("blinkdelay", _blinkDelay, 6.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag("Blink Delay", &_blinkDelay, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
-					ToolTip("The amount of time between blinks", &_pLayerMan->_appConfig->_hoverTimer, true);
+					FloatSliderDrag(LangCStr("layer.BlinkDelay"), &_blinkDelay, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					ToolTip(LangCStr("layer.BlinkDelayTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					AddResetButton("blinkvar", _blinkVariation, 4.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag("Variation", &_blinkVariation, 0.0, 5.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
-					ToolTip("Adds a random variation to the Blink Delay.\nThis sets the maximum variation allowed.", &_pLayerMan->_appConfig->_hoverTimer, true);
+					FloatSliderDrag(LangCStr("layer.BlinkVar"), &_blinkVariation, 0.0, 5.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					ToolTip(LangCStr("layer.BlinkVarTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 					ImGui::EndDisabled();
 					
@@ -6374,12 +6374,14 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						return (fLayer._id != _id && fLayer.blinkSyncID != _id && fLayer._isFolder == false);
 						};
 
-					LayerSelectCombo("Sync to layer##Blink", syncName, blinkSyncID, syncComboFilter);
-					ToolTip("Sync the blink timer of this layer to\nany other layer", &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::PushID("blinksync");
+					LayerSelectCombo(LangCStr("layer.SyncToLayer"), syncName, blinkSyncID, syncComboFilter);
+					ToolTip(LangCStr("layer.BlinkSyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
+					ImGui::PopID();
 
 				}
 				else
-					ToolTip("Show a blinking sprite at random intervals", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.BlinkingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 				oldCursorPos = ImGui::GetCursorPos();
 				ImGui::SetCursorPos(subHeaderBtnPos);
@@ -6394,14 +6396,14 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				////////////////////////////////////////////////// MOTION INHERIT /////////////////////////////////////////////////////////////////////////
 
 				subHeaderBtnPos = { ImGui::GetWindowWidth() - headerBtnSize.x * 8, ImGui::GetCursorPosY() };
-				if (ImGui::CollapsingHeader("Motion Inherit", ImGuiTreeNodeFlags_AllowOverlap) && hasParent)
+				if (ImGui::CollapsingHeader(LangCStr("layer.MotionInherit"), ImGuiTreeNodeFlags_AllowOverlap) && hasParent)
 				{
-					ToolTip("Copy the motion of another layer", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.MotionInheritTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					BetterIndent(indentSize, "motioninherit" + _id);
 
 					if (hasParent)
 					{
-						if (LesserButton("View Inheritance Graph"))
+						if (LesserButton(LangCStr("layer.ViewGraph")))
 						{
 							//ImGui::OpenPopup("Inheritance Graph##motionInheritanceGraphPopup");
 							_inheritanceGraphOpen = true;
@@ -6411,61 +6413,64 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 						float md = _motionDelay;
 						AddResetButton("motionDelay", _motionDelay, 0.f, _pLayerMan->_appConfig, &style);
-						if (FloatSliderDrag("Delay", &md, 0.0, 1.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType))
+						if (FloatSliderDrag(LangCStr("layer.Desync"), &md, 0.0, 1.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType))
 							_motionDelay = Clamp(md, 0.0, 1.0);
 
-						ToolTip("The time before this layer follows the parent's motion", &_pLayerMan->_appConfig->_hoverTimer, true);
+						ToolTip(LangCStr("layer.DesyncTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("motionDrag", _motionDrag, 0.f, _pLayerMan->_appConfig, &style);
-						if (FloatSliderDrag("Drag", &_motionDrag, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+						if (FloatSliderDrag(LangCStr("layer.Drag"), &_motionDrag, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 							_motionDrag = Clamp(_motionDrag, 0.f, .999f);
-						ToolTip("Makes the layer slower to reach its target position", &_pLayerMan->_appConfig->_hoverTimer, true);
+						ToolTip(LangCStr("layer.DragTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("motionSpring", _motionSpring, 0.f, _pLayerMan->_appConfig, &style);
-						if (FloatSliderDrag("Spring", &_motionSpring, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+						if (FloatSliderDrag(LangCStr("layer.Spring"), &_motionSpring, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 							_motionSpring = Clamp(_motionSpring, 0.f, .999f);
-						ToolTip("Makes the layer slower to change direction", &_pLayerMan->_appConfig->_hoverTimer, true);
+						ToolTip(LangCStr("layer.SpringTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("motionDistLimit", _distanceLimit, -1.f, _pLayerMan->_appConfig, &style);
-						FloatSliderDrag("Distance limit", &_distanceLimit, 0.0, 100.f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-						ToolTip("Limits how far this layer can stray from the parent's position\n(Set to -1 for no limit)", &_pLayerMan->_appConfig->_hoverTimer, true);
+						FloatSliderDrag(LangCStr("layer.DistLimit"), &_distanceLimit, 0.0, 100.f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+						ToolTip(LangCStr("layer.DistLimitTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("rotationEffect", _rotationEffect, 0.f, _pLayerMan->_appConfig, &style);
-						FloatSliderDrag("Rotation effect", &_rotationEffect, -5.f, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType);
-						ToolTip("The amount of rotation to apply\n(based on the pivot point's distance from the layer's center)", &_pLayerMan->_appConfig->_hoverTimer, true);
+						FloatSliderDrag(LangCStr("layer.RotEffect"), &_rotationEffect, -5.f, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType);
+						ToolTip(LangCStr("layer.RotEffectTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("stretchReset", _motionStretch, MS_None, _pLayerMan->_appConfig, &style);
-						ImGui::Combo("Stretch", (int*)&_motionStretch, g_motionStretchNames, MotionStretch_End);
-						ToolTip("Stretch the sprite along with the motion.\nUses the pivot point as the center of stretch.", &_pLayerMan->_appConfig->_hoverTimer);
+						std::vector<const char*> stretchNames;
+						for (auto& name : g_motionStretchNames)
+							stretchNames.push_back(LangCStr(name));
+						ImGui::Combo(LangCStr("layer.Stretch"), (int*)&_motionStretch, stretchNames.data(), MotionStretch_End);
+						ToolTip(LangCStr("layer.StretchTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						if (_motionStretch != MS_None)
 						{
 							AddResetButton("stretchStrengthReset", _motionStretchStrength, sf::Vector2f(1.0f, 1.0f), _pLayerMan->_appConfig, &style);
-							Float2SliderDrag("Stretch strength", &_motionStretchStrength.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-							ToolTip("Set the strength of the stretch effect.", &_pLayerMan->_appConfig->_hoverTimer);
+							Float2SliderDrag(LangCStr("layer.StretchStr"), &_motionStretchStrength.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+							ToolTip(LangCStr("layer.StretchStrTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 							AddResetButton("minStretchReset", _stretchScaleMin, sf::Vector2f(0.5f, 0.5f), _pLayerMan->_appConfig, &style);
-							Float2SliderDrag("Min Scale", &_stretchScaleMin.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-							ToolTip("Set the minimum scale that stretch can apply.", &_pLayerMan->_appConfig->_hoverTimer);
+							Float2SliderDrag(LangCStr("layer.StretchMin"), &_stretchScaleMin.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+							ToolTip(LangCStr("layer.StretchMinTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 							AddResetButton("maxStretchReset", _stretchScaleMax, sf::Vector2f(2.0f, 2.0f), _pLayerMan->_appConfig, &style);
-							Float2SliderDrag("Max Scale", &_stretchScaleMax.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-							ToolTip("Set the maximum scale that stretch can apply.", &_pLayerMan->_appConfig->_hoverTimer);
+							Float2SliderDrag(LangCStr("layer.StretchMax"), &_stretchScaleMax.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+							ToolTip(LangCStr("layer.StretchMaxTT"), &_pLayerMan->_appConfig->_hoverTimer);
 						}
 
-						ImGui::Checkbox("Ignore pivots", &_physicsIgnorePivots);
-						ToolTip("Ignores the position of the layer's pivot point\nwhen calculating stretch and rotation.", &_pLayerMan->_appConfig->_hoverTimer);
+						ImGui::Checkbox(LangCStr("layer.IgnorePivots"), &_physicsIgnorePivots);
+						ToolTip(LangCStr("layer.IgnorePivotsTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						if (_preCropPivot.x > -99999)
 						{
-							if (LesserButton("Clear Pre-crop pivot"))
+							if (LesserButton(LangCStr("layer.ClearCropPivot")))
 							{
 								_clearingPreCropPivot = true;
 							}
-							ToolTip("If you used the Optimise function,\nwe stored the old pivot to keep your physics consistent.\nUse this to clear that stored value and go back to real physics settings.", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.ClearCropPivotTT"), &_pLayerMan->_appConfig->_hoverTimer);
 						}
 						bool confirmClearPivot = 0;
-						ConfirmModal("Clear Pre-Crop Pivot", &confirmClearPivot, _clearingPreCropPivot);
+						ConfirmModal(LangCStr("layer.ClearCropPivot"), &confirmClearPivot, _clearingPreCropPivot);
 						if (confirmClearPivot)
 						{
 							_preCropPivot = { -99999, 0 };
@@ -6479,60 +6484,61 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, { 0,0 });
 
 							if (ImGui::RadioButton("##topleft", _weightDirection == sf::Vector2f(-1.0, -1.0))) { _weightDirection = { -1.0, -1.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine();
 							if (ImGui::RadioButton("##top", _weightDirection == sf::Vector2f(0.0, -1.0))) { _weightDirection = { 0.0, -1.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine();
 							if (ImGui::RadioButton("##topRight", _weightDirection == sf::Vector2f(1.0, -1.0))) { _weightDirection = { 1.0, -1.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 							if (ImGui::RadioButton("##left", _weightDirection == sf::Vector2f(-1.0, 0.0))) { _weightDirection = { -1.0, 0.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine();
 							if (ImGui::RadioButton("##middle", _weightDirection == sf::Vector2f(0.0, 0.0))) { _weightDirection = { 0.0, 0.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine();
 							if (ImGui::RadioButton("##right", _weightDirection == sf::Vector2f(1.0, 0.0))) { _weightDirection = { 1.0, 0.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine(0, spacing * 2);
 							ImGui::Text("Weight Direction");
 
 							ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, { 0,spacingY * 2 });
 
 							if (ImGui::RadioButton("##bottomleft", _weightDirection == sf::Vector2f(-1.0, 1.0))) { _weightDirection = { -1.0, 1.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine();
 							if (ImGui::RadioButton("##bottom", _weightDirection == sf::Vector2f(0.0, 1.0))) { _weightDirection = { 0.0, 1.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 							ImGui::SameLine();
 							if (ImGui::RadioButton("##bottomright", _weightDirection == sf::Vector2f(1.0, 1.0))) { _weightDirection = { 1.0, 1.0 }; }
-							ToolTip("Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.WeightSelectTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 							ImGui::PopStyleVar(2);
 						}
+						
 
-						ImGui::Checkbox("Hide with Parent", &_hideWithParent);
-						ToolTip("Hide this layer when the parent is hidden.", &_pLayerMan->_appConfig->_hoverTimer);
+						ImGui::Checkbox(LangCStr("layer.HideWithParent"), &_hideWithParent);
+						ToolTip(LangCStr("layer.HideWithParentTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-						ImGui::Checkbox("Inherit Tint", &_inheritTint);
-						ToolTip("Inherit the tint color of the parent layer.", &_pLayerMan->_appConfig->_hoverTimer);
+						ImGui::Checkbox(LangCStr("layer.InheritTint"), &_inheritTint);
+						ToolTip(LangCStr("layer.InheritTintTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-						ImGui::Checkbox("Allow Individual Motion", &_allowIndividualMotion);
-						ToolTip("Enable the original motion settings in addition to the parent.", &_pLayerMan->_appConfig->_hoverTimer);
+						ImGui::Checkbox(LangCStr("layer.AllowIndivMotion"), &_allowIndividualMotion);
+						ToolTip(LangCStr("layer.AllowIndivMotionTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 					}
 
 					BetterUnindent("motioninherit" + _id);
 				}
 				else
-					ToolTip("Copy the motion of another layer", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.MotionInheritTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 
 				oldCursorPos = ImGui::GetCursorPos();
 				ImGui::SetCursorPos(subHeaderBtnPos);
 				LayerInfo* oldMp = _pLayerMan->GetLayer(_motionParent);
-				std::string mpName = oldMp ? oldMp->_name : "Off";
+				std::string mpName = oldMp ? oldMp->_name : LangCStr("common.Off");
 				ImGui::SetNextItemWidth(headerBtnSize.x * 7);
 				std::function<bool(const LayerManager::LayerInfo&)> mpComboFilter = [&](const LayerManager::LayerInfo& fLayer) {
 					if (fLayer._id != _id && fLayer._motionParent != _id && fLayer._isFolder == false)
@@ -6559,48 +6565,51 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					if (!indivEnabled)
 						ImGui::SetNextItemOpen(false);
 
-					if (ImGui::CollapsingHeader("Individual Motion", ImGuiTreeNodeFlags_AllowOverlap))
+					if (ImGui::CollapsingHeader(LangCStr("layer.IndivMotion"), ImGuiTreeNodeFlags_AllowOverlap))
 					{
+						ToolTip(LangCStr("layer.IndivMotionTT"), &_pLayerMan->_appConfig->_hoverTimer);
+
 						BetterIndent(indentSize, "indivMotion" + _id);
 
 						if (ImGui::BeginTabBar("##indivMotionTabs"))
 						{
-							if (ImGui::BeginTabItem("Talking"))
+							if (ImGui::BeginTabItem(LangCStr("layer.Talking")))
 							{
-								std::vector<const char*> bobOptions = { "None", "Loudness", "Regular", "Once" };
-								if (ImGui::BeginCombo("Motion Type", bobOptions[_bounceType]))
+								std::vector<const char*> bobOptions = { "common.None", "motion.Loudness", "motion.Regular", "motion.Once" };
+								if (ImGui::BeginCombo(LangCStr("layer.MotionType"), LangCStr(bobOptions[_bounceType])))
 								{
-									if (ImGui::Selectable("None", _bounceType == BounceNone))
+									if (ImGui::Selectable(LangCStr("common.None"), _bounceType == BounceNone))
 										_bounceType = BounceNone;
-									ToolTip("No Talking Motion", &_pLayerMan->_appConfig->_hoverTimer);
-									if (ImGui::Selectable("Loudness", _bounceType == BounceLoudness))
+									ToolTip(LangCStr("motion.NoneTT"), &_pLayerMan->_appConfig->_hoverTimer);
+									if (ImGui::Selectable(LangCStr("motion.Loudness"), _bounceType == BounceLoudness))
 										_bounceType = BounceLoudness;
-									ToolTip("Motion is determined by the audio level", &_pLayerMan->_appConfig->_hoverTimer);
-									if (ImGui::Selectable("Regular", _bounceType == BounceRegular))
+									ToolTip(LangCStr("motion.LoudnessTT"), &_pLayerMan->_appConfig->_hoverTimer);
+									if (ImGui::Selectable(LangCStr("motion.Regular"), _bounceType == BounceRegular))
 										_bounceType = BounceRegular;
-									ToolTip("Fixed motion, on a regular time interval", &_pLayerMan->_appConfig->_hoverTimer);
-									if (ImGui::Selectable("Once", _bounceType == BounceOnce))
+									ToolTip(LangCStr("motion.RegularTT"), &_pLayerMan->_appConfig->_hoverTimer);
+									if (ImGui::Selectable(LangCStr("motion.Once"), _bounceType == BounceOnce))
 										_bounceType = BounceOnce;
-									ToolTip("One bounce, when you start talking", &_pLayerMan->_appConfig->_hoverTimer);
+									ToolTip(LangCStr("motion.OnceTT"), &_pLayerMan->_appConfig->_hoverTimer);
 									ImGui::EndCombo();
 								}
-								ToolTip("Select the talking motion type", &_pLayerMan->_appConfig->_hoverTimer);
+								ToolTip(LangCStr("layer.MotionTypeTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 								if (_bounceType != BounceNone)
 								{
+									ImGui::PushID("talkingMotion");
 									AddResetButton("bounceMoveReset", _bounceMove, sf::Vector2f( 0.0, 0.0 ), _pLayerMan->_appConfig, &style);
 									float data[2] = { _bounceMove.x, _bounceMove.y };
-									if (Float2SliderDrag("Move##talkingMove", data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Move"), data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 										_bounceMove = { data[0], data[1] };
-									ToolTip("The max distance the sprite will move", &_pLayerMan->_appConfig->_hoverTimer, true);
+									ToolTip(LangCStr("layer.MoveTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("bouncerotatereset", _bounceRotation, 0.0f, _pLayerMan->_appConfig, &style);
-									FloatSliderDrag("Rotation##talkingRot", &_bounceRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
-									ToolTip("The amount the sprite will rotate", &_pLayerMan->_appConfig->_hoverTimer, true);
+									FloatSliderDrag(LangCStr("transform.Rot"), &_bounceRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
+									ToolTip(LangCStr("layer.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("breathscale", _bounceScale, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 									float data2[2] = { _bounceScale.x, _bounceScale.y };
-									if (Float2SliderDrag("Scale##talkingScale", data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Scale"), data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 									{
 										if (!_bounceScaleConstrain)
 										{
@@ -6616,55 +6625,60 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 											_bounceScale = { data2[1] , data2[1] };
 										}
 									}
-									ToolTip("The amount added to the sprite's scale", &_pLayerMan->_appConfig->_hoverTimer, true);
+									ToolTip(LangCStr("layer.ScaleTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									ImGui::PushID("BounceScaleConstrain"); {
-										ImGui::Checkbox("Constrain", &_bounceScaleConstrain);
-										ToolTip("Keep the X / Y scale the same", &_pLayerMan->_appConfig->_hoverTimer);
+										ImGui::Checkbox(LangCStr("transform.Constrain"), &_bounceScaleConstrain);
+										ToolTip(LangCStr("transform.ConstrainTT"), &_pLayerMan->_appConfig->_hoverTimer);
 									}ImGui::PopID(); //bouncescaleconstrain
 
 
 									if (_bounceType == BounceRegular || _bounceType == BounceOnce)
 									{
 										AddResetButton("bobtime", _bounceFrequency, 0.333f, _pLayerMan->_appConfig, &style);
-										FloatSliderDrag("Cycle time##bounceCycleTime", &_bounceFrequency, 0.0, 2.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
-										ToolTip("The time taken to complete one full motion", &_pLayerMan->_appConfig->_hoverTimer, true);
+										FloatSliderDrag(LangCStr("layer.CycleTime"), &_bounceFrequency, 0.0, 2.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+										ToolTip(LangCStr("layer.CycleTimeTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 									}
+
+									ImGui::PopID();
 								}
 
 								LayerInfo* oldSync = _pLayerMan->GetLayer(bounceTimerID);
-								std::string syncName = oldSync ? oldSync->_name : "Off";
+								std::string syncName = oldSync ? oldSync->_name : LangCStr("common.Off");
 
 								std::function<bool(const LayerManager::LayerInfo&)> syncComboFilter = [&](const LayerManager::LayerInfo& fLayer) {
 									return (fLayer._id != _id && fLayer.bounceTimerID != _id && fLayer._isFolder == false);
 									};
 
-								LayerSelectCombo("Sync to layer##Talk", syncName, bounceTimerID, syncComboFilter);
-
-								ToolTip("Sync the talk motion timer of this layer\nto any other layer", &_pLayerMan->_appConfig->_hoverTimer);
+								ImGui::PushID("TalkSync");
+								LayerSelectCombo(LangCStr("layer.SyncToLayer"), syncName, bounceTimerID, syncComboFilter);
+								ToolTip(LangCStr("layer.TalkSyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
+								ImGui::PopID();
 
 								ImGui::EndTabItem();
 							}
-							ToolTip("Move the sprite whilst talking", &_pLayerMan->_appConfig->_hoverTimer);
+							ToolTip(LangCStr("layer.TalkingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-							if (ImGui::BeginTabItem("Idle"))
+							if (ImGui::BeginTabItem(LangCStr("layer.Idle")))
 							{
-								ImGui::Checkbox("Do Idle Motion", &_idleMotionEnabled);
+								ImGui::PushID("IdleMotion");
+
+								ImGui::Checkbox(LangCStr("layer.IdleEnable"), &_idleMotionEnabled);
 								if (_idleMotionEnabled)
 								{
 									AddResetButton("breathmove", _breathMove, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 									float data[2] = { _breathMove.x, _breathMove.y };
-									if (Float2SliderDrag("Move##idleMove", data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Move"), data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 										_breathMove = { data[0], data[1] };
-									ToolTip("The max distance the sprite will move", &_pLayerMan->_appConfig->_hoverTimer, true);
+									ToolTip(LangCStr("layer.MoveTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("breathrotate", _breathRotation, 0.0f, _pLayerMan->_appConfig, &style);
-									FloatSliderDrag("Rotation##idleRotate", &_breathRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
-									ToolTip("The amount the sprite will rotate", &_pLayerMan->_appConfig->_hoverTimer, true);
+									FloatSliderDrag(LangCStr("transform.Rot"), &_breathRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
+									ToolTip(LangCStr("layer.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("breathscale", _breathScale, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 									float data2[2] = { _breathScale.x, _breathScale.y };
-									if (Float2SliderDrag("Scale##idleScale", data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Scale"), data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 									{
 										if (!_breathScaleConstrain)
 										{
@@ -6680,60 +6694,63 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 											_breathScale = { data2[1] , data2[1] };
 										}
 									}
-									ToolTip("The amount added to the sprite's scale", &_pLayerMan->_appConfig->_hoverTimer, true);
+									ToolTip(LangCStr("layer.ScaleTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									ImGui::PushID("BreathScaleConstrain"); {
-										ImGui::Checkbox("Constrain", &_breathScaleConstrain);
-										ToolTip("Keep the X / Y scale the same", &_pLayerMan->_appConfig->_hoverTimer);
+										ImGui::Checkbox(LangCStr("transform.Constrain"), &_breathScaleConstrain);
+										ToolTip(LangCStr("transform.ConstrainTT"), &_pLayerMan->_appConfig->_hoverTimer);
 									}ImGui::PopID(); //breathscaleconstrain
 
-									ImGui::Checkbox("Circular Motion", &_breathCircular);
-									ToolTip("Move the sprite in a circle instead of a line", &_pLayerMan->_appConfig->_hoverTimer);
+									ImGui::Checkbox(LangCStr("layer.IdleCircular"), &_breathCircular);
+									ToolTip(LangCStr("layer.IdleCircularTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
-									ImGui::Checkbox("Continue Whilst Talking", &_breatheWhileTalking);
-									ToolTip("Idle animation continues whilst talking", &_pLayerMan->_appConfig->_hoverTimer);
+									ImGui::Checkbox(LangCStr("layer.IdleWhilstTalking"), &_breatheWhileTalking);
+									ToolTip(LangCStr("layer.IdleWhilstTalkingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 									AddResetButton("breathfreq", _breathFrequency, 4.f, _pLayerMan->_appConfig, &style);
-									FloatSliderDrag("Cycle Time##breathcycletime", &_breathFrequency, 0.0, 10.f, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
-									ToolTip("The time taken to complete one full motion", &_pLayerMan->_appConfig->_hoverTimer, true);
+									FloatSliderDrag(LangCStr("layer.CycleTime"), &_breathFrequency, 0.0, 10.f, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+									ToolTip(LangCStr("layer.CycleTimeTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
-									ImGui::Checkbox("Change Color", &_doBreathTint);
-									ToolTip("Interpolate the active sprite's Tint color with\nthis one along with the idle animation", &_pLayerMan->_appConfig->_hoverTimer);
+									ImGui::Checkbox(LangCStr("layer.IdleColor"), &_doBreathTint);
+									ToolTip(LangCStr("layer.IdleColorTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 									if (_doBreathTint)
 									{
 										AddResetButton("breathtintreset", _breathTint, _sprites[SP_IDLE].tint, _pLayerMan->_appConfig, &style);
-										ImGui::ColorEdit4("Tint##BreathTint", &_breathTint.x, ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_NoInputs);
+										ImGui::ColorEdit4(LangCStr("layer.IdleColorTint"), &_breathTint.x, ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_NoInputs);
 									}
+
 								}
 
 								LayerInfo* oldSync = _pLayerMan->GetLayer(motionTimerID);
-								std::string syncName = oldSync ? oldSync->_name : "Off";
+								std::string syncName = oldSync ? oldSync->_name : LangCStr("common.Off");
 								std::function<bool(const LayerManager::LayerInfo&)> syncComboFilter = [&](const LayerManager::LayerInfo& fLayer) {
 									return (fLayer._id != _id && fLayer.motionTimerID != _id && fLayer._isFolder == false);
 									};
 
-								LayerSelectCombo("Sync to layer##Idle", syncName, motionTimerID, syncComboFilter);
-								ToolTip("Sync the idle motion timer of this layer\nto any other layer", &_pLayerMan->_appConfig->_hoverTimer);
+								LayerSelectCombo(LangCStr("layer.SyncToLayer"), syncName, motionTimerID, syncComboFilter);
+								ToolTip(LangCStr("layer.IdleSyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
+								
+								ImGui::PopID(); //IdleMotion
 
 								ImGui::EndTabItem();
 							}
 
-							if (ImGui::BeginTabItem("Constant"))
+							if (ImGui::BeginTabItem(LangCStr("layer.Constant")))
 							{
-								if (ImGui::Button("Reset"))
+								if (ImGui::Button(LangCStr("layer.ConstantReset")))
 								{
 									_storedConstantScale = { 1.f, 1.f };
 									_storedConstantPos = { 0,0 };
 									_storedConstantRot = 0;
 								}
-								ToolTip("Reset the stored constant motion", &_pLayerMan->_appConfig->_hoverTimer);
+								ToolTip(LangCStr("layer.ConstantResetTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 								AddResetButton("rotspeedreset", _constantRot, 0.0, _pLayerMan->_appConfig, &style);
 								float cRot = _constantRot;
-								if (FloatSliderDrag("Rotation Speed", &cRot, -360, 360, "%.1f deg/s", 0, _pLayerMan->_uiConfig->_numberEditType))
+								if (FloatSliderDrag(LangCStr("layer.ConstantRot"), &cRot, -360, 360, "%.1f deg/s", 0, _pLayerMan->_uiConfig->_numberEditType))
 									_constantRot = cRot;
-								ToolTip("Continuously rotate the sprite with this speed \n(degrees per second)", &_pLayerMan->_appConfig->_hoverTimer, true);
+								ToolTip(LangCStr("layer.ConstantRotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 								ImGui::EndTabItem();
 							}
 
@@ -6741,14 +6758,13 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						}
 						BetterUnindent("indivMotion" + _id);
 					}
+					else if (indivEnabled)
+					{
+						ToolTip(LangCStr("layer.IndivMotionTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
+					}
 					headerSize = ImGui::GetItemRectSize();
 					headerPosition = ImGui::GetItemRectMin();
-
-					if (indivEnabled)
-					{
-						ToolTip("Set motion during talking, when idle,\nor to occur constantly.", &_pLayerMan->_appConfig->_hoverTimer);
-					}
 
 					auto oldCursorPos = ImGui::GetCursorPos();
 					ImGui::SetCursorPos(subHeaderBtnPos);
@@ -6768,7 +6784,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							_bounceType = _lastEnabledBounceType;
 						}
 					}
-					ToolTip("Quickly enable/disable Talking motion", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.TalkingToggle"), &_pLayerMan->_appConfig->_hoverTimer);
 					ImGui::SameLine();
 					if (_idleMotionEnabled)
 					{
@@ -6780,7 +6796,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						if (LesserButton("I##IdleEnableHeader", { UIUnit, UIUnit }, false))
 							_idleMotionEnabled = true;
 					}
-					ToolTip("Quickly enable/disable Idle motion", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.IdleToggle"), &_pLayerMan->_appConfig->_hoverTimer);
 
 
 					ImGui::SetCursorPos(oldCursorPos);
@@ -6795,7 +6811,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						headerSize.x -= UIUnit * 1.5;
 						ImGui::SetCursorScreenPos(headerPosition);
 						ImGui::InvisibleButton("indivMotionDisabledTooltip", headerSize);
-						ToolTip("This is disabled by default while Motion Inherit is used.\nYou can re-enable it in the Motion Inherit settings.", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("layer.IndivDisabledTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					}
 
 					subHeaderBtnPos.x = ImGui::GetContentRegionMax().x - UIUnit;
@@ -6808,9 +6824,9 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					}
 					ImGui::PopStyleVar(2);
 					if (_allowIndividualMotion)
-						ToolTip("Disable Individual Motion alongide Motion Inherit\n(See Motion Inherit settings)", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("layer.IndivToggleTT1"), &_pLayerMan->_appConfig->_hoverTimer);
 					else
-						ToolTip("Enable Individual Motion alongide Motion Inherit\n(See Motion Inherit settings)", &_pLayerMan->_appConfig->_hoverTimer);
+						ToolTip(LangCStr("layer.IndivToggleTT2"), &_pLayerMan->_appConfig->_hoverTimer);
 
 
 					ImGui::SetCursorPos(curpos);

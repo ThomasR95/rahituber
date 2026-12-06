@@ -397,7 +397,137 @@ static void InitLangEN()
 	SetLangStr("comp.ClipMulti", "Clip to Multiple");
 	SetLangStr("comp.ClipMultiTT", "Select multiple layers to clip this layer to");
 
+	SetLangStr("layer.TalkThreshold", "Talk Threshold");
+	SetLangStr("layer.TalkThresholdTT", "Talk Threshold");
 
+	SetLangStr("layer.TalkSprite", "Use Talk Sprite");
+	SetLangStr("layer.TalkSpriteTT", "Swap to the 'talk' sprite when Talk Threshold is reached");
+	SetLangStr("layer.SmoothInput", "Smooth Input");
+	SetLangStr("layer.SmoothInputTT", "Smooth the audio input coming into this layer");
+	SetLangStr("layer.SmoothInputTT2", "Set how much smoothing to apply.");
+	SetLangStr("layer.MoreTalkSettings", "More Talk settings...");
+	SetLangStr("layer.RestartTalkAnim", "Restart talk anim when activated");
+	SetLangStr("layer.RestartTalkAnimTT", "Restarts the 'talk' anim when swapping to it");
+	SetLangStr("layer.SmoothTint", "Smooth Tint");
+	SetLangStr("layer.SmoothTintTT", "Smoothly transition between the Idle and Talk tint colors");
+	SetLangStr("layer.PhonemeDetect", "Phoneme Detection");
+	SetLangStr("layer.PhonemeDetectTT", "Use phoneme detection to switch sprites when talking");
+	SetLangStr("layer.SeparateTint", "Separate Tints");
+	SetLangStr("layer.SeparateTintTT", "Define separate tint colours for each phoneme");
+	
+	SetLangStr("layer.Screaming", "Screaming");
+	SetLangStr("layer.ScreamingTT", "Swap to a different sprite when reaching a second audio threshold");
+	SetLangStr("layer.ScreamThreshold", "Scream Threshold");
+	SetLangStr("layer.ScreamThresholdTT", "The audio level needed to trigger the screaming state");
+	SetLangStr("layer.MinScreamTime", "Min Time");
+	SetLangStr("layer.MinScreamTimeTT", "The minimum time the scream sprite should appear for\n(To eliminate flickering at the threshold)");
+	SetLangStr("layer.Vibrate", "Vibrate");
+	SetLangStr("layer.VibrateTT", "Randomly shake the sprite whilst screaming");
+	SetLangStr("layer.VibrateAmt", "Vibrate Amount");
+	SetLangStr("layer.VibrateAmtTT", "The distance of the vibration");
+	SetLangStr("layer.VibrateSpd", "Vibrate Speed");
+	SetLangStr("layer.VibrateSpdTT", "The speed of the vibration");
+
+	SetLangStr("layer.Blinking", "Blinking");
+	SetLangStr("layer.BlinkingTT", "Show a blinking sprite at random intervals");
+	SetLangStr("layer.BlinkTalk", "Blink While Talking");
+	SetLangStr("layer.BlinkTalkTT", "Show another blinking sprite whilst talking");
+	SetLangStr("layer.BlinkDur", "Blink Duration");
+	SetLangStr("layer.BlinkDurTT", "The amount of time to show the blinking sprite");
+	SetLangStr("layer.BlinkDelay", "Blink Delay");
+	SetLangStr("layer.BlinkDelayTT", "The amount of time between blinks");
+	SetLangStr("layer.BlinkVar", "Variation");
+	SetLangStr("layer.BlinkVarTT", "Adds a random variation to the Blink Delay.\nThis sets the maximum variation allowed.");
+	SetLangStr("layer.BlinkSyncTT", "Sync the blink timer of this layer to\nany other layer");
+
+	SetLangStr("layer.SyncToLayer", "Sync to Layer");
+
+	SetLangStr("layer.MotionInherit", "Motion Inherit");
+	SetLangStr("layer.MotionInheritTT", "Copy the motion of another layer");
+	SetLangStr("layer.ViewGraph", "View Inheritance Graph");
+	SetLangStr("layer.Desync", "Desync");
+	SetLangStr("layer.DesyncTT", "The time before this layer follows the parent's motion");
+	SetLangStr("layer.Drag", "Drag");
+	SetLangStr("layer.DragTT", "Makes the layer slower to reach its target position");
+	SetLangStr("layer.Spring", "Spring");
+	SetLangStr("layer.SpringTT", "Makes the layer slower to change direction");
+	SetLangStr("layer.DistLimit", "Distance limit");
+	SetLangStr("layer.DistLimitTT", "Limits how far this layer can stray from the parent's position\n(Type -1 for no limit)");
+	SetLangStr("layer.RotEffect", "Rotation effect");
+	SetLangStr("layer.RotEffectTT", "The amount of rotation to apply\n(based on the pivot point's distance from the layer's center)");
+	SetLangStr("layer.Stretch", "Stretch");
+	SetLangStr("layer.StretchTT", "Stretch the sprite along with the motion.\nUses the pivot point as the center of stretch.");
+	SetLangStr("stretch.Linear", "Linear");
+	SetLangStr("stretch.PrsvVolume", "Preserve Volume");
+	SetLangStr("layer.StretchStr", "Stretch strength");
+	SetLangStr("layer.StretchStrTT", "Set the strength of the stretch effect.");
+	SetLangStr("layer.StretchMin", "Min Scale");
+	SetLangStr("layer.StretchMinTT", "Set the minimum scale that stretch can apply.");
+	SetLangStr("layer.StretchMax", "Max Scale");
+	SetLangStr("layer.StretchMaxTT", "Set the maximum scale that stretch can apply.");
+	SetLangStr("layer.IgnorePivots", "Ignore pivots");
+	SetLangStr("layer.IgnorePivotsTT", "Ignores the position of the layer's pivot point\nwhen calculating stretch and rotation.");
+	SetLangStr("layer.ClearCropPivot", "Clear Pre-crop pivot");
+	SetLangStr("layer.ClearCropPivotTT", "If you used the Optimise function,\nwe stored the old pivot to keep your physics consistent.\nUse this to clear that stored value and go back to real physics settings.");
+	SetLangStr("layer.WeightSelectTT", "Manually set the direction of the heaviest\npart of the sprite.\n(Normally calculated from the pivot location)");
+	SetLangStr("layer.HideWithParent", "Hide with Parent");
+	SetLangStr("layer.HideWithParentTT", "Hide this layer when the parent is hidden.");
+	SetLangStr("layer.InheritTint", "Inherit Tint");
+	SetLangStr("layer.InheritTintTT", "Inherit the tint color of the parent layer.");
+	SetLangStr("layer.AllowIndivMotion", "Allow Individual Motion");
+	SetLangStr("layer.AllowIndivMotionTT", "Enable the original motion settings in addition to the parent.");
+
+	SetLangStr("layer.IndivMotion", "Individual Motion");
+	SetLangStr("layer.IndivMotionTT", "Set motion during talking, when idle,\nor to occur constantly.");
+	SetLangStr("layer.IndivDisabledTT", "This is disabled by default while Motion Inherit is used.\nYou can re-enable it in the Motion Inherit settings.");
+	SetLangStr("layer.IndivToggleTT1", "Disable Individual Motion alongide Motion Inherit\n(See Motion Inherit settings)");
+	SetLangStr("layer.IndivToggleTT2", "Enable Individual Motion alongide Motion Inherit\n(See Motion Inherit settings)");
+	SetLangStr("layer.Talking", "Talking");
+	SetLangStr("layer.TalkingTT", "Move the sprite whilst talking");
+	SetLangStr("layer.TalkingToggle", "Quickly enable/disable Talking motion");
+	SetLangStr("motion.Loudness", "Loudness");
+	SetLangStr("motion.Regular", "Regular");
+	SetLangStr("motion.Once", "Once");
+	SetLangStr("motion.NoneTT", "No Talking Motion");
+	SetLangStr("motion.LoudnessTT", "Motion is determined by the audio level");
+	SetLangStr("motion.RegularTT", "Fixed motion, on a regular time interval");
+	SetLangStr("motion.OnceTT", "One bounce, when you start talking");
+	SetLangStr("layer.MotionType", "Motion Type");
+	SetLangStr("layer.MotionTypeTT", "Select the talking motion type");
+
+	SetLangStr("layer.MoveTT", "The max distance the sprite will move");
+	SetLangStr("layer.RotTT", "The amount the sprite will rotate");
+	SetLangStr("layer.ScaleTT", "The amount added to the sprite's scale");
+	SetLangStr("layer.CycleTime", "Cycle time");
+	SetLangStr("layer.CycleTimeTT", "The time taken to complete one full motion");
+
+	SetLangStr("layer.TalkSyncTT", "Sync the talk motion timer of this layer\nto any other layer");
+
+	SetLangStr("layer.Idle", "Idle");
+	SetLangStr("layer.IdleEnable", "Do Idle Motion");
+	SetLangStr("layer.IdleToggle", "Quickly enable/disable Idle motion");
+	SetLangStr("layer.IdleCircular", "Circular Motion");
+	SetLangStr("layer.IdleCircularTT", "Move the sprite in a circle instead of a line");
+	SetLangStr("layer.IdleWhilstTalking", "Continue Whilst Talking");
+	SetLangStr("layer.IdleWhilstTalkingTT", "Idle animation continues whilst talking");
+	SetLangStr("layer.IdleColor", "Change Color");
+	SetLangStr("layer.IdleColorTT", "Interpolate the active sprite's Tint color with\nthis one along with the idle animation");
+	SetLangStr("layer.IdleColorTint", "Tint");
+
+	SetLangStr("layer.IdleSyncTT", "Sync the idle motion timer of this layer\nto any other layer");
+
+	SetLangStr("layer.Constant", "Constant");
+	SetLangStr("layer.ConstantReset", "Reset");
+	SetLangStr("layer.ConstantResetTT", "Reset the stored constant motion");
+	SetLangStr("layer.ConstantRot", "Rotation Speed");
+	SetLangStr("layer.ConstantRotTT", "Continuously rotate the sprite with this speed \n(degrees per second)");
+
+	SetLangStr("transform.Pos", "Position");
+	SetLangStr("transform.Move", "Move");
+	SetLangStr("transform.Rot", "Rotation");
+	SetLangStr("transform.Scale", "Scale");
+	SetLangStr("transform.Constrain", "Constrain");
+	SetLangStr("transform.ConstrainTT", "Keep the X / Y scale the same");
 }
 
 
