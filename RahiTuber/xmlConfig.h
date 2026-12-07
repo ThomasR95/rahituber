@@ -19,6 +19,8 @@ public:
 
 	bool saveLangFile();
 
+	bool loadLangFile(const std::string& langFileName);
+
 	std::string getSettingsFilePath() { return _settingsFileName; }
 
 	std::string _errorMessage = "";

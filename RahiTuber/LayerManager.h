@@ -41,25 +41,25 @@ enum PhonemeMask : int
 class EffectManager;
 
 static std::map<std::string, sf::BlendMode> g_blendmodes = {
-	{"bm.00Normal", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
+	{"bm.b00Normal", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
 												sf::BlendMode::One, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add)},
-	{"bm.01Lighten", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::One, sf::BlendMode::Max,
+	{"bm.b01Lighten", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::One, sf::BlendMode::Max,
 												sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::Add)},
-	{"bm.02Darken", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::One, sf::BlendMode::Min,
+	{"bm.b02Darken", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::One, sf::BlendMode::Min,
 												sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::Add)},
-	{"bm.03Add", sf::BlendMode(sf::BlendMode::SrcAlpha, sf::BlendMode::One, sf::BlendMode::Add,
+	{"bm.b03Add", sf::BlendMode(sf::BlendMode::SrcAlpha, sf::BlendMode::One, sf::BlendMode::Add,
 												sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::ReverseSubtract)},
-	{"bm.04Multiply", sf::BlendMode(sf::BlendMode::DstColor, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
+	{"bm.b04Multiply", sf::BlendMode(sf::BlendMode::DstColor, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
 												sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::ReverseSubtract)},
-	{"bm.05Subtract", sf::BlendMode(sf::BlendMode::SrcAlpha, sf::BlendMode::One, sf::BlendMode::ReverseSubtract,
+	{"bm.b05Subtract", sf::BlendMode(sf::BlendMode::SrcAlpha, sf::BlendMode::One, sf::BlendMode::ReverseSubtract,
 												sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::ReverseSubtract)},
-	{"bm.06Overwrite", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::Zero, sf::BlendMode::Add,
+	{"bm.b06Overwrite", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::Zero, sf::BlendMode::Add,
 												sf::BlendMode::One, sf::BlendMode::Zero, sf::BlendMode::Add)},
-	{"bm.07Erase", sf::BlendMode(sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::Add,
+	{"bm.b07Erase", sf::BlendMode(sf::BlendMode::Zero, sf::BlendMode::One, sf::BlendMode::Add,
 												sf::BlendMode::Zero, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add)},
-	{"bm.08Clip", sf::BlendMode(sf::BlendMode::DstAlpha, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
+	{"bm.b08Clip", sf::BlendMode(sf::BlendMode::DstAlpha, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
 												sf::BlendMode::DstAlpha, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add)},
-	{"bm.09Stencil", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
+	{"bm.b09Stencil", sf::BlendMode(sf::BlendMode::One, sf::BlendMode::OneMinusSrcAlpha, sf::BlendMode::Add,
 												sf::BlendMode::SrcAlpha, sf::BlendMode::DstAlpha, sf::BlendMode::Min)},
 };
 
@@ -302,7 +302,7 @@ public:
 		sf::Vector2<double> _pivot = { 0.5, 0.5 };
 		bool _pivotPx = false;
 
-		sf::BlendMode _blendMode = g_blendmodes["bm.00Normal"];
+		sf::BlendMode _blendMode = g_blendmodes["bm.b00Normal"];
 		/*Shader _blendingShader;
 		bool _blendingShaderLoaded = false;*/
 

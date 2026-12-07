@@ -148,6 +148,10 @@ bool xmlConfigLoader::loadCommon()
 	common->QueryAttribute("acceptMergeDuplicates", &_appConfig->_layerManAcceptMergeDuplicates);
 	common->QueryAttribute("savePortableRelativeToXML", &_appConfig->_savePortableRelativeToXML);
 
+	const char* langFile = common->Attribute("languageFile");
+	if (langFile)
+		_uiConfig->_selectedLangFile = langFile;
+
 	auto themeElmt = common->FirstChildElement("Theme");
 
 	while(themeElmt)
@@ -306,6 +310,7 @@ bool xmlConfigLoader::saveCommon()
 			common->SetAttribute("acceptMergeDuplicates", _appConfig->_layerManAcceptMergeDuplicates);
 			common->SetAttribute("savePortableRelativeToXML", _appConfig->_savePortableRelativeToXML);
 
+			common->SetAttribute("languageFile", _uiConfig->_selectedLangFile.c_str());
 
 			auto themeElmt = common->FirstChildElement("Theme");
 
@@ -520,6 +525,7 @@ bool xmlConfigLoader::saveLangFile()
 	_errorMessage = "";
 	tinyxml2::XMLDocument doc;
 
+	fs::create_directories(_appConfig->_appLocation + "/lang/");
 	std::string langFileEng = (_appConfig->_appLocation + "/lang/english.xml");
 	doc.LoadFile(langFileEng.c_str());
 
@@ -555,5 +561,48 @@ bool xmlConfigLoader::saveLangFile()
 	}
 
 	doc.SaveFile(langFileEng.c_str());
+	return true;
+}
+
+bool xmlConfigLoader::loadLangFile(const std::string& langFileName)
+{
+	_errorMessage = "";
+	tinyxml2::XMLDocument doc;
+
+	doc.LoadFile(langFileName.c_str());
+
+	auto root = doc.FirstChildElement();
+	if (!root) 
+	{
+		return false;
+	}
+	else
+	{
+		const char* langName = root->Attribute("Name");
+		if (langName == nullptr)
+			langName = "Unknown";
+
+		auto category = root->FirstChildElement();
+		while (category)
+		{
+			auto item = category->FirstChildElement();
+			while (item)
+			{
+				std::string catName = category->Name();
+				std::string itemName = item->Name();
+
+				std::string itemText = item->GetText();
+
+				std::string key = catName + "." + itemName;
+
+				SetLangStr(key, itemText);
+
+				item = item->NextSiblingElement();
+			}
+			category = category->NextSiblingElement();
+		}
+
+	}
+
 	return true;
 }

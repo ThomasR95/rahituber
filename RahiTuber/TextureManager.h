@@ -59,7 +59,8 @@ public:
 		ICON_DROP,
 		ICON_FILTER_ON,
 		ICON_FILTER_OFF,
-		ICON_TAG
+		ICON_TAG,
+		ICON_LANG
 	};
 
 	void LoadIcons(const std::string& appLocation);

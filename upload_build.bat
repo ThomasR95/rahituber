@@ -18,6 +18,7 @@ REM xcopy /y .\buildnumber.txt .\Delivery\
 xcopy /y .\LICENSE.txt .\Delivery\
 xcopy /y build\RahiTuber\Release\RahiTuber_64.exe Delivery\
 xcopy /y RahiTuber\res\* Delivery\res\*
+xcopy /y RahiTuber\lang\* Delivery\lang\*
 
 
 
@@ -31,3 +32,4 @@ xcopy /y .\buildnumber.txt .\Last_Delivery\
 xcopy /y .\LICENSE.txt .\Last_Delivery\
 xcopy /y build\RahiTuber\Release\RahiTuber_64.exe Last_Delivery\
 xcopy /y RahiTuber\res\* Last_Delivery\res\
+xcopy /y RahiTuber\lang\* Last_Delivery\lang\

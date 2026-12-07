@@ -43,6 +43,8 @@
 
 #include "GamePad.h"
 
+#include "file_browser_modal.h"
+
 // must be last
 #include "websocket.h"
 
@@ -2060,7 +2062,9 @@ public:
 		}
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, { 2,0 });
-		ImGui::BeginTable("##menuVisibility", 2, ImGuiTableFlags_NoBordersInBody | ImGuiTableFlags_SizingStretchSame);
+		ImGui::BeginTable("##menuVisibility", 2, ImGuiTableFlags_NoBordersInBody | ImGuiTableFlags_SizingFixedFit);
+		ImGui::TableSetupColumn("##showhide", 0, ImGui::GetContentRegionAvail().x * 0.5); 
+		ImGui::TableSetupColumn("##pop", 0, ImGui::GetContentRegionAvail().x * 0.5);
 		ImGui::TableNextColumn();
 		if (ImGui::Button(menuShowName.c_str(), { -1, UIUnit }))
 		{
@@ -2083,13 +2087,40 @@ public:
 		}
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, { 2,0 });
-		ImGui::BeginTable("##menuVisibility", 2, ImGuiTableFlags_NoBordersInBody | ImGuiTableFlags_SizingStretchSame);
+		ImGui::BeginTable("##menuPreferences", 3, ImGuiTableFlags_NoBordersInBody | ImGuiTableFlags_SizingFixedFit);
+		ImGui::TableSetupColumn("##help", 0, ImGui::GetContentRegionAvail().x*0.5);
+		ImGui::TableSetupColumn("##prefs", 0, ImGui::GetContentRegionAvail().x * 0.5 - (UIUnit+ style.FramePadding.x * 2.8));
+		ImGui::TableSetupColumn("##lang", 0, UIUnit);
+
 		ImGui::TableNextColumn();
 		menuHelp(style);
 
 		ImGui::TableNextColumn();
 
 		menuAdvanced(style);
+		
+		ImGui::TableNextColumn();
+
+		static imgui_ext::file_browser_modal langBrowser(LangCStr("wnd.Language"), nullptr, nullptr, nullptr, false);
+		langBrowser._acceptedExt = { ".xml" };
+		langBrowser.SetStartingDir(appConfig->_appLocation + "/lang/");
+		float btnSize = UIUnit - style.FramePadding.x*2;
+		if (ImGui::ImageButton("##LANGUAGE", *appConfig->_textureMan.GetIcon(TextureManager::ICON_LANG), { btnSize, btnSize }, sf::Color::Transparent, toSFColor(ImGui::GetStyleColorVec4(ImGuiCol_Text))))
+		{
+			uiConfig->_langPopupActive = true;
+		}
+		ToolTip(LangCStr("wnd.Language"), &appConfig->_hoverTimer);
+		if (langBrowser.render(uiConfig->_langPopupActive, uiConfig->_selectedLangFile, false, false))
+		{
+			uiConfig->_langPopupActive = false;
+			logFmtToFile(appConfig, "Language file selected: %s", uiConfig->_selectedLangFile.c_str());
+			appConfig->_loader->loadLangFile(uiConfig->_selectedLangFile);
+		}
+		else
+		{
+			uiConfig->_langPopupActive = false;
+		}
+
 		ImGui::EndTable();
 		ImGui::PopStyleVar();
 
@@ -3572,8 +3603,12 @@ If you accept, please click the Accept button.
 		logToFile(appConfig, "Creating XML loader");
 		appConfig->_loader = new xmlConfigLoader(appConfig, uiConfig, audioConfig, appConfig->_appLocation + "config.xml");
 
-		appConfig->_loader->saveLangFile();
-
+		std::error_code fsEC;
+		if (!fs::exists(appConfig->_appLocation + "/lang/english.xml", fsEC))
+		{
+			appConfig->_loader->saveLangFile();
+		}
+		
 		bool retry = true;
 		while (retry)
 		{
@@ -3656,6 +3691,14 @@ If you accept, please click the Accept button.
 				}
 			}
 		}
+
+		fs::path langPath(uiConfig->_selectedLangFile);
+		if (!langPath.has_parent_path())
+		{
+			langPath = appConfig->_appLocation + "/lang/" + langPath.u8string();
+			langPath = fs::absolute(langPath, fsEC);
+		}
+		appConfig->_loader->loadLangFile(langPath.u8string());
 
 		InitializePortAudio();
 

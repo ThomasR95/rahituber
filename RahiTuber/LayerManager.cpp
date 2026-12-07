@@ -243,11 +243,11 @@ void LayerManager::Draw(sf::RenderTarget* target, float windowHeight, float wind
 			auto usingBlendmode = layer._blendMode;
 
 			bool blendModeNeedsPremult = 
-				usingBlendmode == g_blendmodes.at("bm.04Multiply")
-				|| usingBlendmode == g_blendmodes.at("bm.00Normal")
-				|| usingBlendmode == g_blendmodes.at("bm.01Lighten")
-				|| usingBlendmode == g_blendmodes.at("bm.02Darken")
-				|| usingBlendmode == g_blendmodes.at("bm.08Clip");
+				usingBlendmode == g_blendmodes.at("bm.b04Multiply")
+				|| usingBlendmode == g_blendmodes.at("bm.b00Normal")
+				|| usingBlendmode == g_blendmodes.at("bm.b01Lighten")
+				|| usingBlendmode == g_blendmodes.at("bm.b02Darken")
+				|| usingBlendmode == g_blendmodes.at("bm.b08Clip");
 
 
 			LayerInfo* clipLayer = GetLayer(layer._clipID);
@@ -271,7 +271,7 @@ void LayerManager::Draw(sf::RenderTarget* target, float windowHeight, float wind
 
 				_blendingShader.setUniform("premult", blendModeNeedsPremult);
 
-				if (usingBlendmode == g_blendmodes.at("bm.02Darken"))
+				if (usingBlendmode == g_blendmodes.at("bm.b02Darken"))
 					_blendingShader.setUniform("invert", true);
 				else
 					_blendingShader.setUniform("invert", false);
@@ -355,9 +355,9 @@ void LayerManager::Draw(sf::RenderTarget* target, float windowHeight, float wind
 				}
 
 				if(layer._isClipInverted)
-					clipState.blendMode = g_blendmodes.at("bm.09Stencil");
+					clipState.blendMode = g_blendmodes.at("bm.b09Stencil");
 				else
-					clipState.blendMode = g_blendmodes.at("bm.00Normal");
+					clipState.blendMode = g_blendmodes.at("bm.b00Normal");
 
 
 				for(int cl = 0; cl < (layer._clipToMultiple ? layer._clipIDs.size() : 1); cl++)
@@ -2603,7 +2603,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 			thisLayer->SetAttribute("pinLoaded", layer._pinLoaded);
 
-			std::string bmName = "bm.00Normal";
+			std::string bmName = "bm.b00Normal";
 			for (auto& bm : g_blendmodes)
 				if (bm.second == layer._blendMode)
 					bmName = bm.first;
@@ -3287,7 +3287,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 
 				thisLayer->QueryBoolAttribute("pinLoaded", &layer._pinLoaded);
 
-				layer._blendMode = g_blendmodes.at("bm.00Normal");
+				layer._blendMode = g_blendmodes.at("bm.b00Normal");
 				if (const char* blend = thisLayer->Attribute("blendMode"))
 				{
 					std::string blendStr = blend;
@@ -3302,7 +3302,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 							layer._blendMode = bm.second;
 							break;
 						}
-						if (missingPrefix && bm.first.substr(5, bm.first.size() - 5) == blendStr)
+						if (missingPrefix && bm.first.substr(6, bm.first.size() - 6) == blendStr)
 						{
 							layer._blendMode = bm.second;
 							break;

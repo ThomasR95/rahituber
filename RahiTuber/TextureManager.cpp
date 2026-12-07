@@ -65,6 +65,8 @@ void TextureManager::LoadIcons(const std::string& appLocation)
 		LoadIcon(appLocation + "res/filter_off.png", _icons[ICON_FILTER_OFF]);
 	if (_icons.count(ICON_TAG) == 0)
 		LoadIcon(appLocation + "res/tag.png", _icons[ICON_TAG]);
+	if (_icons.count(ICON_LANG) == 0)
+		LoadIcon(appLocation + "res/lang.png", _icons[ICON_LANG]);
 
 	for (auto& ic : _icons)
 		ic.second->setSmooth(true);

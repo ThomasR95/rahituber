@@ -3,6 +3,7 @@ xcopy /y build\Desktop-Release\RahiTuber\RahiTuber Delivery-linux\
 rem TODO: Check if the libs are still necessary
 xcopy /y RahiTuber\lib-linux\* Delivery-linux\lib\
 xcopy /y RahiTuber\res\* Delivery-linux\res\*
+xcopy /y RahiTuber\lang\* Delivery-linux\lang\*
 
 pause
 

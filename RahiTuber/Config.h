@@ -416,6 +416,9 @@ struct UIConfig
 	float _fontSize = 26.f;
 	bool _fontReloadNeeded = false;
 
+	bool _langPopupActive = false;
+	std::string _selectedLangFile = "english.xml";
+
 	struct ThemeDef
 	{
 		ImVec4 first = ImVec4(0.37f, 0.1f, 0.35f, 1.0f);

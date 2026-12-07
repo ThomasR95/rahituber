@@ -52,7 +52,7 @@ static void InitLangEN()
 	SetLangStr("common.Popout", "Popout");
 	SetLangStr("common.Dock", "Dock");
 	SetLangStr("common.OK", "OK");
-	SetLangStr("common.Sure?", "Are you sure?");
+	SetLangStr("common.Sure", "Are you sure?");
 	SetLangStr("common.Yes", "Yes");
 	SetLangStr("common.Confirm", "Confirm");
 	SetLangStr("common.No", "No");
@@ -216,6 +216,7 @@ static void InitLangEN()
 	SetLangStr("wnd.FPSLimitTT", "Set the FPS limit for the application.");
 	SetLangStr("wnd.NameSep", "Name windows separately");
 	SetLangStr("wnd.NameSepTT", "Name the window based on the Layer Set.\nUseful for if you want multiple instances of RahiTuber.");
+	SetLangStr("wnd.Language", "Set Language");
 
 	SetLangStr("bhv.BehaviourTT", "Settings related to app behaviour");
 	SetLangStr("bhv.Behaviour", "Behaviour");
@@ -369,16 +370,16 @@ static void InitLangEN()
 	SetLangStr("sprite.OffsetBtnTT", "Offset Settings");
 	SetLangStr("sprite.PathTT", "Edit the current image path (This will reload the sprite texture!)");
 
-	SetLangStr("bm.00Normal", "Normal");
-	SetLangStr("bm.01Lighten", "Lighten");
-	SetLangStr("bm.02Darken", "Darken");
-	SetLangStr("bm.03Add", "Add");
-	SetLangStr("bm.04Multiply", "Multiply");
-	SetLangStr("bm.05Subtract", "Subtract");
-	SetLangStr("bm.06Overwrite", "Overwrite");
-	SetLangStr("bm.07Erase", "Erase");
-	SetLangStr("bm.08Clip", "Clip to Backdrop");
-	SetLangStr("bm.09Stencil", "Stencil");
+	SetLangStr("bm.b00Normal", "Normal");
+	SetLangStr("bm.b01Lighten", "Lighten");
+	SetLangStr("bm.b02Darken", "Darken");
+	SetLangStr("bm.b03Add", "Add");
+	SetLangStr("bm.b04Multiply", "Multiply");
+	SetLangStr("bm.b05Subtract", "Subtract");
+	SetLangStr("bm.b06Overwrite", "Overwrite");
+	SetLangStr("bm.b07Erase", "Erase");
+	SetLangStr("bm.b08Clip", "Clip to Backdrop");
+	SetLangStr("bm.b09Stencil", "Stencil");
 
 	SetLangStr("layer.RestartVis", "Restart anims on becoming visible");
 	SetLangStr("layer.RestartVisTT", "Restarts all this layer's sprite-sheets whenever\nthis layer is made visible");
@@ -716,12 +717,6 @@ static void InitLangEN()
 	SetLangStr("files.SaveLayers", "Save Layer Set");
 	SetLangStr("files.NewLayers", "New Layer Set");
 	SetLangStr("files.ReloadLayers", "Reload Layer Set");
-
-
-
-
-
-
 
 }
 

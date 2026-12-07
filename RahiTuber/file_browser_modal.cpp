@@ -109,7 +109,7 @@ std::vector<std::wstring> GetVolumePaths(const wchar_t* VolumeName)
 }
 #endif
 
-static void get_files_in_path(const fs::path& path, std::vector<file>& files, std::vector<std::string>& acceptedExt) {
+static void get_files_in_path(const fs::path& path, std::vector<file>& files, std::vector<std::string>& acceptedExt, bool allowDirChange = true) {
   files.clear();
 
   if (path.has_parent_path()) 
@@ -162,7 +162,7 @@ static void get_files_in_path(const fs::path& path, std::vector<file>& files, st
               valid = false;
             }
             
-            if (valid)
+            if (valid && allowDirChange)
             {
               files.push_back({
               "[" + LangStr("files.SwitchTo") + drive.u8string() + "]",
@@ -217,7 +217,7 @@ static void get_files_in_path(const fs::path& path, std::vector<file>& files, st
        
       }
     }
-    else
+    else if(allowDirChange)
     {
       files.push_back({
         LangCStr("files.GoUp"),
@@ -281,12 +281,13 @@ ImGuiWindowFlags_NoResize |
 ImGuiWindowFlags_NoCollapse |
 ImGuiWindowFlags_NoScrollbar;
 
-file_browser_modal::file_browser_modal(const char* title, bool* mergingPtr, bool* portableFlag, bool* optimiseFlag) :
+file_browser_modal::file_browser_modal(const char* title, bool* mergingPtr, bool* portableFlag, bool* optimiseFlag, bool allowDirChange) :
   m_title(title),
   m_oldVisibility(false),
   m_selection(0),
   m_currentPath(fs::current_path()),
-  m_currentPathIsDir(true) {
+  m_currentPathIsDir(true),
+  m_allowDirChange(allowDirChange){
 
   if (mergingPtr != nullptr)
     m_mergeFlag = mergingPtr;
@@ -300,7 +301,7 @@ file_browser_modal::file_browser_modal(const char* title, bool* mergingPtr, bool
 }
 
 // Will return true if file selected.
-const bool file_browser_modal::render(const bool isVisible, std::string& outPath, bool saving) {
+const bool file_browser_modal::render(const bool isVisible, std::string& outPath, bool saving, bool allowClear) {
   bool result = false;
 
   auto& style = ImGui::GetStyle();
@@ -347,7 +348,7 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
       //Update paths based on current path
       try {
-        get_files_in_path(initDirectory, m_filesInScope, _acceptedExt);
+        get_files_in_path(initDirectory, m_filesInScope, _acceptedExt, m_allowDirChange);
       }
       catch (...)
       {
@@ -389,41 +390,44 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
     ImGui::PushItemWidth(-1);
 
-    ImGui::PushID("DirectoryBox");
-    char dirBuf[MAX_PATH] = " ";
-    ANSIToUTF8(dir).copy(dirBuf, MAX_PATH);
-    if (ImGui::InputText("", dirBuf, MAX_PATH, ImGuiInputTextFlags_AutoSelectAll))
+    if (m_allowDirChange)
     {
-      fs::path newPath(UTF8ToANSI(dirBuf));
-      bool valid = false;
-      std::error_code ec;
-      try { valid = fs::exists(newPath, ec); }
-      catch (fs::filesystem_error) { valid = false; }
-      if (valid)
+      ImGui::PushID("DirectoryBox");
+      char dirBuf[MAX_PATH] = " ";
+      ANSIToUTF8(dir).copy(dirBuf, MAX_PATH);
+      if (ImGui::InputText("", dirBuf, MAX_PATH, ImGuiInputTextFlags_AutoSelectAll))
       {
-        m_currentPath = newPath;
-        m_currentPathIsDir = fs::is_directory(m_currentPath, ec);
+        fs::path newPath(UTF8ToANSI(dirBuf));
+        bool valid = false;
+        std::error_code ec;
+        try { valid = fs::exists(newPath, ec); }
+        catch (fs::filesystem_error) { valid = false; }
+        if (valid)
+        {
+          m_currentPath = newPath;
+          m_currentPathIsDir = fs::is_directory(m_currentPath, ec);
 
-        //If the selection is a directory, repopulate the list with the contents of that directory.
-        if (m_currentPathIsDir) {
-          try {
-            get_files_in_path(m_currentPath, m_filesInScope, _acceptedExt);
-          }
-          catch (...)
-          {
+          //If the selection is a directory, repopulate the list with the contents of that directory.
+          if (m_currentPathIsDir) {
+            try {
+              get_files_in_path(m_currentPath, m_filesInScope, _acceptedExt, m_allowDirChange);
+            }
+            catch (...)
+            {
 #ifdef WIN32
-            std::wstring msg = L"In file_browser_modal::render / BeginPopupModal - Could not list the files in the current directory: ";
-            msg = msg + m_currentPath.wstring();
-            msg = msg + L". Please report this bug :)";
-            MessageBox(0, msg.c_str(), L"Error while listing files", MB_OK);
-            return false;
+              std::wstring msg = L"In file_browser_modal::render / BeginPopupModal - Could not list the files in the current directory: ";
+              msg = msg + m_currentPath.wstring();
+              msg = msg + L". Please report this bug :)";
+              MessageBox(0, msg.c_str(), L"Error while listing files", MB_OK);
+              return false;
 #endif
+            }
+            m_selection = 0;
           }
-          m_selection = 0;
         }
       }
+      ImGui::PopID();
     }
-    ImGui::PopID();
 
     int sel = 0;
     for (file& filename : m_filesInScope)
@@ -449,7 +453,7 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
       if (m_currentPathIsDir) 
       {
         try{
-        get_files_in_path(m_currentPath, m_filesInScope, _acceptedExt);
+        get_files_in_path(m_currentPath, m_filesInScope, _acceptedExt, m_allowDirChange);
         }
         catch (...)
         {
@@ -537,15 +541,22 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
       if (!fs::is_directory(m_currentPath, ec))
         filepath = m_currentPath.filename().u8string();
-      ImGui::TextWrapped(filepath.data());
 
-      float clearBtnWidth = ImGui::CalcTextSize(LangCStr("files.ClearCurrent")).x + style.FramePadding.x * 2;
-      ImGui::SetCursorPos({ ImGui::GetContentRegionAvail().x - (clearBtnWidth), pathYPos });
-
-      if (LesserButton(LangCStr("files.ClearCurrent")))
+      if (m_allowDirChange)
       {
-        m_currentPath = "";
-        result = true;
+        ImGui::TextWrapped(filepath.data());
+      }
+
+      if (allowClear)
+      {
+        float clearBtnWidth = ImGui::CalcTextSize(LangCStr("files.ClearCurrent")).x + style.FramePadding.x * 2;
+        ImGui::SetCursorPos({ ImGui::GetContentRegionAvail().x - (clearBtnWidth), pathYPos });
+
+        if (LesserButton(LangCStr("files.ClearCurrent")))
+        {
+          m_currentPath = "";
+          result = true;
+        }
       }
     }
 

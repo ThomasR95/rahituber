@@ -43,12 +43,13 @@ namespace imgui_ext {
     bool* m_mergeFlag = nullptr;
     bool* m_portableFlag = nullptr;
     bool* m_optimiseFlag = nullptr;
+    bool m_allowDirChange = true;
 
   public:
 
-    file_browser_modal(const char* title, bool* mergingPtr = nullptr, bool* portableFlag = nullptr, bool* optimiseFlag = nullptr);
+    file_browser_modal(const char* title, bool* mergingPtr = nullptr, bool* portableFlag = nullptr, bool* optimiseFlag = nullptr, bool allowDirChange = true);
 
-    const bool render(const bool isVisible, std::string& outPath, bool saving = false);
+    const bool render(const bool isVisible, std::string& outPath, bool saving = false, bool allowClear = true);
 
     fs::path GetLastChosenDir() { return m_chosenDir; }
     void SetStartingDir(fs::path _newDir) { m_chosenDir = _newDir; }
