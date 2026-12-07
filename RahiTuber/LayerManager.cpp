@@ -35,16 +35,16 @@ LayerManager::~LayerManager()
 
 const std::vector<std::string> g_activeTypeNames
 {
-	"Toggle",
-	"While Held",
-	"Permanent"
+	"states.Toggle",
+	"states.WhileHeld",
+	"states.Permanent"
 };
 
 const std::vector<std::string> g_canTriggerNames
 {
-	"Always",
-	"While Talking",
-	"While Idle"
+	"states.Always",
+	"states.Talking",
+	"states.Idle"
 };
 
 void SaveRTImage(sf::RenderTexture& rt, const std::string& name)
@@ -672,12 +672,12 @@ void LayerManager::DrawOldLayerSetUI()
 	{
 		ImGui::TableNextColumn();
 
-		_newLayerOpen = ImGui::Button(LangCStr("lm.NewLayer"), { -1, ImGui::GetFrameHeight() });
-		ToolTip(LangCStr("lm.NewLayerTT"), &_appConfig->_hoverTimer);
+		_newLayerOpen = ImGui::Button(LangCStr("lm.AddLayer"), { -1, ImGui::GetFrameHeight() });
+		ToolTip(LangCStr("lm.AddLayerTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
-		_newFolderOpen = ImGui::Button(LangCStr("lm.NewFolder"), { -1, ImGui::GetFrameHeight() });
-		ToolTip(LangCStr("lm.NewFolderTT"), &_appConfig->_hoverTimer);
+		_newFolderOpen = ImGui::Button(LangCStr("lm.AddFolder"), { -1, ImGui::GetFrameHeight() });
+		ToolTip(LangCStr("lm.AddFolderTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		_clearLayersOpen = ImGui::Button(LangCStr("lm.RemoveLayers"), { -1, ImGui::GetFrameHeight() });
@@ -762,7 +762,7 @@ void LayerManager::DoMenuBarLogic()
 	fs::path appFolder = fs::absolute(_appConfig->_appLocation);
 
 	ImGui::PushID("newXMLBtn"); {
-		static imgui_ext::file_browser_modal newFolderSelect((LangStr("common.New") + " " + LangStr("lm.LayerSet")).c_str());
+		static imgui_ext::file_browser_modal newFolderSelect(LangCStr("files.NewLayers"));
 		newFolderSelect._acceptedExt = { ".xml" };
 		//_newXMLOpen = ImGui::Button("New", { -1, ImGui::GetFrameHeight() });
 
@@ -813,7 +813,7 @@ void LayerManager::DoMenuBarLogic()
 	//////////////////////////////// OPEN ///////////////////////////////////
 
 	ImGui::PushID("openXMLBtn"); {
-		static imgui_ext::file_browser_modal fileBrowserXML((LangStr("common.Load") + " " + LangStr("lm.LayerSet")).c_str(), &_mergingLayerSet);
+		static imgui_ext::file_browser_modal fileBrowserXML(LangCStr("files.LoadLayers"), &_mergingLayerSet);
 		fileBrowserXML._acceptedExt = { ".xml" };
 		//_loadXMLOpen = ImGui::Button("Open", { -1, ImGui::GetFrameHeight() });
 		if (_loadXMLOpen)
@@ -844,7 +844,7 @@ void LayerManager::DoMenuBarLogic()
 
 	//////////////////////////////// SAVE ///////////////////////////////////
 
-	static imgui_ext::file_browser_modal folderSelect((LangStr("common.Save") + " " + LangStr("lm.LayerSet")).c_str(), nullptr, &_saveLayersPortable, &_optimisePortable);
+	static imgui_ext::file_browser_modal folderSelect(LangCStr("files.SaveLayers"), nullptr, &_saveLayersPortable, &_optimisePortable);
 	folderSelect._acceptedExt = { ".xml" };
 
 	if (_makePortableOpen)
@@ -878,7 +878,7 @@ void LayerManager::DoMenuBarLogic()
 			_copyImagesPortable = true;
 			ImGui::CloseCurrentPopup();
 		}
-		ToolTip((LangStr("model.PortableTT1") +dirName+ LangCStr("model.PortableTT2a")).c_str(), &_appConfig->_hoverTimer);
+		ToolTip((LangStr("model.PortableTT1") +dirName+ LangStr("model.PortableTT2a")).c_str(), &_appConfig->_hoverTimer);
 
 		if (LesserButton(LangCStr("model.PortableOnly"), { -1, ImGui::GetFrameHeight() }))
 		{
@@ -887,7 +887,7 @@ void LayerManager::DoMenuBarLogic()
 			_copyImagesPortable = false;
 			ImGui::CloseCurrentPopup();
 		}
-		ToolTip((LangStr("model.PortableTT1") + dirName + LangCStr("model.PortableTT2b") + dirName2 + ".").c_str(), & _appConfig->_hoverTimer);
+		ToolTip((LangStr("model.PortableTT1") + dirName + LangStr("model.PortableTT2b") + dirName2 + ".").c_str(), & _appConfig->_hoverTimer);
 
 		ImGui::SeparatorText(LangCStr("model.OptPortable"));
 
@@ -1042,10 +1042,10 @@ void LayerManager::DrawButtonsLayerSetUI()
 
 		ImGui::TableNextColumn();
 		_newLayerOpen = ImGui::ImageButton("##newLayer", *_newLayerIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip(LangCStr("lm.NewLayer"), LangCStr("lm.NewLayerTT"), &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.AddLayer"), LangCStr("lm.AddLayerTT"), &_appConfig->_hoverTimer);
 		ImGui::TableNextColumn();
 		_newFolderOpen = ImGui::ImageButton("##newFolder", *_newFolderIcon, sf::Vector2f(btnSize, btnSize), sf::Color::Transparent, btnColor);
-		ToolTip(LangCStr("lm.NewFolder"), LangCStr("lm.NewFolderTT"), &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("lm.AddFolder"), LangCStr("lm.AddFolderTT"), &_appConfig->_hoverTimer);
 
 		ImGui::TableNextColumn();
 		ImGui::SetCursorPosY(ImGui::GetCursorPosY() + separatorY);
@@ -1580,11 +1580,11 @@ void LayerManager::DrawMenusLayerSetUI()
 		ImGui::SetNextItemWidth(-1);
 		if (ImGui::BeginCombo("##LayersMenu", LangCStr("lm.Layers"), ImGuiComboFlags_NoArrowButton))
 		{
-			_newLayerOpen = ImGui::Selectable(LangCStr("lm.NewLayer"));
-			ToolTip(LangCStr("lm.NewLayerTT"), &_appConfig->_hoverTimer);
+			_newLayerOpen = ImGui::Selectable(LangCStr("lm.AddLayer"));
+			ToolTip(LangCStr("lm.AddLayerTT"), &_appConfig->_hoverTimer);
 
-			_newFolderOpen = ImGui::Selectable(LangCStr("lm.NewFolder"));
-			ToolTip(LangCStr("lm.NewFolderTT"), &_appConfig->_hoverTimer);
+			_newFolderOpen = ImGui::Selectable(LangCStr("lm.AddFolder"));
+			ToolTip(LangCStr("lm.AddFolderTT"), &_appConfig->_hoverTimer);
 
 			_clearLayersOpen = ImGui::Selectable(LangCStr("lm.RemoveLayers"));
 			ToolTip(LangCStr("lm.RemoveLayersTT"), &_appConfig->_hoverTimer);
@@ -1622,7 +1622,7 @@ LayerManager::LayerInfo* LayerManager::AddLayer(const LayerInfo* toCopy, bool is
 	if (toCopy != nullptr)
 	{
 		newLayer = LayerInfo(*toCopy);
-		newLayer._name += " Copy";
+		newLayer._name += LangCStr("common.CopySuffix");
 
 		for (int sp = SP_IDLE; sp < SP_END; sp++)
 		{
@@ -1680,7 +1680,9 @@ LayerManager::LayerInfo* LayerManager::AddLayer(const LayerInfo* toCopy, bool is
 
 		layer->_isFolder = isFolder;
 		if (layer->_isFolder)
-			layer->_name = "New Folder";
+			layer->_name = LangCStr("lm.NewFolder");
+		else
+			layer->_name = LangCStr("lm.Layer");
 
 		layer->_uniqueTracking = std::make_shared<LayerInfo::TrackingSettings>();
 		layer->_uniqueTrackingMotion = std::make_shared<LayerInfo::TrackingMotion>();
@@ -4177,30 +4179,30 @@ void LayerManager::DrawStatesGUI()
 				ImGui::SetNextWindowPos({ _appConfig->_scrW / 2 - windowSize / 2, _appConfig->_scrH / 2 - windowSize / 2 });
 			}
 			ImGui::SetNextWindowSize({ windowSize, windowSize });
-			ImGui::OpenPopup("States Setup");
+			ImGui::OpenPopup(LangCStr("states.PopupTitle"));
 		}
 	}
 
 	auto& style = ImGui::GetStyle();
 
-	if (ImGui::BeginPopupModal("States Setup", &_statesMenuOpen))
+	if (ImGui::BeginPopupModal(LangCStr("states.PopupTitle"), &_statesMenuOpen))
 	{
 
 		ImVec4 col = ImGui::GetStyleColorVec4(ImGuiCol_Text);
 		sf::Color btnColor = { sf::Uint8(255 * col.x), sf::Uint8(255 * col.y), sf::Uint8(255 * col.z) };
 
 		ImGui::Columns(2, 0, false);
-		ImGui::Checkbox("States pass through", &_statesPassThrough);
-		ToolTip("When multiple states are defined with the same hotkey,\nonly the first will activate unless this is checked.", &_appConfig->_hoverTimer);
+		ImGui::Checkbox(LangCStr("states.PassThrough"), &_statesPassThrough);
+		ToolTip(LangCStr("states.PassThroughTT"), &_appConfig->_hoverTimer);
 		ImGui::NextColumn();
-		ImGui::Checkbox("Hide \"No Change\"", &_statesHideUnaffected);
-		ToolTip("Hide all layers with \"No Change\" under\neach state effect", &_appConfig->_hoverTimer);
+		ImGui::Checkbox(LangCStr("states.HideNoChange"), &_statesHideUnaffected);
+		ToolTip(LangCStr("states.HideNoChangeTT"), &_appConfig->_hoverTimer);
 		ImGui::NextColumn();
-		ImGui::Checkbox("Ignore joystick axis", &_statesIgnoreStick);
-		ToolTip("Ignore events from joystick analog axis movement", &_appConfig->_hoverTimer);
+		ImGui::Checkbox(LangCStr("states.IgnoreAxis"), &_statesIgnoreStick);
+		ToolTip(LangCStr("states.IgnoreAxisTT"), &_appConfig->_hoverTimer);
 		ImGui::Columns();
 
-		if (ImGui::Button("Add"))
+		if (ImGui::Button(LangCStr("states.Add")))
 		{
 			_states.push_back(StatesInfo());
 			for (auto& l : _layers)
@@ -4209,7 +4211,7 @@ void LayerManager::DrawStatesGUI()
 				_states.back()._layerStates[l._id] = StatesInfo::NoChange;
 			}
 		}
-		ToolTip("Add a new state", &_appConfig->_hoverTimer);
+		ToolTip(LangCStr("states.AddTT"), &_appConfig->_hoverTimer);
 
 		bool anyTableDrawn = false;
 
@@ -4236,22 +4238,22 @@ void LayerManager::DrawStatesGUI()
 				if (state._awaitingHotkey)
 					keyName = "---";
 				else if (state._jButton != -1)
-					keyName = "Joystick Btn " + std::to_string(state._jButton);
+					keyName = LangCStr("states.JoystickBtn") + std::to_string(state._jButton);
 				else if (state._jDir != 0.f && state._jAxis != -1)
-					keyName = "Joystick Axis " + g_axis_names[(sf::Joystick::Axis)state._jAxis] + ((state._jDir > 0) ? "+" : "-");
+					keyName = LangCStr("states.JoystickAxis") + g_axis_names[(sf::Joystick::Axis)state._jAxis] + ((state._jDir > 0) ? "+" : "-");
 				else if (state._mouseButton != -1)
-					keyName = "Mouse Btn " + std::to_string(state._mouseButton);
+					keyName = LangCStr("states.MouseBtn") + std::to_string(state._mouseButton);
 				else if (state._schedule)
 					keyName = "";
 				else
-					keyName = "No hotkey";
+					keyName = LangCStr("states.NoHotkey");
 			}
 			if (state._alt)
-				keyName = "Alt, " + keyName;
+				keyName = LangCStr("states.Alt") + keyName;
 			if (state._shift)
-				keyName = "Shift, " + keyName;
+				keyName = LangCStr("states.Shift") + keyName;
 			if (state._ctrl)
-				keyName = "Ctrl, " + keyName;
+				keyName = LangCStr("states.Ctrl") + keyName;
 
 			std::string name;
 			if (state._name == "")
@@ -4268,9 +4270,9 @@ void LayerManager::DrawStatesGUI()
 
 					if (state._intervalVariation > 0)
 						ss << std::fixed << std::setprecision(1) << state._intervalTime - state._intervalVariation
-						<< " - " << state._intervalTime + state._intervalVariation << "s interval";
+						<< " - " << state._intervalTime + state._intervalVariation << LangCStr("states.SecondInterval");
 					else
-						ss << std::fixed << std::setprecision(1) << state._intervalTime << "s interval";
+						ss << std::fixed << std::setprecision(1) << state._intervalTime << LangCStr("states.SecondInterval");
 
 					name += ss.str();
 				}
@@ -4318,9 +4320,9 @@ void LayerManager::DrawStatesGUI()
 
 					std::string btnName = keyName;
 					if (noKey && state._jButton == -1 && state._jPadID == -1 && state._mouseButton == -1)
-						btnName = " Click to\nrecord key";
+						btnName = LangCStr("states.ClickRecord");
 					if (state._awaitingHotkey)
-						btnName = "(press a key)";
+						btnName = LangCStr("states.PressKey");
 					ImGui::PushID("recordKeyBtn"); {
 						if (ImGui::Button(btnName.c_str(), { -1 ,ImGui::GetFrameHeight() * 2 }) && !_waitingForHotkey)
 						{
@@ -4340,9 +4342,9 @@ void LayerManager::DrawStatesGUI()
 							_waitingForHotkey = true;
 							state._awaitingHotkey = true;
 						}
-						ToolTip("Set a hotkey", &_appConfig->_hoverTimer);
+						ToolTip(LangCStr("states.ClickRecordTT"), &_appConfig->_hoverTimer);
 
-						if (ImGui::Button("Clear", { -1 ,ImGui::GetFrameHeight() * 1 }))
+						if (ImGui::Button(LangCStr("states.Clear"), { -1 ,ImGui::GetFrameHeight() * 1 }))
 						{
 							state._jDir = 0.f;
 							state._jButton = -1;
@@ -4360,7 +4362,7 @@ void LayerManager::DrawStatesGUI()
 							_waitingForHotkey = false;
 							state._awaitingHotkey = false;
 						}
-						ToolTip("Clear the hotkey", &_appConfig->_hoverTimer);
+						ToolTip(LangCStr("states.ClearTT"), &_appConfig->_hoverTimer);
 
 					}ImGui::PopID();
 
@@ -4421,15 +4423,15 @@ void LayerManager::DrawStatesGUI()
 					ImGui::TableNextColumn();
 
 					ImGui::AlignTextToFramePadding();
-					ImGui::Text("Active Type:");
+					ImGui::Text(LangCStr("states.ActiveType"));
 
 					ImGui::AlignTextToFramePadding();
-					ImGui::Text("Can Trigger:");
+					ImGui::Text(LangCStr("states.CanTrigger"));
 
 					if (state._canTrigger != StatesInfo::CanTrigger::TRIGGER_ALWAYS)
 					{
 						ImGui::AlignTextToFramePadding();
-						ImGui::Text("Threshold:");
+						ImGui::Text(LangCStr("states.Threshold"));
 					}
 
 					float timeoutpos = ImGui::GetCursorPosY();
@@ -4440,68 +4442,62 @@ void LayerManager::DrawStatesGUI()
 						if (whileHeld && state._schedule)
 						{
 							ImGui::PushItemWidth(-1);
-							if (ImGui::BeginCombo("##TimeoutType", state._useTimeout ? "Hold" : "Timeout"))
+							if (ImGui::BeginCombo("##TimeoutType", state._useTimeout ? LangCStr("states.Hold") : LangCStr("states.Timeout")))
 							{
-								if (ImGui::Selectable("Hold", state._useTimeout))
+								if (ImGui::Selectable(LangCStr("states.Hold"), state._useTimeout))
 									state._useTimeout = true;
-								ToolTip("Keeps the state held for this long\nafter the button is released", &_appConfig->_hoverTimer);
+								ToolTip(LangCStr("states.HoldTimeTT"), &_appConfig->_hoverTimer);
 
-								if (ImGui::Selectable("Timeout", !state._useTimeout))
+								if (ImGui::Selectable(LangCStr("states.Timeout"), !state._useTimeout))
 									state._useTimeout = false;
-								ToolTip("Timeout applies only when activated by schedule", &_appConfig->_hoverTimer);
+								ToolTip(LangCStr("states.TimeoutTT"), &_appConfig->_hoverTimer);
 
 								ImGui::EndCombo();
 							}
 						}
 						else
 						{
-							if (ImGui::Checkbox(whileHeld ? "Hold Time" : "Timeout", &timeoutActive) && !state._schedule)
+							if (ImGui::Checkbox(whileHeld ? LangCStr("states.HoldTime") : LangCStr("states.Timeout"), &timeoutActive) && !state._schedule)
 							{
 								state._useTimeout = timeoutActive;
 							}
 							if (whileHeld)
-								ToolTip("Keeps the state held for this long\nafter the button is released", &_appConfig->_hoverTimer);
+								ToolTip(LangCStr("states.HoldTimeTT"), &_appConfig->_hoverTimer);
 							else
-								ToolTip("Deactivates the state after\nthe specified time", &_appConfig->_hoverTimer);
+								ToolTip(LangCStr("states.TimeoutTT2"), &_appConfig->_hoverTimer);
 						}
 
-						ImGui::Checkbox("Schedule", &state._schedule);
-						ToolTip("Automatically enable the state on a timer", &_appConfig->_hoverTimer);
+						ImGui::Checkbox(LangCStr("states.Schedule"), &state._schedule);
+						ToolTip(LangCStr("states.ScheduleTT"), &_appConfig->_hoverTimer);
 					}
 
 					ImGui::TableNextColumn();
 
 					ImGui::PushItemWidth(-1);
-					if (ImGui::BeginCombo("##ActiveType", g_activeTypeNames[state._activeType].c_str()))
+					if (ImGui::BeginCombo("##ActiveType", LangCStr(g_activeTypeNames[state._activeType])))
 					{
 						for (int atype = 0; atype < g_activeTypeNames.size(); atype++)
 						{
-							if (ImGui::Selectable(g_activeTypeNames[atype].c_str(), state._activeType == atype))
+							if (ImGui::Selectable(LangCStr(g_activeTypeNames[atype]), state._activeType == atype))
 								state._activeType = (StatesInfo::ActiveType)atype;
 						}
 						ImGui::EndCombo();
 					}
 					ImGui::PopItemWidth();
-					ToolTip("Change how the state is activated:\
-\n- Toggle: The state will switch between active and\n    inactive each time the hotkey is pressed\
-\n- While Held: The state will be active while the\n    hotkey is held, and inactive otherwise\
-\n- Permanent: The effects of this state will be\n    permanently applied when the hotkey is pressed", &_appConfig->_hoverTimer);
+					ToolTip(LangCStr("states.ActiveTypeTT"), &_appConfig->_hoverTimer);
 
 					ImGui::PushItemWidth(-1);
-					if (ImGui::BeginCombo("##CanTrigger", g_canTriggerNames[state._canTrigger].c_str()))
+					if (ImGui::BeginCombo("##CanTrigger", LangCStr(g_canTriggerNames[state._canTrigger])))
 					{
 						for (int trigType = 0; trigType < g_canTriggerNames.size(); trigType++)
 						{
-							if (ImGui::Selectable(g_canTriggerNames[trigType].c_str(), state._canTrigger == trigType))
+							if (ImGui::Selectable(LangCStr(g_canTriggerNames[trigType]), state._canTrigger == trigType))
 								state._canTrigger = (StatesInfo::CanTrigger)trigType;
 						}
 						ImGui::EndCombo();
 					}
 					ImGui::PopItemWidth();
-					ToolTip("Change when the state can be triggered:\
-\n- Always: Can always be triggered by the \n    schedule or the hotkey\
-\n- While Talking: Can only be triggered above \n    the given voice threshold\
-\n- While Idle: Can only be triggered below \n    the given voice threshold", &_appConfig->_hoverTimer);
+					ToolTip(LangCStr("states.TriggerTypeTT"), &_appConfig->_hoverTimer);
 
 					if (state._canTrigger != StatesInfo::CanTrigger::TRIGGER_ALWAYS)
 					{
@@ -4516,7 +4512,7 @@ void LayerManager::DrawStatesGUI()
 						{
 							ImGui::PushItemWidth(-1);
 							FloatSliderDrag("##timeoutSlider", &state._timeout, 0.0, 30.0, "%.1f s", ImGuiSliderFlags_Logarithmic, _uiConfig->_numberEditType);
-							ToolTip("How long the state stays active for", &_appConfig->_hoverTimer, true);
+							ToolTip(LangCStr("states.TimeSliderTT"), &_appConfig->_hoverTimer, true);
 						}
 					}
 
@@ -4528,17 +4524,17 @@ void LayerManager::DrawStatesGUI()
 						ImGui::TableSetColumnIndex(1);
 
 						ImGui::AlignTextToFramePadding();
-						ImGui::Text("Interval:");
+						ImGui::Text(LangCStr("states.Interval"));
 
 						ImGui::AlignTextToFramePadding();
-						ImGui::Text("Variation:");
+						ImGui::Text(LangCStr("states.Variation"));
 
 						ImGui::TableNextColumn();
 
 						FloatSliderDrag("##Interval", &state._intervalTime, 0.0, 30.0, "%.1f s", ImGuiSliderFlags_Logarithmic, _uiConfig->_numberEditType);
-						ToolTip("Sets how long the state will be inactive before reactivating", &_appConfig->_hoverTimer, true);
+						ToolTip(LangCStr("states.IntervalTT"), &_appConfig->_hoverTimer, true);
 						FloatSliderDrag("##Variation", &state._intervalVariation, 0.0, 30.0, "%.1f s", ImGuiSliderFlags_Logarithmic, _uiConfig->_numberEditType);
-						ToolTip("Adds a random variation to the Interval.\nThis sets the maximum variation.", &_appConfig->_hoverTimer, true);
+						ToolTip(LangCStr("states.VariationTT"), &_appConfig->_hoverTimer, true);
 					}
 
 					ImGui::EndTable();
@@ -4550,16 +4546,16 @@ void LayerManager::DrawStatesGUI()
 
 					if (ImGui::BeginTabBar("StateAffectTabs"))
 					{
-						if (ImGui::BeginTabItem("Layers"))
+						if (ImGui::BeginTabItem(LangCStr("lm.Layers")))
 						{
 							if (ImGui::BeginTable("hotkeystates", 4, ImGuiTableFlags_BordersV | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg, { 0.0f, tableHeight }))
 							{
 								anyTableDrawn = true;
 
-								ImGui::TableSetupColumn("Layer Name", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthStretch);
-								ImGui::TableSetupColumn("Show", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
-								ImGui::TableSetupColumn("Hide", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
-								ImGui::TableSetupColumn("No Change", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+								ImGui::TableSetupColumn(LangCStr("states.LayerName"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthStretch);
+								ImGui::TableSetupColumn(LangCStr("states.Show"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+								ImGui::TableSetupColumn(LangCStr("states.Hide"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+								ImGui::TableSetupColumn(LangCStr("states.NoChange"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
 								ImGui::TableSetupScrollFreeze(0, 1);
 								ImGui::TableHeadersRow();
 
@@ -4599,15 +4595,15 @@ void LayerManager::DrawStatesGUI()
 
 											ImGui::TableNextColumn();
 											ImGui::RadioButton("##Show", (int*)&state._layerStates[l._id], (int)StatesInfo::Show);
-											ToolTip("Show this layer when the state is activated", &_appConfig->_hoverTimer);
+											ToolTip(LangCStr("states.ShowTT"), &_appConfig->_hoverTimer);
 
 											ImGui::TableNextColumn();
 											ImGui::RadioButton("##Hide", (int*)&state._layerStates[l._id], (int)StatesInfo::Hide);
-											ToolTip("Hide this layer when the state is activated", &_appConfig->_hoverTimer);
+											ToolTip(LangCStr("states.HideTT"), &_appConfig->_hoverTimer);
 
 											ImGui::TableNextColumn();
 											ImGui::RadioButton("##NoChange", (int*)&state._layerStates[l._id], (int)StatesInfo::NoChange);
-											ToolTip("Do not affect this layer when the state is activated", &_appConfig->_hoverTimer);
+											ToolTip(LangCStr("states.NoChangeTT"), &_appConfig->_hoverTimer);
 										}
 
 									}ImGui::PopID();
@@ -4623,18 +4619,18 @@ void LayerManager::DrawStatesGUI()
 						
 							ImGui::EndTabItem();
 						}
-						ToolTip("Show/Hide individual layers", &_appConfig->_hoverTimer);
+						ToolTip(LangCStr("states.LayerTabTT"), &_appConfig->_hoverTimer);
 
-						if (ImGui::BeginTabItem("Tags"))
+						if (ImGui::BeginTabItem(LangCStr("lm.Tags")))
 						{
 							if (ImGui::BeginTable("hotkeystates", 4, ImGuiTableFlags_BordersV | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg, { 0.0f, tableHeight }))
 							{
 								anyTableDrawn = true;
 
-								ImGui::TableSetupColumn("Tag Name", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthStretch);
-								ImGui::TableSetupColumn("Show", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
-								ImGui::TableSetupColumn("Hide", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
-								ImGui::TableSetupColumn("No Change", ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+								ImGui::TableSetupColumn(LangCStr("states.TagName"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthStretch);
+								ImGui::TableSetupColumn(LangCStr("states.Show"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+								ImGui::TableSetupColumn(LangCStr("states.Hide"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
+								ImGui::TableSetupColumn(LangCStr("states.NoChange"), ImGuiTableColumnFlags_NoReorder | ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed);
 								ImGui::TableSetupScrollFreeze(0, 1);
 								ImGui::TableHeadersRow();
 
@@ -4662,15 +4658,15 @@ void LayerManager::DrawStatesGUI()
 
 											ImGui::TableNextColumn();
 											ImGui::RadioButton("##Show", (int*)&state._tagStates[tagName], (int)StatesInfo::Show);
-											ToolTip("Show this layer when the state is activated", &_appConfig->_hoverTimer);
+											ToolTip(LangCStr("states.ShowTagTT"), &_appConfig->_hoverTimer);
 
 											ImGui::TableNextColumn();
 											ImGui::RadioButton("##Hide", (int*)&state._tagStates[tagName], (int)StatesInfo::Hide);
-											ToolTip("Hide this layer when the state is activated", &_appConfig->_hoverTimer);
+											ToolTip(LangCStr("states.HideTagTT"), &_appConfig->_hoverTimer);
 
 											ImGui::TableNextColumn();
 											ImGui::RadioButton("##NoChange", (int*)&state._tagStates[tagName], (int)StatesInfo::NoChange);
-											ToolTip("Do not affect this layer when the state is activated", &_appConfig->_hoverTimer);
+											ToolTip(LangCStr("states.NoChangeTagTT"), &_appConfig->_hoverTimer);
 										}
 
 									}ImGui::PopID();
@@ -4683,7 +4679,7 @@ void LayerManager::DrawStatesGUI()
 
 							ImGui::EndTabItem();
 						}
-						ToolTip("Show/Hide layers by tag\nNOTE: This supercedes individual layer state", &_appConfig->_hoverTimer);
+						ToolTip(LangCStr("states.TagTabTT"), &_appConfig->_hoverTimer);
 
 						ImGui::EndTabBar();
 					}
@@ -4726,18 +4722,18 @@ void LayerManager::DrawStatesGUI()
 				ImGui::SetCursorPos(delButtonPos);
 				ImGuiStyle& style = ImGui::GetStyle();
 				PushDeleteStyle();
-				if (ImGui::Button("Delete"))
+				if (ImGui::Button(LangCStr("common.Delete")))
 				{
 					RemoveStateFromOrder(&state);
 					_states.erase(_states.begin() + stateIdx);
 				}
 				PopDeleteStyle();
-				ToolTip("Delete this state", &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("states.DeleteTT"), &_appConfig->_hoverTimer);
 
 
 				ImGui::SetCursorPos(enableButtonPos);
 				ImGui::Checkbox("##enableState", &state._enabled);
-				ToolTip("Enable this state to be triggered", &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("states.EnableTT"), &_appConfig->_hoverTimer);
 
 				ImGui::SetCursorPos(dupeButtonPos);
 				ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { 1,1 });
@@ -4745,7 +4741,7 @@ void LayerManager::DrawStatesGUI()
 				{
 					_states.push_back(state);
 					if(_states.back()._name != "")
-						_states.back()._name += " copy";
+						_states.back()._name += LangCStr("common.CopySuffix");
 				}
 				ImGui::PopStyleVar();
 
@@ -4809,18 +4805,18 @@ void LayerManager::DrawHTTPCopyHelpers(LayerManager::StatesInfo& state, ImVec4& 
 		{
 			ImGui::TableSetupColumn("");
 			ImGui::TableSetupColumn("");
-			ImGui::TableSetupColumn("copybtn", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize("Copy request").x + ImGui::GetStyle().ItemSpacing.x * 2);
+			ImGui::TableSetupColumn("copybtn", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize(LangCStr("states.HTTPCopy")).x + ImGui::GetStyle().ItemSpacing.x * 2);
 
 			ImGui::TableNextColumn();
 			optionChanged = SwapButtons("", {
 							{
-								"Trigger",
-								"Trigger the state when this request is called",
+								LangCStr("states.HTTPTrigger"),
+								LangCStr("states.HTTPTriggerTT"),
 								1
 							},
 							{
-								"Stop",
-								"Stop the state when this request is called\n(Necessary only for 'While Held')",
+								LangCStr("states.HTTPStop"),
+								LangCStr("states.HTTPStopTT"),
 								0
 							},
 				}, state._webRequestActive, &_appConfig->_hoverTimer, false);
@@ -4828,19 +4824,19 @@ void LayerManager::DrawHTTPCopyHelpers(LayerManager::StatesInfo& state, ImVec4& 
 			ImGui::TableNextColumn();
 			optionChanged |= SwapButtons("", {
 							{
-								"Name",
-								"Use the state's name in the request",
+								LangCStr("states.HTTPName"),
+								LangCStr("states.HTTPNameTT"),
 								1
 							},
 							{
-								"ID",
-								"Use the state's ID in the request",
+								LangCStr("states.HTTPID"),
+								LangCStr("states.HTTPIDTT"),
 								0
 							},
 				}, _copyStateNames, &_appConfig->_hoverTimer, false);
 
 			ImGui::TableNextColumn();
-			if (ImGui::Button("Copy request"))
+			if (ImGui::Button(LangCStr("states.HTTPCopy")))
 			{
 				ImGui::SetClipboardText(state._webRequest.c_str());
 			}
@@ -6849,7 +6845,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				oldCursorPos = ImGui::GetCursorPos();
 				ImGui::SetCursorPos(subHeaderBtnPos);
 				ImGui::Checkbox("##trackingEnabled", &_trackingEnabled);
-				ToolTip("Move this layer with a mouse or controller.", &_pLayerMan->_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.TrackingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 				ImGui::SetCursorPos(oldCursorPos);
 
 				DrawTransformsGUI(indentSize, style);
@@ -7060,7 +7056,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& style)
 {
-	std::string title = _isFolder ? "Folder Transforms" : "Transforms";
+	std::string title = _isFolder ? LangCStr("transforms.FolderTransforms") : LangCStr("transforms.Transforms");
 
 	if (ImGui::CollapsingHeader(title.c_str(), ImGuiTreeNodeFlags_AllowOverlap))
 	{
@@ -7069,25 +7065,25 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 		AddResetButton("pos", _pos, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 		float pos[2] = { _pos.x, _pos.y };
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
-		if (Float2SliderDrag("Position", pos, -1000.0, 1000.f, "%.0f px", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (Float2SliderDrag(LangCStr("transforms.Pos"), pos, -1000.0, 1000.f, "%.0f px", 0, _pLayerMan->_uiConfig->_numberEditType))
 		{
 			_pos.x = pos[0];
 			_pos.y = pos[1];
 		}
 
-		ToolTip("The position of this layer.", &_pLayerMan->_appConfig->_hoverTimer, true);
+		ToolTip(LangCStr("transforms.PosTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 		AddResetButton("rot", _rot, 0.0, _pLayerMan->_appConfig, &style);
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
 		float rot = _rot;
-		if (FloatSliderDrag("Rotation", &rot, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (FloatSliderDrag(LangCStr("transforms.Rot"), &rot, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType))
 			_rot = rot;
-		ToolTip("The rotation of this layer.", &_pLayerMan->_appConfig->_hoverTimer, true);
+		ToolTip(LangCStr("transforms.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 		AddResetButton("scale", _scale, sf::Vector2f(1.0, 1.0), _pLayerMan->_appConfig, &style);
 		float scale[2] = { _scale.x, _scale.y };
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
-		if (Float2SliderDrag("Scale", scale, 0.0, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (Float2SliderDrag(LangCStr("transforms.Scale"), scale, 0.0, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 		{
 			if (!_keepAspect)
 			{
@@ -7103,16 +7099,15 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 				_scale = { scale[1] , scale[1] };
 			}
 		}
-		ToolTip("The scale of this layer.", &_pLayerMan->_appConfig->_hoverTimer, true);
+		ToolTip(LangCStr("transforms.ScaleTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
-		ImGui::Checkbox("Constrain", &_keepAspect);
-		ToolTip("Keeps the X and Y scale values the same", &_pLayerMan->_appConfig->_hoverTimer);
+		ImGui::Checkbox(LangCStr("transforms.Constrain"), &_keepAspect);
+		ToolTip(LangCStr("transforms.ConstrainTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		if (!_isFolder)
 		{
-			ImGui::Checkbox("Rotate Children", &_passRotationToChildLayers);
-			ToolTip("Apply this rotation value to any layers using\nthis as a Motion Parent.\n\
-(This is different from the rotation in Individual Motion.\nChildrens' position will also be rotated.)", &_pLayerMan->_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("transforms.RotateChildren"), &_passRotationToChildLayers);
+			ToolTip(LangCStr("transforms.RotateChildrenTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 			sf::Vector2f spriteSize = _sprites[SP_IDLE]->Size();
 
@@ -7135,7 +7130,7 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 			}
 
 			ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 45);
-			if (Float2SliderDrag("Pivot Point", pivot.data(), pivmin, pivmax, pivfmt.c_str(), 0, _pLayerMan->_uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("transforms.PivotPoint"), pivot.data(), pivmin, pivmax, pivfmt.c_str(), 0, _pLayerMan->_uiConfig->_numberEditType))
 			{
 				sf::Vector2<double> prevPivot = _pivot;
 
@@ -7158,14 +7153,14 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 				}
 
 			}
-			ToolTip("Sets the pivot point (range 0 - 1. 0 = top/left, 1 =  bottom/right)", &_pLayerMan->_appConfig->_hoverTimer, true);
+			ToolTip(LangCStr("transforms.PivotPointTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 			ImGui::SameLine();
 			if (ImGui::Button(_pivotPx ? "px" : "%"))
 			{
 				_pivotPx = !_pivotPx;
 			}
-			ImGui::Checkbox("Preserve Position", &_pLayerMan->_pivotPreservePosition);
-			ToolTip("Preserve the layer position while moving the pivot point.", &_pLayerMan->_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("transforms.PreservePos"), &_pLayerMan->_pivotPreservePosition);
+			ToolTip(LangCStr("transforms.PreservePosTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		}
 
@@ -7173,7 +7168,7 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 	}
 	else
 	{
-		ToolTip("Set the Position, Scale and Rotation of the layer\n(also Pivot Point and Mouse Tracking)", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("transforms.TransformsTT"), &_pLayerMan->_appConfig->_hoverTimer);
 	}
 }
 
@@ -7182,7 +7177,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 	bool headerOpen = true;
 
 	if (!isGlobalDialog)
-		headerOpen = ImGui::CollapsingHeader("Tracking", ImGuiTreeNodeFlags_AllowOverlap);
+		headerOpen = ImGui::CollapsingHeader(LangCStr("track.Tracking"), ImGuiTreeNodeFlags_AllowOverlap);
 
 	if (headerOpen)
 	{
@@ -7204,33 +7199,33 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 
 		if (!isGlobalDialog)
 		{
-			if (ImGui::BeginCombo("Tracking Type", g_trackingNames[trackingType]))
+			if (ImGui::BeginCombo(LangCStr("track.TrackingType"), LangCStr(g_trackingNames[trackingType])))
 			{
 
-				if (ImGui::Selectable("Mouse", trackingType == LayerInfo::TRACKING_MOUSE))
+				if (ImGui::Selectable(LangCStr("track.Mouse"), trackingType == LayerInfo::TRACKING_MOUSE))
 					trackingType = LayerInfo::TRACKING_MOUSE;
-				ToolTip("Track the mouse movement", &_appConfig->_hoverTimer);
-				if (ImGui::Selectable("Controller Axis", trackingType == LayerInfo::TRACKING_CONTROLLER))
+				ToolTip(LangCStr("track.MouseTT"), &_appConfig->_hoverTimer);
+				if (ImGui::Selectable(LangCStr("track.CtrlAxis"), trackingType == LayerInfo::TRACKING_CONTROLLER))
 					trackingType = LayerInfo::TRACKING_CONTROLLER;
-				ToolTip("Track the movement of a controller analog stick", &_appConfig->_hoverTimer);
-				if (ImGui::Selectable("Combined", trackingType == LayerInfo::TRACKING_BOTH))
+				ToolTip(LangCStr("track.CtrlAxisTT"), &_appConfig->_hoverTimer);
+				if (ImGui::Selectable(LangCStr("track.Combined"), trackingType == LayerInfo::TRACKING_BOTH))
 					trackingType = LayerInfo::TRACKING_BOTH;
-				ToolTip("Combine the first two options", &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.CombinedTT"), &_appConfig->_hoverTimer);
 				ImGui::EndCombo();
 			}
 
 			if (layer && trackingType == LayerInfo::TRACKING_BOTH)
 			{
 				AddResetButton("mouseEffect", layer->_mouseEffect, 1.f, _appConfig, &style);
-				FloatSliderDrag("Mouse Effect", &layer->_mouseEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
-				ToolTip("Choose how much the mouse movement affects the tracking.", &_appConfig->_hoverTimer);
+				FloatSliderDrag(LangCStr("track.MouseEffect"), &layer->_mouseEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.MouseEffectTT"), &_appConfig->_hoverTimer);
 
 				AddResetButton("ctrlEffect", layer->_joypadEffect, 1.f, _appConfig, &style);
-				FloatSliderDrag("Controller Effect", &layer->_joypadEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
-				ToolTip("Choose how much the joystick movement affects the tracking.", &_appConfig->_hoverTimer);
+				FloatSliderDrag(LangCStr("track.CtrlEffect"), &layer->_joypadEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.CtrlEffectTT"), &_appConfig->_hoverTimer);
 			}
 
-			if (ImGui::Checkbox("Use Global Tracking Setup", &useGlobalTracking))
+			if (ImGui::Checkbox(LangCStr("track.GlobalTracking"), &useGlobalTracking))
 			{
 				if (useGlobalTracking)
 					_trackingSettings = _globalTracking.get();
@@ -7243,7 +7238,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 		{
 			if (trackingType & LayerInfo::TRACKING_MOUSE)
 			{
-				ImGui::SeparatorText("Mouse");
+				ImGui::SeparatorText(LangCStr("track.Mouse"));
 
 				auto trackCenter = halfFullscreen;
 				auto distFactor = halfFullscreen;
@@ -7263,15 +7258,15 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				bool updateNeeded = false;
 
 				updateNeeded |= AddResetButton("neutralPos", _trackingSettings->_mouseNeutralPos, trackCenter, _appConfig, &style);
-				updateNeeded |= ImGui::InputFloat2("Neutral position", &_trackingSettings->_mouseNeutralPos.x, "%.1f px", ImGuiInputTextFlags_CharsNoBlank);
-				ToolTip("The 'starting point' - 0 movement when the mouse is here\nThese are screen co-ordinates relative to your main monitor.", &_appConfig->_hoverTimer);
+				updateNeeded |= ImGui::InputFloat2(LangCStr("track.NeutralPos"), &_trackingSettings->_mouseNeutralPos.x, "%.1f px", ImGuiInputTextFlags_CharsNoBlank);
+				ToolTip(LangCStr("track.NeutralPosTT"), &_appConfig->_hoverTimer);
 
-				updateNeeded |= ImGui::Checkbox("Follows Window", &_trackingSettings->_mouseNeutralFollowsWindow);
-				ToolTip("Moves the Neutral Position with the window.\nResetting Neutral position will center it on the window", &_appConfig->_hoverTimer);
+				updateNeeded |= ImGui::Checkbox(LangCStr("track.FollowWnd"), &_trackingSettings->_mouseNeutralFollowsWindow);
+				ToolTip(LangCStr("track.FollowWndTT"), &_appConfig->_hoverTimer);
 
 				updateNeeded |= AddResetButton("distFactor", _trackingSettings->_mouseAreaSize, distFactor, _appConfig, &style);
-				updateNeeded |= ImGui::InputFloat2("Distance Factor", &_trackingSettings->_mouseAreaSize.x, "%.1f px", ImGuiInputTextFlags_CharsNoBlank);
-				ToolTip("The maximum mouse distance from the Neutral position.\nThese are screen co-ordinates relative to your main monitor.", &_appConfig->_hoverTimer);
+				updateNeeded |= ImGui::InputFloat2(LangCStr("track.DistFactor"), &_trackingSettings->_mouseAreaSize.x, "%.1f px", ImGuiInputTextFlags_CharsNoBlank);
+				ToolTip(LangCStr("track.DistFactorTT"), &_appConfig->_hoverTimer);
 
 				if (updateNeeded && isGlobalDialog)
 				{
@@ -7284,13 +7279,13 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 
 			if (trackingType & LayerInfo::TRACKING_CONTROLLER)
 			{
-				ImGui::SeparatorText("Controller");
+				ImGui::SeparatorText(LangCStr("track.Controller"));
 
-				if (ImGui::BeginCombo("Controller Select", g_trackingSelectNames[_trackingSettings->_trackingSelect]))
+				if (ImGui::BeginCombo(LangCStr("track.CtrlSelect"), LangCStr(g_trackingSelectNames[_trackingSettings->_trackingSelect])))
 				{
 					for (int csel = 0; csel < LayerInfo::TRACKINGSELECT_END; csel++)
 					{
-						if (ImGui::Selectable(g_trackingSelectNames[csel]))
+						if (ImGui::Selectable(LangCStr(g_trackingSelectNames[csel])))
 						{
 							_trackingSettings->_trackingSelect = (LayerInfo::TrackingControllerSelect)csel;
 							if (_trackingSettings->_trackingSelect == LayerInfo::TRACKINGSELECT_FIRST)
@@ -7299,7 +7294,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 					}
 					ImGui::EndCombo();
 				}
-				ToolTip("Choose how RahiTuber selects a controller to use.", &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.CtrlSelectTT"), &_appConfig->_hoverTimer);
 
 				if (_trackingSettings->_trackingSelect == LayerInfo::TRACKINGSELECT_SPECIFIC)
 				{
@@ -7308,7 +7303,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 					if (_trackingSettings->_trackingJoystick.second.alikeIdx > 0)
 						comboname << " " << _trackingSettings->_trackingJoystick.second.alikeIdx;
 
-					if (ImGui::BeginCombo("Controller Name", comboname.str().c_str()))
+					if (ImGui::BeginCombo(LangCStr("track.CtrlName"), comboname.str().c_str()))
 					{
 						for (int ctrlr = 0; ctrlr < 8; ctrlr++)
 						{
@@ -7329,33 +7324,33 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 						}
 						ImGui::EndCombo();
 					}
-					ToolTip("Choose which controller this layer tracks.\nRahiTuber will attempt to keep track of this controller by name\nbut rearranging them during use may lead to\nunexpected behaviour.", &_appConfig->_hoverTimer);
+					ToolTip(LangCStr("track.CtrlNameTT"), &_appConfig->_hoverTimer);
 				}
 
-				if (ImGui::BeginCombo("Controller Axis", g_trackingAxisNames[_trackingSettings->_trackingAxis]))
+				if (ImGui::BeginCombo(LangCStr("track.CtrlAxis"), LangCStr(g_trackingAxisNames[_trackingSettings->_trackingAxis])))
 				{
 					for (int ax = 0; ax < LayerInfo::AXIS_END; ax++)
 					{
-						if (ImGui::Selectable(g_trackingAxisNames[ax]))
+						if (ImGui::Selectable(LangCStr(g_trackingAxisNames[ax])))
 						{
 							_trackingSettings->_trackingAxis = (LayerInfo::TrackingAxis)ax;
 						}
 					}
 					ImGui::EndCombo();
 				}
-				ToolTip("Choose which axis this layer will track.", &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.CtrlAxisSelectTT"), &_appConfig->_hoverTimer);
 
 				const float deadzoneReset = isGlobalDialog ? 0.f : _globalTracking->_axisDeadzone;
 				AddResetButton("axisDeadzone", _trackingSettings->_axisDeadzone, deadzoneReset, _appConfig, &style);
-				if (FloatSliderDrag("Axis Deadzone", &_trackingSettings->_axisDeadzone, 0.f, 0.99f, "%.2f", 0, _uiConfig->_numberEditType))
+				if (FloatSliderDrag(LangCStr("track.Deadzone"), &_trackingSettings->_axisDeadzone, 0.f, 0.99f, "%.2f", 0, _uiConfig->_numberEditType))
 					Clamp(_trackingSettings->_axisDeadzone, 0.0f, 0.99f);
-				ToolTip("The amount your joystick will have to move before doing anything", &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.DeadzoneTT"), &_appConfig->_hoverTimer);
 			}
 		}
 
-		ImGui::SeparatorText("Motion");
+		ImGui::SeparatorText(LangCStr("track.Motion"));
 
-		if (!isGlobalDialog && ImGui::Checkbox("Use Global Motion", &useGlobalMotion))
+		if (!isGlobalDialog && ImGui::Checkbox(LangCStr("track.GlobalMotion"), &useGlobalMotion))
 		{
 			if (useGlobalMotion)
 				_trackingMotion = _globalTrackingMotion.get();
@@ -7367,26 +7362,26 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 		{
 			const float smoothReset = isGlobalDialog ? 0.2f : _globalTrackingMotion->_trackingSmooth;
 			AddResetButton("trackingSmooth", _trackingMotion->_trackingSmooth, smoothReset, _appConfig, &style);
-			FloatSliderDrag("Smooth", &_trackingMotion->_trackingSmooth, 0.f, 1.f, "%.2f", ImGuiInputTextFlags_CharsNoBlank, _uiConfig->_numberEditType);
-			ToolTip("How much to smooth the movement", &_appConfig->_hoverTimer);
+			FloatSliderDrag(LangCStr("track.Smooth"), &_trackingMotion->_trackingSmooth, 0.f, 1.f, "%.2f", ImGuiInputTextFlags_CharsNoBlank, _uiConfig->_numberEditType);
+			ToolTip(LangCStr("track.SmoothTT"), &_appConfig->_hoverTimer);
 
 			const sf::Vector2f moveReset = isGlobalDialog ? sf::Vector2f(50.f, 50.f) : _globalTrackingMotion->_trackingMoveLimits;
 			AddResetButton("moveLimits", _trackingMotion->_trackingMoveLimits, moveReset, _appConfig, &style);
-			Float2SliderDrag("Movement Limits", &_trackingMotion->_trackingMoveLimits.x, -halfFullscreen.x, halfFullscreen.x, "%.1f px", 0, _uiConfig->_numberEditType);
-			ToolTip("The maximum offset applied to the layer position.", &_appConfig->_hoverTimer, true);
+			Float2SliderDrag(LangCStr("track.MoveLimits"), &_trackingMotion->_trackingMoveLimits.x, -halfFullscreen.x, halfFullscreen.x, "%.1f px", 0, _uiConfig->_numberEditType);
+			ToolTip(LangCStr("track.MoveLimitsTT"), &_appConfig->_hoverTimer, true);
 
 			const sf::Vector2f rotReset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : _globalTrackingMotion->_trackingRotation;
 			AddResetButton("rotLimits", _trackingMotion->_trackingRotation, rotReset, _appConfig, &style);
-			Float2SliderDrag("Rotation Limits", &_trackingMotion->_trackingRotation.x, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
-			ToolTip("The maximum rotation applied to the layer.\n(First box is from horizontal movement, 2nd box from vertical)", &_appConfig->_hoverTimer, true);
+			Float2SliderDrag(LangCStr("track.RotLimits"), &_trackingMotion->_trackingRotation.x, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
+			ToolTip(LangCStr("track.RotLimitsTT"), &_appConfig->_hoverTimer, true);
 
 			ImGui::Separator();
 
-			if (ImGui::BeginCombo("Scale type", g_trackingScaleNames[_trackingMotion->_trackingScaleMode]))
+			if (ImGui::BeginCombo(LangCStr("track.ScaleType"), LangCStr(g_trackingScaleNames[_trackingMotion->_trackingScaleMode])))
 			{
 				for (int sm = 0; sm < LayerInfo::TRACKINGSCALE_END; sm++)
 				{
-					if (ImGui::Selectable(g_trackingScaleNames[sm]))
+					if (ImGui::Selectable(LangCStr(g_trackingScaleNames[sm])))
 					{
 						_trackingMotion->_trackingScaleMode = (LayerInfo::TrackingScaleMode)sm;
 
@@ -7399,7 +7394,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				}
 				ImGui::EndCombo();
 			}
-			ToolTip("Choose the type of scaling", &_appConfig->_hoverTimer);
+			ToolTip(LangCStr("track.ScaleTypeTT"), &_appConfig->_hoverTimer);
 
 			if ((_trackingMotion->_trackingScaleMode & LayerInfo::TRACKINGSCALE_SPLIT) == 0)
 			{
@@ -7407,55 +7402,55 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				const sf::Vector2f reset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : sf::Vector2f(_globalTrackingMotion->_trackingScaleHorizontal.x, _globalTrackingMotion->_trackingScaleVertical.x );
 
 				bool scalereset = AddResetButton("scaleLimits", uniformScale, reset, _appConfig, &style);
-				if (Float2SliderDrag("Scale", &uniformScale.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType) || scalereset)
+				if (Float2SliderDrag(LangCStr("transform.Scale"), &uniformScale.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType) || scalereset)
 				{
 					_trackingMotion->_trackingScaleHorizontal = { uniformScale.x, uniformScale.x };
 					_trackingMotion->_trackingScaleVertical = { uniformScale.y, uniformScale.y };
 				}
-				ToolTip("The scale added to the layer.\n(First box is from horizontal movement, 2nd box from vertical)", &_appConfig->_hoverTimer, true);
+				ToolTip(LangCStr("track.ScaleTT"), &_appConfig->_hoverTimer, true);
 			}
 			else
 			{
 				const sf::Vector2f limitsHReset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : _globalTrackingMotion->_trackingScaleHorizontal;
 
 				AddResetButton("scaleLimitsHoriz", _trackingMotion->_trackingScaleHorizontal, limitsHReset, _appConfig, &style);
-				Float2SliderDrag("Horizontal Scale", &_trackingMotion->_trackingScaleHorizontal.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
-				ToolTip("The scale added to the layer from\nhorizontal mouse/controller movement", &_appConfig->_hoverTimer, true);
+				Float2SliderDrag(LangCStr("track.ScaleH"), &_trackingMotion->_trackingScaleHorizontal.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.ScaleHTT"), &_appConfig->_hoverTimer, true);
 
 				const sf::Vector2f limitsVReset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : _globalTrackingMotion->_trackingScaleVertical;
 
 				AddResetButton("scaleLimitsVert", _trackingMotion->_trackingScaleVertical, limitsVReset, _appConfig, &style);
-				Float2SliderDrag("Vertical Scale", &_trackingMotion->_trackingScaleVertical.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
-				ToolTip("The scale added to the layer from\nvertical mouse/controller movement", &_appConfig->_hoverTimer, true);
+				Float2SliderDrag(LangCStr("track.ScaleV"), &_trackingMotion->_trackingScaleVertical.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.ScaleVTT"), &_appConfig->_hoverTimer, true);
 
 			}
 
 			std::vector<SwapButtonDef> magBtns = {
-				{ "Directional", "Scale is reversed when below/behind the Neutral Position", 0 },
-				{ "Absolute", "Scale is based on the absolute distance from the Neutral Position", 1 }
+				{ LangCStr("track.MagDir"), LangCStr("track.MagDirTT"), 0 },
+				{ LangCStr("track.MagAbs"), LangCStr("track.MagAbsTT"), 1 }
 			};
 
-			SwapButtons("Magnitude", magBtns, _trackingMotion->_trackingScaleAbsolute, &_appConfig->_hoverTimer, true);
+			SwapButtons(LangCStr("track.Magnitude"), magBtns, _trackingMotion->_trackingScaleAbsolute, &_appConfig->_hoverTimer, true);
 
-			ImGui::Checkbox("Clamp Scale", &_trackingMotion->_clampTrackingScale);
-			ToolTip("Clamp the tracking scale to within a certain range.", &_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("track.ClampScale"), &_trackingMotion->_clampTrackingScale);
+			ToolTip(LangCStr("track.ClampScaleTT"), &_appConfig->_hoverTimer);
 
 			if (_trackingMotion->_clampTrackingScale)
 			{
 				const sf::Vector2f scaleReset = isGlobalDialog ? sf::Vector2f(-2.f, 2.f) : _globalTrackingMotion->_trackingScaleClamp;
 
 				AddResetButton("scaleClamp", _trackingMotion->_trackingScaleClamp, scaleReset, _appConfig, &style);
-				Float2SliderDrag("Scale Clamp", &_trackingMotion->_trackingScaleClamp.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
-				ToolTip("The minimum and maximum scale that can be added to the layer.\nSet min to 0.0 to avoid shrinking\nSet min to -1.0 to avoid flipping", &_appConfig->_hoverTimer, true);
+				Float2SliderDrag(LangCStr("track.ScaleClamp"), &_trackingMotion->_trackingScaleClamp.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.ScaleClampTT"), &_appConfig->_hoverTimer, true);
 			}
 
 			ImGui::Separator();
 
-			ImGui::Checkbox("Elliptical", &_trackingMotion->_followElliptical);
-			ToolTip("Limits the movement to an ellipse based on the Movement Limits.", &_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("track.Elliptical"), &_trackingMotion->_followElliptical);
+			ToolTip(LangCStr("track.EllipticalTT"), &_appConfig->_hoverTimer);
 
-			ImGui::Checkbox("Only When Visible", &_trackingMotion->_trackingOffWhenHidden);
-			ToolTip("Stops moving the layer with the mouse if it's invisible.", &_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("track.VisibleOnly"), &_trackingMotion->_trackingOffWhenHidden);
+			ToolTip(LangCStr("track.VisibleOnlyTT"), &_appConfig->_hoverTimer);
 		}
 
 		if(layer)
@@ -7509,14 +7504,14 @@ void LayerManager::LayerInfo::LayerSelectCombo(const char* comboID, std::string&
 				_pLayerMan->_comboSearchStrings[comboID] = "";
 
 			//ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
-			ImGui::InputTextEx("##search", "Search...", _pLayerMan->_comboSearchStrings[comboID].data(), _pLayerMan->_comboSearchStrings[comboID].size() + 1, ImVec2(-1, UIUnit), ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_CallbackResize, ImGuiTextResizeCallback, (void*)(&_pLayerMan->_comboSearchStrings[comboID]));
+			ImGui::InputTextEx("##search", LangCStr("layerSelect.Search"), _pLayerMan->_comboSearchStrings[comboID].data(), _pLayerMan->_comboSearchStrings[comboID].size() + 1, ImVec2(-1, UIUnit), ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_CallbackResize, ImGuiTextResizeCallback, (void*)(&_pLayerMan->_comboSearchStrings[comboID]));
 
 			bool offClicked = false;
 			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.3,0,0,1.0));
 			if (selectID == "")
-				offClicked = ImGui::Button("(Off)", { btnW, UIUnit});
+				offClicked = ImGui::Button(LangCStr("layerSelect.Off"), { btnW, UIUnit});
 			else
-				offClicked = LesserButton("(Off)", { btnW, UIUnit}, false);
+				offClicked = LesserButton(LangCStr("layerSelect.Off"), { btnW, UIUnit}, false);
 			ImGui::PopStyleColor();
 			if (offClicked)
 			{
@@ -7626,7 +7621,7 @@ void LayerManager::LayerInfo::DrawRenamePopupGUI()
 {
 	auto uiUnit = ImGui::GetFrameHeightWithSpacing();
 
-	if (ImGui::BeginPopupModal("Rename Layer", 0, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBringToFrontOnFocus))
+	if (ImGui::BeginPopupModal(LangCStr("rename.PopupTitle"), 0, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoBringToFrontOnFocus))
 	{
 		ImGui::SetWindowSize({ uiUnit*12,uiUnit*12 });
 
@@ -7650,7 +7645,7 @@ void LayerManager::LayerInfo::DrawRenamePopupGUI()
 		_renamingString = UTF8ToANSI(inputStr);
 		ImGui::SameLine();
 
-		bool saved = ImGui::Button("Save");
+		bool saved = ImGui::Button(LangCStr("common.Save"));
 
 		ImGui::Separator();
 
@@ -7702,7 +7697,7 @@ void LayerManager::LayerInfo::DrawRenamePopupGUI()
 			ImGui::EndTable();
 		}
 
-		ImGui::SeparatorText("Tags");
+		ImGui::SeparatorText(LangCStr("lm.Tags"));
 
 		auto uiTagSet = _tags;
 		int tagCount = 0;
@@ -7963,7 +7958,7 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 		{
 			ImGui::SetNextWindowPos({ _pLayerMan->_appConfig->_scrW / 2 - 200 * uiScale, _pLayerMan->_appConfig->_scrH / 2 - 120 * uiScale });
 			ImGui::SetNextWindowSize({ 400 * uiScale, -1 });
-			ImGui::OpenPopup("Sprite Sheet Setup");
+			ImGui::OpenPopup(LangCStr("anim.PopupTitle"));
 
 			auto gridSize = anim.GridSize();
 			_animGrid = { gridSize.x, gridSize.y };
@@ -7979,7 +7974,7 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 		}
 	}
 
-	if (ImGui::BeginPopupModal("Sprite Sheet Setup", &open))
+	if (ImGui::BeginPopupModal(LangCStr("anim.PopupTitle"), &open))
 	{
 		ImGui::SetWindowSize({ 400 * uiScale, -1 });
 
@@ -7987,10 +7982,10 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 
 		ImGui::Columns(2, 0, false);
 		ImGui::PushStyleColor(ImGuiCol_Text, { 0.4,0.4,0.4,1 });
-		ImGui::TextWrapped("If you need help creating a sprite sheet, here's a free tool by Final Parsec:");
+		ImGui::TextWrapped(LangCStr("anim.HelpTxt"));
 		ImGui::PopStyleColor();
 		ImGui::NextColumn();
-		if (ImGui::Button("Sprite Sheet\nTool (web link)"))
+		if (ImGui::Button(LangCStr("anim.SpriteToolLink")))
 		{
 			OsOpenInShell("https://www.finalparsec.com/tools/sprite_sheet_maker");
 		}
@@ -8001,7 +7996,7 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 		ImGui::PushItemWidth(120 * uiScale);
 
 		AddResetButton("gridreset", _animGrid, std::vector<int>( anim.GridSize().x, anim.GridSize().y ), _pLayerMan->_appConfig);
-		if (ImGui::InputInt2("Sheet Columns/Rows", _animGrid.data()))
+		if (ImGui::InputInt2(LangCStr("anim.GridSize"), _animGrid.data()))
 		{
 			if (_animGrid[0] != anim.GridSize().x || _animGrid[1] != anim.GridSize().y)
 			{
@@ -8009,52 +8004,45 @@ void LayerManager::LayerInfo::AnimPopup(SpriteSheet& anim, bool& open, bool& old
 				anim._frameSizeSetting = { -1,-1 };
 			}
 		}
-		ToolTip("The number of rows & columns in the spritesheet", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("anim.GridSizeTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		AddResetButton("fcountreset", _animFCount, anim.FrameCount(), _pLayerMan->_appConfig);
-		ImGui::InputInt("Frame Count", &_animFCount, 0, 0);
-		ToolTip("The number of frames in the animation", &_pLayerMan->_appConfig->_hoverTimer);
+		ImGui::InputInt(LangCStr("anim.FrameCount"), &_animFCount, 0, 0);
+		ToolTip(LangCStr("anim.FrameCountTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		AddResetButton("fpsreset", _animFPS, anim.FPS(), _pLayerMan->_appConfig, nullptr, !anim.IsSynced());
-		if (!anim.IsSynced())
-			ImGui::InputFloat("FPS", &_animFPS, 1, 1, "%.1f");
-		else
-		{
-			std::stringstream ss;
-			ss << _animFPS;
-			ImGui::PushStyleColor(ImGuiCol_Text, { 0.4,0.4,0.4,1 });
-			ImGui::InputText("FPS", ss.str().data(), ss.str().length(), ImGuiInputTextFlags_ReadOnly);
-			ImGui::PopStyleColor();
-		}
+		ImGui::BeginDisabled(anim.IsSynced());
+		ImGui::InputFloat(LangCStr("anim.FPS"), &_animFPS, 1, 1, "%.1f");
+		ImGui::EndDisabled();
 
 		AddResetButton("framereset", anim._frameSizeSetting, sf::Vector2f(-1, -1 ), _pLayerMan->_appConfig);
-		ImGui::InputFloat2("Frame Size (auto = [-1,-1])", &anim._frameSizeSetting.x);
-		ToolTip("The size of each animation frame (set to -1,-1 to calculate automatically)", &_pLayerMan->_appConfig->_hoverTimer);
+		ImGui::InputFloat2(LangCStr("anim.FrameSize"), &anim._frameSizeSetting.x);
+		ToolTip(LangCStr("anim.FrameSizeTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		bool sync = _animsSynced;
-		if (ImGui::Checkbox("Sync Playback", &sync))
+		if (ImGui::Checkbox(LangCStr("anim.Sync"), &sync))
 		{
 			_animsSynced = sync;
 		}
-		ToolTip("Syncronises playback of all animated sprites in this layer", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("anim.SyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		bool loop = _animLoop;
-		if (ImGui::Checkbox("Loop", &loop))
+		if (ImGui::Checkbox(LangCStr("anim.Loop"), &loop))
 		{
 			_animLoop = loop;
 		}
-		ToolTip("Whether to loop the animation continously", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("anim.LoopTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		ImGui::Separator();
 
-		if (LesserButton("Cancel"))
+		if (LesserButton(LangCStr("common.Cancel")))
 		{
 			open = false;
 			ImGui::CloseCurrentPopup();
 		}
 		ImGui::SameLine();
 
-		if (ImGui::Button("Save"))
+		if (ImGui::Button(LangCStr("common.Save")))
 		{
 			anim.SetAttributes(_animFCount, _animGrid[0], _animGrid[1], _animFPS, anim._frameSizeSetting );
 			anim._loop = _animLoop;
@@ -8083,7 +8071,7 @@ void LayerManager::LayerInfo::OffsetPopup(SpriteSheet& sprite, bool& open, bool&
 
 			ImGui::SetNextWindowPos({ _pLayerMan->_appConfig->_scrW / 2 - 200 * uiScale, _pLayerMan->_appConfig->_scrH / 2 - 120 * uiScale });
 			ImGui::SetNextWindowSize({ 400 * uiScale, -1 });
-			ImGui::OpenPopup("Offset Setup");
+			ImGui::OpenPopup(LangCStr("offset.PopupTitle"));
 		}
 		else
 		{
@@ -8091,15 +8079,15 @@ void LayerManager::LayerInfo::OffsetPopup(SpriteSheet& sprite, bool& open, bool&
 		}
 	}
 
-	if (ImGui::BeginPopupModal("Offset Setup", &open))
+	if (ImGui::BeginPopupModal(LangCStr("offset.PopupTitle"), &open))
 	{
 		ImGui::SetWindowSize({ 400 * uiScale, -1 });
 		ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { uiScale * 3, uiScale * 3 });
 
 		ImGui::PushItemWidth(120 * uiScale);
 		AddResetButton("offsetreset", sprite._offsetFromIdle, sf::Vector2f( 0, 0 ), _pLayerMan->_appConfig);
-		Float2SliderDrag("Offset from Idle Sprite", &sprite._offsetFromIdle.x, -1000, 1000, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
-		ToolTip("The offset between this sprite and the Idle sprite", &_pLayerMan->_appConfig->_hoverTimer);
+		Float2SliderDrag(LangCStr("offset.IdleOffset"), &sprite._offsetFromIdle.x, -1000, 1000, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+		ToolTip(LangCStr("offset.IdleOffsetTT"), &_pLayerMan->_appConfig->_hoverTimer);
 		ImGui::PopItemWidth();
 		ImGui::PopStyleVar();
 		ImGui::EndPopup();

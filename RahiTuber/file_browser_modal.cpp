@@ -15,6 +15,8 @@
 
 #include "defines.h"
 
+#include "language.h"
+
 using namespace imgui_ext;
 
 #ifdef _WIN32
@@ -163,7 +165,7 @@ static void get_files_in_path(const fs::path& path, std::vector<file>& files, st
             if (valid)
             {
               files.push_back({
-              "[Switch to " + drive.u8string() + "]",
+              "[" + LangStr("files.SwitchTo") + drive.u8string() + "]",
               drive
                 });
             }
@@ -202,7 +204,7 @@ static void get_files_in_path(const fs::path& path, std::vector<file>& files, st
                     if (valid)
                     {
                         files.push_back({
-                            "[Switch to " + drive.u8string() + "]",
+                            "[" + LangStr("files.SwitchTo") + drive.u8string() + "]",
                             drive
                         });
                     }
@@ -218,7 +220,7 @@ static void get_files_in_path(const fs::path& path, std::vector<file>& files, st
     else
     {
       files.push_back({
-        ".. [go up]",
+        LangCStr("files.GoUp"),
         path.parent_path()
         });
     }
@@ -487,7 +489,7 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
     std::string filepath = "";
 
-    std::string selectBtn = "Confirm";
+    std::string selectBtn = LangCStr("common.Confirm");
     if (saving)
     {
         if (!fs::is_directory(m_currentPath, ec))
@@ -503,7 +505,7 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
       char editBuf[MAX_PATH] = " ";
       ANSIToUTF8(editName).copy(editBuf, MAX_PATH);
-      if (ImGui::InputText("Layer Set Name", editBuf, MAX_PATH, ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_ElideLeft))
+      if (ImGui::InputText(LangCStr("files.LayerSetName"), editBuf, MAX_PATH, ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_ElideLeft))
       {
         m_savingName = UTF8ToANSI(editBuf);
         if (!fs::is_directory(m_currentPath))
@@ -525,9 +527,9 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
       std::error_code ec;
       if (fs::exists(m_currentPath, ec))
-        selectBtn = "Overwrite";
+        selectBtn = LangCStr("common.Overwrite");
       else
-        selectBtn = "Save";
+        selectBtn = LangCStr("common.Save");
     }
     else
     {
@@ -537,10 +539,10 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
         filepath = m_currentPath.filename().u8string();
       ImGui::TextWrapped(filepath.data());
 
-      float clearBtnWidth = ImGui::CalcTextSize("Clear Current").x + style.FramePadding.x * 2;
+      float clearBtnWidth = ImGui::CalcTextSize(LangCStr("files.ClearCurrent")).x + style.FramePadding.x * 2;
       ImGui::SetCursorPos({ ImGui::GetContentRegionAvail().x - (clearBtnWidth), pathYPos });
 
-      if (LesserButton("Clear Current"))
+      if (LesserButton(LangCStr("files.ClearCurrent")))
       {
         m_currentPath = "";
         result = true;
@@ -552,13 +554,13 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
     ImGui::Spacing();
 
     float selectBtnWidth = ImGui::CalcTextSize(selectBtn.c_str()).x + style.FramePadding.x * 2;
-    float cancelBtnWidth = ImGui::CalcTextSize("Cancel").x + style.FramePadding.x * 2;
+    float cancelBtnWidth = ImGui::CalcTextSize(LangCStr("common.Cancel")).x + style.FramePadding.x * 2;
 
     if (!saving && m_mergeFlag != nullptr)
     {
       ImGui::SetCursorPos({ ImGui::GetWindowContentRegionMin().x, buttonsYPos});
       bool mergeChecked = *m_mergeFlag;
-      if (ImGui::Checkbox("Merge with current set", &mergeChecked))
+      if (ImGui::Checkbox(LangCStr("files.MergeLayerSet"), &mergeChecked))
       {
         *m_mergeFlag = mergeChecked;
       }
@@ -566,7 +568,7 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
 
     ImGui::SetCursorPos({ ImGui::GetContentRegionAvail().x - (selectBtnWidth + cancelBtnWidth + style.ItemSpacing.x), buttonsYPos });
 
-    if (LesserButton("Cancel"))
+    if (LesserButton(LangCStr("common.Cancel")))
     {
       // clear flags to avoid retriggering these on next save
       if (m_portableFlag != nullptr)

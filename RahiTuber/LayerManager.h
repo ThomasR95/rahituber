@@ -80,15 +80,15 @@ static const char* const g_trackingNames[4] = {
 };
 
 static const char* const g_trackingAxisNames[3] = {
-	"X/Y (Left stick)", "U/V (Right stick)", "POV (DPad)",
+	"track.AxisXY", "track.AxisUV", "track.AxisDPad",
 };
 
 static const char* const g_trackingScaleNames[4] = {
-	"Uniform (around Neutral posn.)", "Split (around Neutral posn.)", "Uniform (from bottom-left)", "Split (from bottom-left)",
+	"track.ScaleUN", "track.ScaleSN", "track.ScaleUBL", "track.ScaleSBL",
 };
 
 static const char* const g_trackingSelectNames[2] = {
-	"First Available", "Specific"
+	"track.FirstAvailable", "track.Specific"
 };
 
 enum SpriteType : int

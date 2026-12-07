@@ -54,6 +54,7 @@ static void InitLangEN()
 	SetLangStr("common.OK", "OK");
 	SetLangStr("common.Sure?", "Are you sure?");
 	SetLangStr("common.Yes", "Yes");
+	SetLangStr("common.Confirm", "Confirm");
 	SetLangStr("common.No", "No");
 	SetLangStr("common.Cancel", "Cancel");
 	SetLangStr("common.New", "New");
@@ -72,7 +73,7 @@ static void InitLangEN()
 	SetLangStr("common.Rename", "Rename");
 	SetLangStr("common.Off", "Off");
 	SetLangStr("common.Multiple", "Multiple");
-
+	SetLangStr("common.CopySuffix", " Copy");
 	SetLangStr("common.LoadingMsg", "RahiTuber is Loading");
 
 	SetLangStr("menu.Fullscreen", "Fullscreen (F11)");
@@ -318,13 +319,15 @@ static void InitLangEN()
 	SetLangStr("lm.MenuReloadTT", "Reload the specified layer set.\n(discards unsaved changes!)");
 	SetLangStr("lm.ConfirmReload", "This will start a new layer set, discarding any unsaved changes.\nContinue?");
 	SetLangStr("lm.MenuLoadTT", "Load the specified layer set.\n(discards unsaved changes!)");
+	SetLangStr("lm.Layer", "Layer"); 
 	SetLangStr("lm.Layers", "Layers");
 	SetLangStr("lm.LayerSet", "Layer Set");
 	SetLangStr("lm.LayerSetTT", "Enter the name of a layer set to load.");
-	SetLangStr("lm.NewLayer", "Add Layer");
-	SetLangStr("lm.NewLayerTT", "Add a new Layer to the top of the list.");
-	SetLangStr("lm.NewFolder", "Add Folder");
-	SetLangStr("lm.NewFolderTT", "Add a new Folder to the top of the list.");
+	SetLangStr("lm.AddLayer", "Add Layer");
+	SetLangStr("lm.AddLayerTT", "Add a new Layer to the top of the list.");
+	SetLangStr("lm.AddFolder", "Add Folder");
+	SetLangStr("lm.NewFolder", "New Folder");
+	SetLangStr("lm.AddFolderTT", "Add a new Folder to the top of the list.");
 	SetLangStr("lm.RemoveLayers", "Remove All");
 	SetLangStr("lm.RemoveLayersTT", "Remove all layers and folders from this Layer Set.");
 	SetLangStr("lm.States", "States");
@@ -522,12 +525,204 @@ static void InitLangEN()
 	SetLangStr("layer.ConstantRot", "Rotation Speed");
 	SetLangStr("layer.ConstantRotTT", "Continuously rotate the sprite with this speed \n(degrees per second)");
 
+	SetLangStr("track.Tracking", "Tracking");
+	SetLangStr("track.TrackingTT", "Move this layer with a mouse or controller.");
+	SetLangStr("track.TrackingType", "Tracking Type");
+	SetLangStr("track.Mouse", "Mouse");
+	SetLangStr("track.MouseTT", "Track the mouse movement");
+	SetLangStr("track.CtrlAxis", "Controller Axis");
+	SetLangStr("track.CtrlAxisTT", "Track the movement of a controller analog stick");
+	SetLangStr("track.Combined", "Combined");
+	SetLangStr("track.CombinedTT", "Combine the first two options");
+	SetLangStr("track.MouseEffect", "Mouse Effect");
+	SetLangStr("track.MouseEffectTT", "Choose how much the mouse movement affects the tracking.");
+	SetLangStr("track.CtrlEffect", "Controller Effect");
+	SetLangStr("track.CtrlEffectTT", "Choose how much the joystick movement affects the tracking.");
+	SetLangStr("track.GlobalTracking", "Use Global Tracking Setup");
+	SetLangStr("track.NeutralPos", "Neutral position");
+	SetLangStr("track.NeutralPosTT", "The 'starting point' - 0 movement when the mouse is here\nThese are screen co-ordinates relative to your main monitor.");
+	SetLangStr("track.FollowWnd", "Follows Window");
+	SetLangStr("track.FollowWndTT", "Moves the Neutral Position with the window.\nResetting Neutral position will center it on the window");
+	SetLangStr("track.DistFactor", "Distance Factor");
+	SetLangStr("track.DistFactorTT", "The maximum mouse distance from the Neutral position.\nThese are screen co-ordinates relative to your main monitor.");
+	SetLangStr("track.Controller", "Controller");
+	SetLangStr("track.CtrlSelect", "Controller Select");
+	SetLangStr("track.FirstAvailable", "First Available");
+	SetLangStr("track.Specific", "Specific");
+	SetLangStr("track.CtrlSelectTT", "Choose how RahiTuber selects a controller to use.");
+	SetLangStr("track.CtrlName", "Controller Name");
+	SetLangStr("track.CtrlNameTT", "Choose which controller this layer tracks.\nRahiTuber will attempt to keep track of this controller by name\nbut rearranging them during use may lead to\nunexpected behaviour.");
+	SetLangStr("track.CtrlAxisSelectTT", "Choose which axis this layer will track.");
+	SetLangStr("track.AxisXY", "X/Y (Left stick)");
+	SetLangStr("track.AxisUV", "U/V (Right stick)");
+	SetLangStr("track.AxisDPad", "POV (DPad)");
+	SetLangStr("track.Deadzone", "Axis Deadzone");
+	SetLangStr("track.DeadzoneTT", "The amount your joystick will have to move before doing anything");
+	SetLangStr("track.Motion", "Motion");
+	SetLangStr("track.GlobalMotion", "Use Global Motion");
+	SetLangStr("track.Smooth", "Smooth");
+	SetLangStr("track.SmoothTT", "How much to smooth the movement");
+	SetLangStr("track.MoveLimits", "Movement Limits");
+	SetLangStr("track.MoveLimitsTT", "The maximum offset applied to the layer position.");
+	SetLangStr("track.RotLimits", "Rotation Limits");
+	SetLangStr("track.RotLimitsTT", "The maximum rotation applied to the layer.\n(First box is from horizontal movement, 2nd box from vertical)");
+	SetLangStr("track.ScaleType", "Scale type");
+	SetLangStr("track.ScaleTypeTT", "Choose the type of scaling");
+	SetLangStr("track.ScaleUN", "Uniform (around Neutral posn.)");
+	SetLangStr("track.ScaleSN", "Split (around Neutral posn.)");
+	SetLangStr("track.ScaleUBL", "Uniform (from bottom-left)");
+	SetLangStr("track.ScaleSBL", "Split (from bottom-left)");
+	SetLangStr("track.ScaleTT", "The scale added to the layer.\n(First box is from horizontal movement, 2nd box from vertical)");
+	SetLangStr("track.ScaleH", "Horizontal Scale");
+	SetLangStr("track.ScaleHTT", "The scale added to the layer from\nhorizontal mouse/controller movement");
+	SetLangStr("track.ScaleV", "Vertical Scale");
+	SetLangStr("track.ScaleVTT", "The scale added to the layer from\nvertical mouse/controller movement");
+	SetLangStr("track.Magnitude", "Magnitude");
+	SetLangStr("track.MagDir", "Directional");
+	SetLangStr("track.MagDirTT", "Scale is reversed when below/behind the Neutral Position");
+	SetLangStr("track.MagAbs", "Absolute");
+	SetLangStr("track.MagAbsTT", "Scale is based on the absolute distance from the Neutral Position");
+	SetLangStr("track.ClampScale", "Clamp Scale");
+	SetLangStr("track.ClampScaleTT", "Clamp the tracking scale to within a certain range.");
+	SetLangStr("track.ScaleClamp", "Scale Clamp");
+	SetLangStr("track.ScaleClampTT", "The minimum and maximum scale that can be added to the layer.\nSet min to 0.0 to avoid shrinking\nSet min to -1.0 to avoid flipping");
+	SetLangStr("track.Elliptical", "Elliptical");
+	SetLangStr("track.EllipticalTT", "Limits the movement to an ellipse based on the Movement Limits.");
+	SetLangStr("track.VisibleOnly", "Only When Visible");
+	SetLangStr("track.VisibleOnlyTT", "Stops tracking from affecting the layer if it's invisible.");
+
+	SetLangStr("transform.Transforms", "Transforms");
+	SetLangStr("transform.TransformsTT", "Set the Position, Scale and Rotation of the layer\n(also Pivot Point and Mouse Tracking)");
+	SetLangStr("transform.FolderTransforms", "Folder Transforms");
 	SetLangStr("transform.Pos", "Position");
+	SetLangStr("transform.PosTT", "The position of this layer.");
 	SetLangStr("transform.Move", "Move");
 	SetLangStr("transform.Rot", "Rotation");
+	SetLangStr("transform.RotTT", "The rotation of this layer.");
 	SetLangStr("transform.Scale", "Scale");
+	SetLangStr("transform.ScaleTT", "The scale of this layer.");
 	SetLangStr("transform.Constrain", "Constrain");
-	SetLangStr("transform.ConstrainTT", "Keep the X / Y scale the same");
+	SetLangStr("transform.ConstrainTT", "Keeps the X and Y scale values the same");
+	SetLangStr("transform.RotateChildren", "Rotate Children");
+	SetLangStr("transform.RotateChildrenTT", "Apply this rotation value to any layers using\nthis as a Motion Parent.\n(This is different from the rotation in Individual Motion.\nChildrens' position will also be rotated.)");
+	SetLangStr("transform.PivotPoint", "Pivot Point");
+	SetLangStr("transform.PivotPointTT", "Sets the pivot point (switch between percentage and pixel values with the small buttons)");
+	SetLangStr("transform.PreservePos", "Preserve Position");
+	SetLangStr("transform.PreservePosTT", "Preserve the layer position while moving the pivot point.");
+
+	SetLangStr("anim.PopupTitle", "Sprite Sheet Setup");
+	SetLangStr("anim.HelpTxt", "If you need help creating a sprite sheet, here's a free tool by Final Parsec:");
+	SetLangStr("anim.SpriteToolLink", "Sprite Sheet\nTool (web link)");
+	SetLangStr("anim.GridSize", "Sheet Columns/Rows");
+	SetLangStr("anim.GridSizeTT", "The number of rows & columns in the spritesheet");
+	SetLangStr("anim.FrameCount", "Frame Count");
+	SetLangStr("anim.FrameCountTT", "The number of frames in the animation");
+	SetLangStr("anim.FPS", "FPS");
+	SetLangStr("anim.FrameSize", "Frame Size (auto = [-1,-1])");
+	SetLangStr("anim.FrameSizeTT", "The size of each animation frame (set to -1,-1 to calculate automatically)");
+	SetLangStr("anim.Sync", "Sync Playback");
+	SetLangStr("anim.SyncTT", "Syncronises playback of all animated sprites in this layer");
+	SetLangStr("anim.Loop", "Loop");
+	SetLangStr("anim.LoopTT", "Whether to loop the animation continously");
+
+	SetLangStr("offset.PopupTitle", "Offset Setup");
+	SetLangStr("offset.IdleOffset", "Offset from Idle Sprite");
+	SetLangStr("offset.IdleOffsetTT", "The offset between this sprite and the Idle sprite");
+
+	SetLangStr("rename.PopupTitle", "Rename Layer");
+	SetLangStr("lm.Tags", "Tags");
+
+	SetLangStr("layerSelect.Search", "Search...");
+	SetLangStr("layerSelect.Off", "(Off)");
+
+	SetLangStr("states.HTTPCopy", "Copy request");
+	SetLangStr("states.HTTPTrigger", "Trigger");
+	SetLangStr("states.HTTPTriggerTT", "Trigger the state when this request is called");
+	SetLangStr("states.HTTPStop", "Stop");
+	SetLangStr("states.HTTPStopTT", "Stop the state when this request is called\n(Necessary only for 'While Held')");
+	SetLangStr("states.HTTPName", "Name");
+	SetLangStr("states.HTTPNameTT", "Use the state's name in the request");
+	SetLangStr("states.HTTPID", "ID");
+	SetLangStr("states.HTTPIDTT", "Use the state's ID in the request");
+
+	SetLangStr("states.PopupTitle", "States Setup");
+	SetLangStr("states.PassThrough", "States pass through");
+	SetLangStr("states.PassThroughTT", "When multiple states are defined with the same hotkey,\nonly the first will activate unless this is checked.");
+	SetLangStr("states.HideNoChange", "Hide 'No Change'");
+	SetLangStr("states.HideNoChangeTT", "Hide all layers with 'No Change' under\neach state effect");
+	SetLangStr("states.IgnoreAxis", "Ignore joystick axis");
+	SetLangStr("states.IgnoreAxisTT", "Ignore events from joystick analog axis movement");
+	SetLangStr("states.Add", "Add");
+	SetLangStr("states.AddTT", "Add a new state");
+	SetLangStr("states.JoystickBtn", "Joystick Btn ");
+	SetLangStr("states.JoystickAxis", "Joystick Axis ");
+	SetLangStr("states.MouseBtn", "Mouse Btn ");
+	SetLangStr("states.NoHotkey", "No hotkey");
+	SetLangStr("states.Alt", "Alt, ");
+	SetLangStr("states.Shift", "Shift, ");
+	SetLangStr("states.Ctrl", "Ctrl, ");
+	SetLangStr("states.SecondInterval", "s interval");
+	SetLangStr("states.ClickRecord", " Click to\nrecord key");
+	SetLangStr("states.PressKey", "(press a key)");
+	SetLangStr("states.ClickRecordTT", "Set a hotkey");
+	SetLangStr("states.Clear", "Clear");
+	SetLangStr("states.ClearTT", "Clear the hotkey");
+	SetLangStr("states.ActiveType", "Active Type:");
+	SetLangStr("states.CanTrigger", "Can Trigger:");
+	SetLangStr("states.Threshold", "Threshold:");
+	SetLangStr("states.Hold", "Hold");
+	SetLangStr("states.HoldTime", "Hold Time");
+	SetLangStr("states.HoldTimeTT", "Keeps the state held for this long\nafter the button is released");
+	SetLangStr("states.Timeout", "Timeout");
+	SetLangStr("states.TimeoutTT", "Timeout applies only when activated by schedule");
+	SetLangStr("states.TimeoutTT2", "Deactivates the state after\nthe specified time");
+	SetLangStr("states.Schedule", "Schedule");
+	SetLangStr("states.ScheduleTT", "Automatically enable the state on a timer");
+	SetLangStr("states.ActiveTypeTT", "Change how the state is activated:\n- Toggle: The state will switch between active and\n    inactive each time the hotkey is pressed\n- While Held: The state will be active while the\n    hotkey is held, and inactive otherwise\n- Permanent: The effects of this state will be\n    permanently applied when the hotkey is pressed");
+	SetLangStr("states.Toggle", "Toggle");
+	SetLangStr("states.WhileHeld", "While Held");
+	SetLangStr("states.Permanent", "Permanent");
+	SetLangStr("states.TriggerTypeTT", "Change when the state can be triggered:\n- Always: Can always be triggered by the \n    schedule or the hotkey\n- While Talking: Can only be triggered above \n    the given voice threshold\n- While Idle: Can only be triggered below \n    the given voice threshold");
+	SetLangStr("states.Always", "Always");
+	SetLangStr("states.Talking", "While Talking");
+	SetLangStr("states.Idle", "While Idle");
+	SetLangStr("states.TimeSliderTT", "How long the state stays active for");
+	SetLangStr("states.Interval", "Interval:");
+	SetLangStr("states.IntervalTT", "Sets how long the state will be inactive before reactivating");
+	SetLangStr("states.Variation", "Variation:");
+	SetLangStr("states.VariationTT", "Adds a random variation to the Interval.\nThis sets the maximum variation.");
+	SetLangStr("states.LayerName", "Layer Name");
+	SetLangStr("states.Show", "Show");
+	SetLangStr("states.Hide", "Hide");
+	SetLangStr("states.NoChange", "No Change");
+	SetLangStr("states.ShowTT", "Show this layer when the state is activated");
+	SetLangStr("states.HideTT", "Hide this layer when the state is activated");
+	SetLangStr("states.NoChangeTT", "Do not affect this layer");
+	SetLangStr("states.LayerTabTT", "Show/Hide individual layers");
+	SetLangStr("states.TagTabTT", "Show/Hide layers by tag\nNOTE: This supercedes individual layer state");
+	SetLangStr("states.TagName", "Tag Name");
+	SetLangStr("states.ShowTagTT", "Show layers in this tag when the state is activated");
+	SetLangStr("states.HideTagTT", "Hide layers in this tag when the state is activated");
+	SetLangStr("states.NoChangeTagTT", "Do not affect layers in this tag");
+	SetLangStr("states.DeleteTT", "Delete this state");
+	SetLangStr("states.EnableTT", "Enable this state to be triggered");
+
+	SetLangStr("files.SwitchTo", "Switch to ");
+	SetLangStr("files.GoUp", ".. [go up]");
+	SetLangStr("files.LayerSetName", "Layer Set Name");
+	SetLangStr("files.ClearCurrent", "Clear Current");
+	SetLangStr("files.MergeLayerSet", "Merge with current set");
+	SetLangStr("files.LoadLayers", "Load Layer Set");
+	SetLangStr("files.SaveLayers", "Save Layer Set");
+	SetLangStr("files.NewLayers", "New Layer Set");
+	SetLangStr("files.ReloadLayers", "Reload Layer Set");
+
+
+
+
+
+
+
 }
 
 
