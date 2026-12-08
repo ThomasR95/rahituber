@@ -540,7 +540,7 @@ bool xmlConfigLoader::saveLangFile()
 		for (auto& pair : langStrings)
 		{
 			const std::string& key = pair.first;
-			const std::string& text = pair.second;
+			const std::string& text = pair.second.second;
 
 			size_t pointPos = key.find('.');
 			std::string category = key.substr(0, pointPos);
@@ -571,7 +571,7 @@ bool xmlConfigLoader::loadLangFile(const std::string& langFileName)
 
 	doc.LoadFile(langFileName.c_str());
 
-	auto root = doc.FirstChildElement();
+	auto root = doc.FirstChildElement("Language");
 	if (!root) 
 	{
 		return false;
@@ -581,6 +581,8 @@ bool xmlConfigLoader::loadLangFile(const std::string& langFileName)
 		const char* langName = root->Attribute("Name");
 		if (langName == nullptr)
 			langName = "Unknown";
+
+		ResetLangFreshness();
 
 		auto category = root->FirstChildElement();
 		while (category)
@@ -600,6 +602,37 @@ bool xmlConfigLoader::loadLangFile(const std::string& langFileName)
 				item = item->NextSiblingElement();
 			}
 			category = category->NextSiblingElement();
+		}
+
+		auto expired = GetExpired();
+		if (expired.size() > 0)
+		{
+			auto expiredElm = doc.FirstChildElement("Untranslated"); 
+			if(!expiredElm)
+				expiredElm = doc.InsertFirstChild(doc.NewElement("Untranslated"))->ToElement();
+
+			for (auto& pair : expired)
+			{
+				const std::string& key = pair.first;
+				const std::string& text = pair.second;
+
+				size_t pointPos = key.find('.');
+				std::string category = key.substr(0, pointPos);
+				std::string name = key.substr(pointPos + 1);
+
+				auto elm = expiredElm->FirstChildElement(category.c_str());
+				if (!elm)
+					elm = expiredElm->InsertNewChildElement(category.c_str());
+
+				auto item = elm->FirstChildElement(name.c_str());
+				if (!item)
+					item = elm->InsertNewChildElement(name.c_str());
+
+				item->SetText(text.c_str());
+
+			}
+
+			doc.SaveFile(langFileName.c_str());
 		}
 
 	}

@@ -7,16 +7,16 @@
 #include <string>
 
 namespace Lang {
-	static std::unique_ptr<std::unordered_map<std::string, std::string>> langStringsSingleton;
+	static std::unique_ptr<std::unordered_map<std::string, std::pair<bool, std::string>>> langStringsSingleton;
 }
 
 class LangInstance
 {
 public:
-	static std::unordered_map<std::string, std::string>& Get()
+	static std::unordered_map<std::string, std::pair<bool,std::string>>& Get()
 	{
 		if (!Lang::langStringsSingleton)
-			Lang::langStringsSingleton = std::make_unique<std::unordered_map<std::string, std::string>>();
+			Lang::langStringsSingleton = std::make_unique<std::unordered_map<std::string, std::pair<bool, std::string>>>();
 
 		return *(Lang::langStringsSingleton.get());
 	}
@@ -24,19 +24,40 @@ public:
 
 static const std::string& LangStr(const std::string& key)
 {
-	return LangInstance::Get()[key];
+	return LangInstance::Get()[key].second;
 }
 static const char* LangCStr(const std::string& key)
 {
-	return LangInstance::Get()[key].c_str();
+	return LangInstance::Get()[key].second.c_str();
 }
 
 static void SetLangStr(const std::string& key, const std::string& str)
 {
-	LangInstance::Get()[key] = str;
+	auto& phrase = LangInstance::Get()[key];
+	phrase.first = true;
+	phrase.second = str;
 }
 
-static const std::unordered_map<std::string, std::string>& GetLangMap()
+static void ResetLangFreshness()
+{
+	for (auto& phrase : LangInstance::Get())
+	{
+		phrase.second.first = false;
+	}
+}
+
+static std::vector<std::pair<std::string, std::string>> GetExpired()
+{
+	std::vector<std::pair<std::string, std::string>> expired;
+	for (auto& phrase : LangInstance::Get())
+	{
+		if (phrase.second.first == false)
+			expired.push_back({ phrase.first, phrase.second.second });
+	}
+	return expired;
+}
+
+static const std::unordered_map<std::string, std::pair<bool, std::string>>& GetLangMap()
 {
 	return LangInstance::Get();
 }
