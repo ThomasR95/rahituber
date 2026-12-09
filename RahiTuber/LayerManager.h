@@ -468,6 +468,10 @@ public:
 			TrackingAxis _trackingAxis;
 			float _axisDeadzone = { 0.f };
 
+			sf::Vector2f _axisNeutral = { 0.0f, 0.0f };
+			sf::Vector2f _axisRangeH = { -1.0f, 1.0f };
+			sf::Vector2f _axisRangeV = { -1.0f, 1.0f };
+
 		};
 
 		struct TrackingMotion {

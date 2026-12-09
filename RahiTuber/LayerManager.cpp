@@ -2571,6 +2571,12 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 			thisLayer->SetAttribute("trackingAxis", layer._uniqueTracking->_trackingAxis);
 			thisLayer->SetAttribute("trackingDeadzone", layer._uniqueTracking->_axisDeadzone);
+
+			thisLayer->SetAttribute("trackingAxisRangeHX", layer._uniqueTracking->_axisRangeH.x);
+			thisLayer->SetAttribute("trackingAxisRangeHY", layer._uniqueTracking->_axisRangeH.y);
+			thisLayer->SetAttribute("trackingAxisRangeVX", layer._uniqueTracking->_axisRangeV.x);
+			thisLayer->SetAttribute("trackingAxisRangeVY", layer._uniqueTracking->_axisRangeV.y);
+
 			thisLayer->SetAttribute("trackingSmooth", layer._uniqueTrackingMotion->_trackingSmooth);
 			thisLayer->SetAttribute("trackingLimitX", layer._uniqueTrackingMotion->_trackingMoveLimits.x);
 			thisLayer->SetAttribute("trackingLimitY", layer._uniqueTrackingMotion->_trackingMoveLimits.y);
@@ -2676,6 +2682,12 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 	globalTracking->SetAttribute("trackingAxis", _globalTracking->_trackingAxis);
 	globalTracking->SetAttribute("trackingDeadzone", _globalTracking->_axisDeadzone);
+
+	globalTracking->SetAttribute("trackingAxisRangeHX", _globalTracking->_axisRangeH.x);
+	globalTracking->SetAttribute("trackingAxisRangeHY", _globalTracking->_axisRangeH.y);
+	globalTracking->SetAttribute("trackingAxisRangeVX", _globalTracking->_axisRangeV.x);
+	globalTracking->SetAttribute("trackingAxisRangeVY", _globalTracking->_axisRangeV.y);
+
 	globalTracking->SetAttribute("trackingSmooth", _globalTrackingMotion->_trackingSmooth);
 	globalTracking->SetAttribute("trackingLimitX", _globalTrackingMotion->_trackingMoveLimits.x);
 	globalTracking->SetAttribute("trackingLimitY", _globalTrackingMotion->_trackingMoveLimits.y);
@@ -3191,6 +3203,11 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 				thisLayer->QueryAttribute("trackingAxis", (int*)&layer._uniqueTracking->_trackingAxis);
 				thisLayer->QueryAttribute("trackingDeadzone", &layer._uniqueTracking->_axisDeadzone);
 
+				thisLayer->QueryAttribute("trackingAxisRangeHX", &layer._uniqueTracking->_axisRangeH.x);
+				thisLayer->QueryAttribute("trackingAxisRangeHY", &layer._uniqueTracking->_axisRangeH.y);
+				thisLayer->QueryAttribute("trackingAxisRangeVX", &layer._uniqueTracking->_axisRangeV.x);
+				thisLayer->QueryAttribute("trackingAxisRangeVY", &layer._uniqueTracking->_axisRangeV.y);
+
 				thisLayer->QueryAttribute("trackingSmooth", &layer._uniqueTrackingMotion->_trackingSmooth);
 				thisLayer->QueryAttribute("trackingLimitX", &layer._uniqueTrackingMotion->_trackingMoveLimits.x);
 				thisLayer->QueryAttribute("trackingLimitY", &layer._uniqueTrackingMotion->_trackingMoveLimits.y);
@@ -3392,6 +3409,11 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 
 					globalTracking->QueryAttribute("trackingAxis", (int*)&_globalTracking->_trackingAxis);
 					globalTracking->QueryAttribute("trackingDeadzone", &_globalTracking->_axisDeadzone);
+
+					globalTracking->QueryAttribute("trackingAxisRangeHX", &_globalTracking->_axisRangeH.x);
+					globalTracking->QueryAttribute("trackingAxisRangeHY", &_globalTracking->_axisRangeH.y);
+					globalTracking->QueryAttribute("trackingAxisRangeVX", &_globalTracking->_axisRangeV.x);
+					globalTracking->QueryAttribute("trackingAxisRangeVY", &_globalTracking->_axisRangeV.y);
 
 					globalTracking->QueryAttribute("trackingSmooth", &_globalTrackingMotion->_trackingSmooth);
 					globalTracking->QueryAttribute("trackingLimitX", &_globalTrackingMotion->_trackingMoveLimits.x);
@@ -5831,11 +5853,33 @@ void LayerManager::LayerInfo::AddTrackingMovement(sf::Vector2<double>& mpPos, do
 				const sf::Vector2f signAxis(axisPos.x >= 0 ? 1.f : -1.f, axisPos.y >= 0 ? 1.f : -1.f);
 				float axisLength = Length(axisPos);
 				const sf::Vector2f axisDir = axisLength > 0 ? axisPos / axisLength : sf::Vector2f(0.f, 0.f);
-				sf::Vector2f axisAmount;
-				axisAmount.x = (Clamp(Abs(axisPos.x) - _trackingSettings->_axisDeadzone * Abs(axisDir.x), 0.f, 1.f) / (1.f - _trackingSettings->_axisDeadzone * Abs(axisDir.x))) * signAxis.x;
-				axisAmount.y = (Clamp(Abs(axisPos.y) - _trackingSettings->_axisDeadzone * Abs(axisDir.y), 0.f, 1.f) / (1.f - _trackingSettings->_axisDeadzone * Abs(axisDir.y))) * signAxis.y;
 
-				newTrackingAmount = Clamp(newTrackingAmount + axisAmount * axisEffect, -1.f, 1.f);
+				float deadCompensationX = (1.f - _trackingSettings->_axisDeadzone * Abs(axisDir.x));
+				float deadCompensationY = (1.f - _trackingSettings->_axisDeadzone * Abs(axisDir.y));
+
+				sf::Vector2f axisAmount;
+				axisAmount.x = (Clamp(Abs(axisPos.x) - _trackingSettings->_axisDeadzone * Abs(axisDir.x), 0.f, 1.f) / deadCompensationX) * signAxis.x;
+				axisAmount.y = (Clamp(Abs(axisPos.y) - _trackingSettings->_axisDeadzone * Abs(axisDir.y), 0.f, 1.f) / deadCompensationY) * signAxis.y;
+
+				// map active range to stick
+				float rangeX = _trackingSettings->_axisRangeH.y - _trackingSettings->_axisRangeH.x;
+				float rangeY = _trackingSettings->_axisRangeV.y - _trackingSettings->_axisRangeV.x;
+
+				double slopeX = 0;
+				double slopeY = 0;
+
+				//                 output range / input range
+				//               1 - (-1) = 2
+				if (rangeX != 0.0) slopeX = 2.f / rangeX;
+				if (rangeY != 0.0) slopeY = 2.f / rangeY;
+
+				//     output = output_start + slope * (input - input_start)
+				float mappedX = Clamp(-1.f + slopeX * (axisAmount.x - _trackingSettings->_axisRangeH.x), -1.f, 1.f);
+				float mappedY = Clamp(-1.f + slopeY * (axisAmount.y - _trackingSettings->_axisRangeV.x), -1.f, 1.f);
+
+				sf::Vector2f mappedAxis(mappedX, mappedY);
+
+				newTrackingAmount = Clamp(newTrackingAmount + mappedAxis * axisEffect, -1.f, 1.f);
 			}
 		}
 		
@@ -7346,8 +7390,20 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				const float deadzoneReset = isGlobalDialog ? 0.f : _globalTracking->_axisDeadzone;
 				AddResetButton("axisDeadzone", _trackingSettings->_axisDeadzone, deadzoneReset, _appConfig, &style);
 				if (FloatSliderDrag(LangCStr("track.Deadzone"), &_trackingSettings->_axisDeadzone, 0.f, 0.99f, "%.2f", 0, _uiConfig->_numberEditType))
-					Clamp(_trackingSettings->_axisDeadzone, 0.0f, 0.99f);
+					_trackingSettings->_axisDeadzone = Clamp(_trackingSettings->_axisDeadzone, 0.0f, 0.99f);
 				ToolTip(LangCStr("track.DeadzoneTT"), &_appConfig->_hoverTimer);
+
+				if (Float2SliderDrag(LangCStr("track.AxisRangeH"), &_trackingSettings->_axisRangeH.x, -1.0f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType))
+				{
+					_trackingSettings->_axisRangeH = Clamp(_trackingSettings->_axisRangeH, -1.f, 1.f);
+				}
+				ToolTip(LangCStr("track.AxisRangeHTT"), &_appConfig->_hoverTimer);
+
+				if (Float2SliderDrag(LangCStr("track.AxisRangeV"), &_trackingSettings->_axisRangeV.x, -1.0f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType))
+				{
+					_trackingSettings->_axisRangeV = Clamp(_trackingSettings->_axisRangeV, -1.f, 1.f);
+				}
+				ToolTip(LangCStr("track.AxisRangeVTT"), &_appConfig->_hoverTimer);
 			}
 		}
 

@@ -132,6 +132,11 @@ static void InitLangEN()
 	SetLangStr("track.GlobalHdr", "Global Tracking Settings");
 	SetLangStr("track.GlobalTxt", "These settings will apply to all layers with the 'Use Global Settings' option enabled.");
 
+	SetLangStr("track.AxisRangeV", "Vertical Range");
+	SetLangStr("track.AxisRangeVTT", "The range of vertical motion which should affect movement");
+	SetLangStr("track.AxisRangeH", "Horizontal Range");
+	SetLangStr("track.AxisRangeHTT", "The range of horizontal motion which should affect movement");
+
 	SetLangStr("phnm.PhonemesTT", "Phoneme setup & calibration");
 	SetLangStr("phnm.Phonemes", "Phonemes");
 
