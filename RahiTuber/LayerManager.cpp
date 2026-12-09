@@ -3302,7 +3302,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 							layer._blendMode = bm.second;
 							break;
 						}
-						if (missingPrefix && bm.first.substr(6, bm.first.size() - 6) == blendStr)
+						if (missingPrefix && blendStr.find(bm.first.substr(6)) != std::string::npos)
 						{
 							layer._blendMode = bm.second;
 							break;
@@ -6910,7 +6910,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 		ImGui::SetCursorPos(headerButtonsPos);
 		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0.5));
 		sf::Color visBtnColor = btnColor;
-		if (_pLayerMan->_defaultLayerStates.count(_id)>0 && _visible != _pLayerMan->_defaultLayerStates[_id])
+		if (_pLayerMan->_defaultLayerStates.count(_id)>0 && _visible != _pLayerMan->_defaultLayerStates.at(_id))
 			visBtnColor = toSFColor(style.Colors[ImGuiCol_ButtonActive]);
 		if (ImGui::ImageButton("visible", _visible ? *_eyeOpenIcon : *_eyeClosedIcon, headerBtnSize, sf::Color::Transparent, visBtnColor))
 		{
