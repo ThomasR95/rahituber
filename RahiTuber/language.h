@@ -358,6 +358,31 @@ static void InitLangEN()
 	SetLangStr("lm.RemoveStates", "Remove All");
 	SetLangStr("lm.RemoveStatesTT", "Delete all States from this Layer Set.");
 
+	SetLangStr("lm.DocError", "Could not read document: ");
+	SetLangStr("lm.ConfigError", "Invalid config element in ");
+	SetLangStr("lm.LayerError", "Invalid layers element in ");
+	SetLangStr("lm.HotkeysError", "Invalid hotkeys element in ");
+
+	SetLangStr("lm.DocSaveError", "Failed to save document: ");
+	SetLangStr("lm.ConfigSaveError", "Could not save config element: ");
+	SetLangStr("lm.LayerSaveError", "Could not save layers element: ");
+	SetLangStr("lm.CanvasSaveError", "Could not save CanvasPresets element: ");
+	SetLangStr("lm.HotkeysSaveError", "Could not save Hotkeys element: ");
+
+	SetLangStr("lm.OptimiseWindowTitle", "RahiTuber Optimisation");
+	SetLangStr("lm.OptimiseConfirmTitle", "Optimised Layers found");
+	SetLangStr("lm.OptimiseConfirmMsg", "Some layers seem to have been optimised once before.\nOptimise them again?");
+	SetLangStr("lm.OptimiseConfirmYes", "Yes, Re-optimise");
+	SetLangStr("lm.OptimiseConfirmNo", "No, skip those ones");
+	SetLangStr("lm.Optimising", "Optimising ");
+	SetLangStr("lm.PleaseWait", "Please Wait");
+
+
+	SetLangStr("texman.FailedLoad", "Failed to load ");
+	SetLangStr("texman.LoadError", "Load error");
+	SetLangStr("texman.TooLarge", " - Too large. Max: ");
+	SetLangStr("texman.NotExist", "File does not exist");
+
 	SetLangStr("model.MakePortable", "Make Portable");
 	SetLangStr("model.RahiTuberDir1", " in RahiTuber's directory");
 	SetLangStr("model.RahiTuberDir2", " RahiTuber's directory");

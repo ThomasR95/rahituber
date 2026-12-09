@@ -1,6 +1,8 @@
 #include "TextureManager.h"
 
 #include "file_browser_modal.h"
+
+#include "language.h"
 #include <thread>
 
 void TextureManager::LoadIcons(const std::string& appLocation)
@@ -202,22 +204,22 @@ bool TextureManager::LoadTexture(const std::string& path, void* caller, std::str
 			if (errString)
 			{
 				fs::path fpath = path;
-				*errString = "Failed to load " + fpath.filename().string() + ": ";
+				*errString = LangStr("texman.FailedLoad") + fpath.filename().string() + ": ";
 				std::error_code ec;
 				if (fs::exists(path, ec))
 				{
-					*errString += "Load error" + err;
+					*errString += LangStr("texman.LoadError") + err;
 					sf::Vector2i imgDim = GetDimensions(path.c_str());
 					int maxDim = sf::Texture::getMaximumSize();
 					if (imgDim.x > maxDim || imgDim.y > maxDim)
 					{
-						*errString += " - Too large. Max: " + std::to_string(maxDim);
+						*errString += LangStr("texman.TooLarge") + std::to_string(maxDim);
 						return false;
 					}
 				}
 				else
 				{
-					*errString += "File does not exist";
+					*errString += LangStr("texman.NotExist");
 					return false;
 				}
 			}

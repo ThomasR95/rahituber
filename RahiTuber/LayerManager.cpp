@@ -2272,7 +2272,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 	if (!root)
 	{
-		_errorMessage = "Could not save config element: " + settingsFileName;
+		_errorMessage = LangStr("lm.ConfigSaveError") + settingsFileName;
 		logToFile(_appConfig, "Save Failed: " + _errorMessage);
 		return false;
 	}
@@ -2285,7 +2285,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 	if (!layers)
 	{
-		_errorMessage = "Could not save layers element: " + settingsFileName;
+		_errorMessage = LangStr("lm.LayerSaveError") + settingsFileName;
 		logToFile(_appConfig, "Save Failed: " + _errorMessage);
 		return false;
 	}
@@ -2319,7 +2319,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 			sf::Clock updateTimer; 
 			sf::RenderWindow progress;
 			float progSizeY = 120;
-			progress.create(sf::VideoMode(300, progSizeY), "RahiTuber Optimisation", sf::Style::Titlebar);
+			progress.create(sf::VideoMode(300, progSizeY), LangCStr("lm.OptimiseWindowTitle"), sf::Style::Titlebar);
 			ImGui::SFML::Init(progress);
 			ImGui::SFML::SetCurrentWindow(progress);
 
@@ -2350,17 +2350,17 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 				ImGui::SetNextWindowSizeConstraints({ 300, progSizeY }, { 300, progSizeY });
 				ImGui::SetNextWindowPos({ 0, 0 }, 0, { 0, 0 });
-				ImGui::Begin("Optimised Layers found", 0, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize);
+				ImGui::Begin(LangCStr("lm.OptimiseConfirmTitle"), 0, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize);
 
-				ImGui::TextWrapped("Some layers seem to have been optimised once before.\nOptimise them again?");
+				ImGui::TextWrapped(LangCStr("lm.OptimiseConfirmMsg"));
 
-				if (LesserButton("Yes, Re-optimise"))
+				if (LesserButton(LangCStr("lm.OptimiseConfirmYes")))
 				{
 					skipOptimised = false;
 					checkReOptimise = false;
 				}
 
-				if (ImGui::Button("No, skip those ones"))
+				if (ImGui::Button(LangCStr("lm.OptimiseConfirmNo")))
 				{
 					skipOptimised = true;
 					checkReOptimise = false;
@@ -2377,17 +2377,17 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 			int layerNum = 0;
 			for (auto& layer : _layers)
 			{
-				logToFile(_appConfig, "Optimising " + layer._name + "...");
+				logToFile(_appConfig, LangCStr("lm.Optimising") + layer._name + "...");
 				layer.OptimiseSprites(skipOptimised);
 			
 				ImGui::SFML::Update(progress, updateTimer.restart());
 
 				ImGui::SetNextWindowSizeConstraints({ 300, progSizeY }, { 300, progSizeY });
 				ImGui::SetNextWindowPos({ 0, 0 }, 0, { 0, 0 });
-				ImGui::Begin("Please Wait", 0, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize);
+				ImGui::Begin(LangCStr("lm.PleaseWait"), 0, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize);
 
 				ImGui::AlignTextToFramePadding();
-				std::string txt = "Optimising " + layer._name + "...";
+				std::string txt = LangCStr("lm.Optimising") + layer._name + "...";
 				TextCentered(ANSIToUTF8(txt).c_str());
 
 				ImGui::ProgressBar((float)layerNum / _layers.size());
@@ -2707,7 +2707,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 	if (!canvasPresets)
 	{
-		_errorMessage = "Could not save CanvasPresets element: " + settingsFileName;
+		_errorMessage = LangStr("lm.CanvasSaveError") + settingsFileName;
 		logToFile(_appConfig, "Save Failed: " + _errorMessage);
 		return false;
 	}
@@ -2735,7 +2735,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 	if (!hotkeys)
 	{
-		_errorMessage = "Could not save hotkeys element: " + settingsFileName;
+		_errorMessage = LangStr("lm.HotkeysSaveError") + settingsFileName;
 		logToFile(_appConfig, "Save Failed: " + _errorMessage);
 		return false;
 	}
@@ -2813,7 +2813,7 @@ bool LayerManager::SaveLayers(const std::string& settingsFileName, bool makePort
 
 	if (doc.Error())
 	{
-		_errorMessage = "Failed to save document: " + outFile;
+		_errorMessage = LangStr("lm.DocSaveError") + outFile;
 		logToFile(_appConfig, "Save Failed: " + _errorMessage);
 		return false;
 	}
@@ -2865,7 +2865,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 				if (doc.Error())
 				{
 					if (fs::path(_loadingPath).filename() != "lastLayers.xml")
-						_errorMessage = "Could not read document: " + _loadingPath;
+						_errorMessage = LangStr("lm.DocError") + _loadingPath;
 
 					_loadingPath = "";
 					_loadingFinished = true;
@@ -2879,7 +2879,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 			auto root = doc.FirstChildElement("Config");
 			if (!root)
 			{
-				_errorMessage = "Invalid config element in " + _loadingPath;
+				_errorMessage = LangStr("lm.ConfigError") + _loadingPath;
 				_loadingPath = "";
 				_loadingFinished = true;
 				_uiConfig->_menuShowing = true;
@@ -2896,7 +2896,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 			auto layers = root->FirstChildElement("layers");
 			if (!layers)
 			{
-				_errorMessage = "Invalid layers element in " + _loadingPath;
+				_errorMessage = LangStr("lm.LayerError") + _loadingPath;
 				_loadingPath = "";
 				_loadingFinished = true;
 				_uiConfig->_menuShowing = true;
@@ -3477,7 +3477,7 @@ bool LayerManager::LoadLayers(const std::string& settingsFileName)
 			auto hotkeys = root->FirstChildElement("hotkeys");
 			if (!hotkeys)
 			{
-				_errorMessage = "Invalid hotkeys element in " + _loadingPath;
+				_errorMessage = LangStr("lm.HotkeysError") + _loadingPath;
 				logToFile(_appConfig, "Load Failed: " + _errorMessage);
 				return;
 			}

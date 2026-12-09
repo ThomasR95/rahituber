@@ -3604,10 +3604,9 @@ If you accept, please click the Accept button.
 		appConfig->_loader = new xmlConfigLoader(appConfig, uiConfig, audioConfig, appConfig->_appLocation + "config.xml");
 
 		std::error_code fsEC;
-		if (!fs::exists(appConfig->_appLocation + "/lang/english.xml", fsEC))
-		{
-			appConfig->_loader->saveLangFile();
-		}
+
+		appConfig->_loader->saveLangFile();
+
 		
 		bool retry = true;
 		while (retry)
