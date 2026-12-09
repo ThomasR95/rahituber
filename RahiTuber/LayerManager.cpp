@@ -6904,12 +6904,15 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				SetUnloadingTimer(_pLayerMan->_appConfig->_unloadTimeout);
 			}
 			ImGui::PopStyleColor();
-			ToolTip(_pinLoaded ? "Pinned" : "Unpinned", _pinLoaded ? "Click to unpin\n(allow unloading this layer's images)" : "Click to pin\n(keep this layer's images in memory)", & _pLayerMan->_appConfig->_hoverTimer);
+			ToolTip(_pinLoaded ? LangCStr("layer.Pinned") : LangCStr("layer.Unpinned"), _pinLoaded ? LangCStr("layer.UnPinTT") : LangCStr("layer.PinTT"), & _pLayerMan->_appConfig->_hoverTimer);
 		}
 		
 		ImGui::SetCursorPos(headerButtonsPos);
 		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0.5));
-		if (ImGui::ImageButton("visible", _visible ? *_eyeOpenIcon : *_eyeClosedIcon, headerBtnSize, sf::Color::Transparent, btnColor))
+		sf::Color visBtnColor = btnColor;
+		if (_pLayerMan->_defaultLayerStates.count(_id)>0 && _visible != _pLayerMan->_defaultLayerStates[_id])
+			visBtnColor = toSFColor(style.Colors[ImGuiCol_ButtonActive]);
+		if (ImGui::ImageButton("visible", _visible ? *_eyeOpenIcon : *_eyeClosedIcon, headerBtnSize, sf::Color::Transparent, visBtnColor))
 		{
 			_visible = !_visible;
 
@@ -6938,18 +6941,18 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				_pLayerMan->_defaultLayerStates[_id] = _visible;
 		}
 		ImGui::PopStyleColor();
-		ToolTip("Show or hide the layer", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("layer.VisibleTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0.25));
 		ImGui::SameLine();
 		if (ImGui::ImageButton("upbtn", *_upIcon, headerBtnSize, sf::Color::Transparent, btnColor))
 			_pLayerMan->MoveLayerUp(this);
-		ToolTip("Move the layer up", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("layer.UpTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		ImGui::SameLine();
 		if (ImGui::ImageButton("dnbtn", *_dnIcon, headerBtnSize, sf::Color::Transparent, btnColor))
 			_pLayerMan->MoveLayerDown(this);
-		ToolTip("Move the layer down", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("layer.DownTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		ImGui::SameLine();
 		if (ImGui::ImageButton("renamebtn", *_editIcon, headerBtnSize, sf::Color::Transparent, btnColor))
@@ -6957,10 +6960,10 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 			_renamingString = _name;
 			_renamePopupOpen = true;
 			_renameFirstOpened = true;
-			ImGui::OpenPopup("Rename Layer");
+			ImGui::OpenPopup(LangCStr("rename.PopupTitle"));
 			ImGui::SetNextWindowFocus();
 		}
-		ToolTip("Rename or Color the layer", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("layer.RenameTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		ImGui::SameLine();
 		if (ImGui::ImageButton("dupebtn", *_dupeIcon, headerBtnSize, sf::Color::Transparent, btnColor))
@@ -6968,7 +6971,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 			allowContinue = false;
 			_pLayerMan->AddLayer(this);
 		}
-		ToolTip("Duplicate the layer", &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("layer.DuplicateTT"), &_pLayerMan->_appConfig->_hoverTimer);
 		ImGui::PopStyleColor();
 
 		DrawRenamePopupGUI();
@@ -6984,7 +6987,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 				allowContinue = false;
 				_pLayerMan->RemoveLayer(this);
 			}
-			ToolTip("Delete the layer", &_pLayerMan->_appConfig->_hoverTimer);
+			ToolTip(LangCStr("layer.DeleteTT"), &_pLayerMan->_appConfig->_hoverTimer);
 		}ImGui::PopID();//deletebtn
 
 		ImGui::PopStyleColor(4);
@@ -6994,7 +6997,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 		if (_inheritanceGraphOpen)
 		{
-			std::string graphName = "Inheritance Graph (" + _name + ")";
+			std::string graphName = LangStr("layer.GraphTitle") + " (" + _name + ")";
 			if (!_inheritanceGraphWasOpen)
 			{
 				ImGui::SetNextWindowPos(_inheritanceGraphStartPos, 0, { 0,1 });
@@ -7024,7 +7027,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							_pLayerMan->GetLayer(graphLayer._inFolder)->_scrollToHere = true;
 					}
 					ImGui::PopStyleColor();
-					ToolTip("Open and scroll to this layer", &_pLayerMan->_appConfig->_hoverTimer);
+					ToolTip(LangCStr("layer.GraphClickTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 					if (n > 0)
 					{
@@ -7040,7 +7043,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 				ImGui::Unindent(treeIndent * layerParents.size());
 
-				if (ImGui::Button("Close"))
+				if (ImGui::Button(LangCStr("common.Close")))
 				{
 					_inheritanceGraphOpen = false;
 					_inheritanceGraphWasOpen = false;
@@ -7056,7 +7059,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& style)
 {
-	std::string title = _isFolder ? LangCStr("transforms.FolderTransforms") : LangCStr("transforms.Transforms");
+	std::string title = _isFolder ? LangCStr("transform.FolderTransforms") : LangCStr("transform.Transforms");
 
 	if (ImGui::CollapsingHeader(title.c_str(), ImGuiTreeNodeFlags_AllowOverlap))
 	{
@@ -7065,25 +7068,25 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 		AddResetButton("pos", _pos, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 		float pos[2] = { _pos.x, _pos.y };
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
-		if (Float2SliderDrag(LangCStr("transforms.Pos"), pos, -1000.0, 1000.f, "%.0f px", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (Float2SliderDrag(LangCStr("transform.Pos"), pos, -1000.0, 1000.f, "%.0f px", 0, _pLayerMan->_uiConfig->_numberEditType))
 		{
 			_pos.x = pos[0];
 			_pos.y = pos[1];
 		}
 
-		ToolTip(LangCStr("transforms.PosTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
+		ToolTip(LangCStr("transform.PosTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 		AddResetButton("rot", _rot, 0.0, _pLayerMan->_appConfig, &style);
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
 		float rot = _rot;
-		if (FloatSliderDrag(LangCStr("transforms.Rot"), &rot, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (FloatSliderDrag(LangCStr("transform.Rot"), &rot, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType))
 			_rot = rot;
-		ToolTip(LangCStr("transforms.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
+		ToolTip(LangCStr("transform.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 		AddResetButton("scale", _scale, sf::Vector2f(1.0, 1.0), _pLayerMan->_appConfig, &style);
 		float scale[2] = { _scale.x, _scale.y };
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
-		if (Float2SliderDrag(LangCStr("transforms.Scale"), scale, 0.0, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (Float2SliderDrag(LangCStr("transform.Scale"), scale, 0.0, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 		{
 			if (!_keepAspect)
 			{
@@ -7099,15 +7102,15 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 				_scale = { scale[1] , scale[1] };
 			}
 		}
-		ToolTip(LangCStr("transforms.ScaleTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
+		ToolTip(LangCStr("transform.ScaleTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
-		ImGui::Checkbox(LangCStr("transforms.Constrain"), &_keepAspect);
-		ToolTip(LangCStr("transforms.ConstrainTT"), &_pLayerMan->_appConfig->_hoverTimer);
+		ImGui::Checkbox(LangCStr("transform.Constrain"), &_keepAspect);
+		ToolTip(LangCStr("transform.ConstrainTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		if (!_isFolder)
 		{
-			ImGui::Checkbox(LangCStr("transforms.RotateChildren"), &_passRotationToChildLayers);
-			ToolTip(LangCStr("transforms.RotateChildrenTT"), &_pLayerMan->_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("transform.RotateChildren"), &_passRotationToChildLayers);
+			ToolTip(LangCStr("transform.RotateChildrenTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 			sf::Vector2f spriteSize = _sprites[SP_IDLE]->Size();
 
@@ -7130,7 +7133,7 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 			}
 
 			ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 45);
-			if (Float2SliderDrag(LangCStr("transforms.PivotPoint"), pivot.data(), pivmin, pivmax, pivfmt.c_str(), 0, _pLayerMan->_uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("transform.PivotPoint"), pivot.data(), pivmin, pivmax, pivfmt.c_str(), 0, _pLayerMan->_uiConfig->_numberEditType))
 			{
 				sf::Vector2<double> prevPivot = _pivot;
 
@@ -7153,14 +7156,14 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 				}
 
 			}
-			ToolTip(LangCStr("transforms.PivotPointTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
+			ToolTip(LangCStr("transform.PivotPointTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 			ImGui::SameLine();
 			if (ImGui::Button(_pivotPx ? "px" : "%"))
 			{
 				_pivotPx = !_pivotPx;
 			}
-			ImGui::Checkbox(LangCStr("transforms.PreservePos"), &_pLayerMan->_pivotPreservePosition);
-			ToolTip(LangCStr("transforms.PreservePosTT"), &_pLayerMan->_appConfig->_hoverTimer);
+			ImGui::Checkbox(LangCStr("transform.PreservePos"), &_pLayerMan->_pivotPreservePosition);
+			ToolTip(LangCStr("transform.PreservePosTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 		}
 
@@ -7168,7 +7171,7 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 	}
 	else
 	{
-		ToolTip(LangCStr("transforms.TransformsTT"), &_pLayerMan->_appConfig->_hoverTimer);
+		ToolTip(LangCStr("transform.TransformsTT"), &_pLayerMan->_appConfig->_hoverTimer);
 	}
 }
 

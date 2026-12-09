@@ -470,6 +470,8 @@ static void InitLangEN()
 	SetLangStr("layer.MotionInherit", "Motion Inherit");
 	SetLangStr("layer.MotionInheritTT", "Copy the motion of another layer");
 	SetLangStr("layer.ViewGraph", "View Inheritance Graph");
+	SetLangStr("layer.GraphTitle", "Inheritance Graph");
+	SetLangStr("layer.GraphClickTT", "Open and scroll to this layer");
 	SetLangStr("layer.Desync", "Desync");
 	SetLangStr("layer.DesyncTT", "The time before this layer follows the parent's motion");
 	SetLangStr("layer.Drag", "Drag");
@@ -546,6 +548,17 @@ static void InitLangEN()
 	SetLangStr("layer.ConstantResetTT", "Reset the stored constant motion");
 	SetLangStr("layer.ConstantRot", "Rotation Speed");
 	SetLangStr("layer.ConstantRotTT", "Continuously rotate the sprite with this speed \n(degrees per second)");
+
+	SetLangStr("layer.Pinned", "Pinned");
+	SetLangStr("layer.Unpinned", "Unpinned");
+	SetLangStr("layer.PinTT", "Click to pin\n(keep this layer's images in memory)");
+	SetLangStr("layer.UnPinTT", "Click to unpin\n(allow unloading this layer's images)");
+	SetLangStr("layer.VisibleTT", "Show or hide the layer");
+	SetLangStr("layer.UpTT", "Move this layer up");
+	SetLangStr("layer.DownTT", "Move this layer down");
+	SetLangStr("layer.RenameTT", "Rename, tag or color this layer");
+	SetLangStr("layer.DuplicateTT", "Duplicate this layer");
+	SetLangStr("layer.DeleteTT", "Delete this layer");
 
 	SetLangStr("track.Tracking", "Tracking");
 	SetLangStr("track.TrackingTT", "Move this layer with a mouse or controller.");
