@@ -23,7 +23,7 @@ namespace imgui_ext {
 
     //static const int modal_flags;
 
-    const char* m_title;
+    std::string m_title;
 
     bool m_oldVisibility;
 
@@ -47,7 +47,7 @@ namespace imgui_ext {
 
   public:
 
-    file_browser_modal(const char* title, bool* mergingPtr = nullptr, bool* portableFlag = nullptr, bool* optimiseFlag = nullptr, bool allowDirChange = true);
+    file_browser_modal(const std::string& title, bool* mergingPtr = nullptr, bool* portableFlag = nullptr, bool* optimiseFlag = nullptr, bool allowDirChange = true);
 
     const bool render(const bool isVisible, std::string& outPath, bool saving = false, bool allowClear = true);
 

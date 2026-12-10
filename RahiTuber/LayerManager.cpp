@@ -1211,7 +1211,7 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 
 			AddResetButton("pos", _globalPos, sf::Vector2f(0.0, 0.0), _appConfig, &style);
 			float pos[2] = { _globalPos.x, _globalPos.y };
-			if (Float2SliderDrag(LangCStr("lm.Position"), pos, -1000.0, 1000.f, "%.0f", 0, _uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("lm.Position", true), pos, -1000.0, 1000.f, "%.0f", 0, _uiConfig->_numberEditType))
 			{
 				_globalPos.x = pos[0];
 				_globalPos.y = pos[1];
@@ -1219,12 +1219,12 @@ void LayerManager::DrawGUI(ImGuiStyle& style, float maxHeight)
 			ToolTip(LangCStr("lm.CPosTT"), &_appConfig->_hoverTimer, true);
 
 			AddResetButton("rot", _globalRot, 0.f, _appConfig, &style);
-			FloatSliderDrag(LangCStr("lm.Rotation"), &_globalRot, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
+			FloatSliderDrag(LangCStr("lm.Rotation", true), &_globalRot, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
 			ToolTip(LangCStr("lm.CRotTT"), &_appConfig->_hoverTimer, true);
 
 			AddResetButton("scale", _globalScale, sf::Vector2f(1.0, 1.0), _appConfig, &style);
 			float scale[2] = { _globalScale.x, _globalScale.y };
-			if (Float2SliderDrag(LangCStr("lm.Scale"), scale, 0.0, 5.f, "%.2f", 0, _uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("lm.Scale", true), scale, 0.0, 5.f, "%.2f", 0, _uiConfig->_numberEditType))
 			{
 				if (!_globalKeepAspect)
 				{
@@ -1490,7 +1490,7 @@ void LayerManager::DrawCanvasPresetGUI()
 		{
 			presetName = _globalPresets[_currentGlobalPreset]._name;
 		}
-		if (ImGui::BeginCombo(LangCStr("common.Preset"), presetName.c_str()))
+		if (ImGui::BeginCombo(LangCStr("common.Preset", true), presetName.c_str()))
 		{
 			for (int gp = 0; gp < _globalPresets.size(); gp++)
 			{
@@ -1555,22 +1555,22 @@ void LayerManager::DrawMenusLayerSetUI()
 		ImGui::SetNextItemWidth(-1);
 		if (ImGui::BeginCombo("##FileMenu", LangCStr("lm.File"), ImGuiComboFlags_NoArrowButton))
 		{
-			_newXMLOpen = ImGui::Selectable(LangCStr("common.New"));
+			_newXMLOpen = ImGui::Selectable(LangCStr("common.New", true));
 			ToolTip(LangCStr("lm.MenuNewTT"), &_appConfig->_hoverTimer);
 
-			_loadXMLOpen = ImGui::Selectable(LangCStr("common.Open"));
+			_loadXMLOpen = ImGui::Selectable(LangCStr("common.Open", true));
 			ToolTip(LangCStr("lm.MenuOpenTT"), &_appConfig->_hoverTimer);
 
-			_saveXMLOpen = ImGui::Selectable(LangCStr("common.Save"));
+			_saveXMLOpen = ImGui::Selectable(LangCStr("common.Save", true));
 			ToolTip(LangCStr("lm.MenuSaveTT"), &_appConfig->_hoverTimer);
 
-			_saveAsXMLOpen = ImGui::Selectable(LangCStr("common.SaveAs"));
+			_saveAsXMLOpen = ImGui::Selectable(LangCStr("common.SaveAs", true));
 			ToolTip(LangCStr("lm.MenuSaveAsTT"), &_appConfig->_hoverTimer);
 
-			_makePortableOpen = ImGui::Selectable(LangCStr("lm.MenuModel"));
+			_makePortableOpen = ImGui::Selectable(LangCStr("lm.MenuModel", true));
 			ToolTip(LangCStr("lm.MenuModelTT"), &_appConfig->_hoverTimer);
 
-			_reloadXMLOpen = ImGui::Selectable(LangCStr("common.Reload"));
+			_reloadXMLOpen = ImGui::Selectable(LangCStr("common.Reload", true));
 			ToolTip(LangCStr("lm.MenuReloadTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndCombo();
@@ -1580,13 +1580,13 @@ void LayerManager::DrawMenusLayerSetUI()
 		ImGui::SetNextItemWidth(-1);
 		if (ImGui::BeginCombo("##LayersMenu", LangCStr("lm.Layers"), ImGuiComboFlags_NoArrowButton))
 		{
-			_newLayerOpen = ImGui::Selectable(LangCStr("lm.AddLayer"));
+			_newLayerOpen = ImGui::Selectable(LangCStr("lm.AddLayer", true));
 			ToolTip(LangCStr("lm.AddLayerTT"), &_appConfig->_hoverTimer);
 
-			_newFolderOpen = ImGui::Selectable(LangCStr("lm.AddFolder"));
+			_newFolderOpen = ImGui::Selectable(LangCStr("lm.AddFolder", true));
 			ToolTip(LangCStr("lm.AddFolderTT"), &_appConfig->_hoverTimer);
 
-			_clearLayersOpen = ImGui::Selectable(LangCStr("lm.RemoveLayers"));
+			_clearLayersOpen = ImGui::Selectable(LangCStr("lm.RemoveLayers", true));
 			ToolTip(LangCStr("lm.RemoveLayersTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndCombo();
@@ -1596,10 +1596,10 @@ void LayerManager::DrawMenusLayerSetUI()
 		ImGui::SetNextItemWidth(-1);
 		if (ImGui::BeginCombo("##StatesMenu", LangCStr("lm.States"), ImGuiComboFlags_NoArrowButton))
 		{
-			_editStatesOpen = ImGui::Selectable(LangCStr("lm.EditStates"));
+			_editStatesOpen = ImGui::Selectable(LangCStr("lm.EditStates", true));
 			ToolTip(LangCStr("lm.EditStatesTT"), &_appConfig->_hoverTimer);
 
-			_clearStatesOpen = ImGui::Selectable(LangCStr("lm.RemoveStates"));
+			_clearStatesOpen = ImGui::Selectable(LangCStr("lm.RemoveStates", true));
 			ToolTip(LangCStr("lm.RemoveStatesTT"), &_appConfig->_hoverTimer);
 
 			ImGui::EndCombo();
@@ -4466,11 +4466,11 @@ void LayerManager::DrawStatesGUI()
 							ImGui::PushItemWidth(-1);
 							if (ImGui::BeginCombo("##TimeoutType", state._useTimeout ? LangCStr("states.Hold") : LangCStr("states.Timeout")))
 							{
-								if (ImGui::Selectable(LangCStr("states.Hold"), state._useTimeout))
+								if (ImGui::Selectable(LangCStr("states.Hold", true), state._useTimeout))
 									state._useTimeout = true;
 								ToolTip(LangCStr("states.HoldTimeTT"), &_appConfig->_hoverTimer);
 
-								if (ImGui::Selectable(LangCStr("states.Timeout"), !state._useTimeout))
+								if (ImGui::Selectable(LangCStr("states.Timeout", true), !state._useTimeout))
 									state._useTimeout = false;
 								ToolTip(LangCStr("states.TimeoutTT"), &_appConfig->_hoverTimer);
 
@@ -6123,7 +6123,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						}
 
 						AddResetButton("alphaCutoff", _alphaClip, 0.0f, _pLayerMan->_appConfig, &style);
-						FloatSliderDrag(LangCStr("comp.Cutoff"), &_alphaClip, 0.0, 1.0, "%.3f", ImGuiSliderFlags_ClampOnInput, _pLayerMan->_uiConfig->_numberEditType);
+						FloatSliderDrag(LangCStr("comp.Cutoff", true), &_alphaClip, 0.0, 1.0, "%.3f", ImGuiSliderFlags_ClampOnInput, _pLayerMan->_uiConfig->_numberEditType);
 						ToolTip(LangCStr("comp.CutoffTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						sf::BlendMode oldBlendMode = _blendMode;
@@ -6131,7 +6131,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						for (auto& bm : g_blendmodes)
 							if (bm.second == oldBlendMode)
 								bmName = LangCStr(bm.first);
-						if (ImGui::BeginCombo(LangCStr("comp.BlendMode"), bmName.c_str()))
+						if (ImGui::BeginCombo(LangCStr("comp.BlendMode", true), bmName.c_str()))
 						{
 							for (auto& bm : g_blendmodes)
 							{
@@ -6357,16 +6357,16 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					DrawThresholdBar(_lastTalkFactor, _screamThreshold, barPos, uiScale, barWidth);
 
 					AddResetButton("minscream", _minScreamTime, 0.2f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag(LangCStr("layer.MinScreamTime"), &_minScreamTime, 0.0, 5.0, "%.1f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					FloatSliderDrag(LangCStr("layer.MinScreamTime", true), &_minScreamTime, 0.0, 5.0, "%.1f s", 0, _pLayerMan->_uiConfig->_numberEditType);
 					ToolTip(LangCStr("layer.MinScreamTimeTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 					ImGui::Checkbox(LangCStr("layer.Vibrate"), &_screamVibrate);
 					ToolTip(LangCStr("layer.VibrateTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					AddResetButton("vibamt", _screamVibrateAmount, 5.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag(LangCStr("layer.VibrateAmt"), &_screamVibrateAmount, 0.0, 50.0, "%.1f px", 0, _pLayerMan->_uiConfig->_numberEditType);
+					FloatSliderDrag(LangCStr("layer.VibrateAmt", true), &_screamVibrateAmount, 0.0, 50.0, "%.1f px", 0, _pLayerMan->_uiConfig->_numberEditType);
 					ToolTip(LangCStr("layer.VibrateAmtTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					AddResetButton("vibspeed", _screamVibrateSpeed, 1.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag(LangCStr("layer.VibrateSpd"), &_screamVibrateSpeed, 0.0, 5.0, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+					FloatSliderDrag(LangCStr("layer.VibrateSpd", true), &_screamVibrateSpeed, 0.0, 5.0, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
 					ToolTip(LangCStr("layer.VibrateSpdTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 					ImGui::PopStyleVar();
@@ -6395,13 +6395,13 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 					ImGui::BeginDisabled(blinkSyncID != "");
 
 					AddResetButton("blinkdur", _blinkDuration, 0.2f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag(LangCStr("layer.BlinkDur"), &_blinkDuration, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					FloatSliderDrag(LangCStr("layer.BlinkDur", true), &_blinkDuration, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
 					ToolTip(LangCStr("layer.BlinkDurTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					AddResetButton("blinkdelay", _blinkDelay, 6.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag(LangCStr("layer.BlinkDelay"), &_blinkDelay, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					FloatSliderDrag(LangCStr("layer.BlinkDelay", true), &_blinkDelay, 0.0, 10.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
 					ToolTip(LangCStr("layer.BlinkDelayTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 					AddResetButton("blinkvar", _blinkVariation, 4.f, _pLayerMan->_appConfig, &style);
-					FloatSliderDrag(LangCStr("layer.BlinkVar"), &_blinkVariation, 0.0, 5.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+					FloatSliderDrag(LangCStr("layer.BlinkVar", true), &_blinkVariation, 0.0, 5.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
 					ToolTip(LangCStr("layer.BlinkVarTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 					ImGui::EndDisabled();
@@ -6415,7 +6415,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 						};
 
 					ImGui::PushID("blinksync");
-					LayerSelectCombo(LangCStr("layer.SyncToLayer"), syncName, blinkSyncID, syncComboFilter);
+					LayerSelectCombo(LangCStr("layer.SyncToLayer", true), syncName, blinkSyncID, syncComboFilter);
 					ToolTip(LangCStr("layer.BlinkSyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
 					ImGui::PopID();
 
@@ -6453,48 +6453,48 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 						float md = _motionDelay;
 						AddResetButton("motionDelay", _motionDelay, 0.f, _pLayerMan->_appConfig, &style);
-						if (FloatSliderDrag(LangCStr("layer.Desync"), &md, 0.0, 1.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType))
+						if (FloatSliderDrag(LangCStr("layer.Desync", true), &md, 0.0, 1.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType))
 							_motionDelay = Clamp(md, 0.0, 1.0);
 
 						ToolTip(LangCStr("layer.DesyncTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("motionDrag", _motionDrag, 0.f, _pLayerMan->_appConfig, &style);
-						if (FloatSliderDrag(LangCStr("layer.Drag"), &_motionDrag, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+						if (FloatSliderDrag(LangCStr("layer.Drag", true), &_motionDrag, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 							_motionDrag = Clamp(_motionDrag, 0.f, .999f);
 						ToolTip(LangCStr("layer.DragTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("motionSpring", _motionSpring, 0.f, _pLayerMan->_appConfig, &style);
-						if (FloatSliderDrag(LangCStr("layer.Spring"), &_motionSpring, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+						if (FloatSliderDrag(LangCStr("layer.Spring", true), &_motionSpring, 0.f, .999f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 							_motionSpring = Clamp(_motionSpring, 0.f, .999f);
 						ToolTip(LangCStr("layer.SpringTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("motionDistLimit", _distanceLimit, -1.f, _pLayerMan->_appConfig, &style);
-						FloatSliderDrag(LangCStr("layer.DistLimit"), &_distanceLimit, 0.0, 100.f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+						FloatSliderDrag(LangCStr("layer.DistLimit", true), &_distanceLimit, 0.0, 100.f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
 						ToolTip(LangCStr("layer.DistLimitTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("rotationEffect", _rotationEffect, 0.f, _pLayerMan->_appConfig, &style);
-						FloatSliderDrag(LangCStr("layer.RotEffect"), &_rotationEffect, -5.f, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType);
+						FloatSliderDrag(LangCStr("layer.RotEffect", true), &_rotationEffect, -5.f, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType);
 						ToolTip(LangCStr("layer.RotEffectTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 						AddResetButton("stretchReset", _motionStretch, MS_None, _pLayerMan->_appConfig, &style);
 						std::vector<const char*> stretchNames;
 						for (auto& name : g_motionStretchNames)
 							stretchNames.push_back(LangCStr(name));
-						ImGui::Combo(LangCStr("layer.Stretch"), (int*)&_motionStretch, stretchNames.data(), MotionStretch_End);
+						ImGui::Combo(LangCStr("layer.Stretch", true), (int*)&_motionStretch, stretchNames.data(), MotionStretch_End);
 						ToolTip(LangCStr("layer.StretchTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 						if (_motionStretch != MS_None)
 						{
 							AddResetButton("stretchStrengthReset", _motionStretchStrength, sf::Vector2f(1.0f, 1.0f), _pLayerMan->_appConfig, &style);
-							Float2SliderDrag(LangCStr("layer.StretchStr"), &_motionStretchStrength.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+							Float2SliderDrag(LangCStr("layer.StretchStr", true), &_motionStretchStrength.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
 							ToolTip(LangCStr("layer.StretchStrTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 							AddResetButton("minStretchReset", _stretchScaleMin, sf::Vector2f(0.5f, 0.5f), _pLayerMan->_appConfig, &style);
-							Float2SliderDrag(LangCStr("layer.StretchMin"), &_stretchScaleMin.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+							Float2SliderDrag(LangCStr("layer.StretchMin", true), &_stretchScaleMin.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
 							ToolTip(LangCStr("layer.StretchMinTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 							AddResetButton("maxStretchReset", _stretchScaleMax, sf::Vector2f(2.0f, 2.0f), _pLayerMan->_appConfig, &style);
-							Float2SliderDrag(LangCStr("layer.StretchMax"), &_stretchScaleMax.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+							Float2SliderDrag(LangCStr("layer.StretchMax", true), &_stretchScaleMax.x, -2.0f, 2.0f, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
 							ToolTip(LangCStr("layer.StretchMaxTT"), &_pLayerMan->_appConfig->_hoverTimer);
 						}
 
@@ -6616,18 +6616,18 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 							if (ImGui::BeginTabItem(LangCStr("layer.Talking")))
 							{
 								std::vector<const char*> bobOptions = { "common.None", "motion.Loudness", "motion.Regular", "motion.Once" };
-								if (ImGui::BeginCombo(LangCStr("layer.MotionType"), LangCStr(bobOptions[_bounceType])))
+								if (ImGui::BeginCombo(LangCStr("layer.MotionType", true), LangCStr(bobOptions[_bounceType])))
 								{
-									if (ImGui::Selectable(LangCStr("common.None"), _bounceType == BounceNone))
+									if (ImGui::Selectable(LangCStr("common.None", true), _bounceType == BounceNone))
 										_bounceType = BounceNone;
 									ToolTip(LangCStr("motion.NoneTT"), &_pLayerMan->_appConfig->_hoverTimer);
-									if (ImGui::Selectable(LangCStr("motion.Loudness"), _bounceType == BounceLoudness))
+									if (ImGui::Selectable(LangCStr("motion.Loudness", true), _bounceType == BounceLoudness))
 										_bounceType = BounceLoudness;
 									ToolTip(LangCStr("motion.LoudnessTT"), &_pLayerMan->_appConfig->_hoverTimer);
-									if (ImGui::Selectable(LangCStr("motion.Regular"), _bounceType == BounceRegular))
+									if (ImGui::Selectable(LangCStr("motion.Regular", true), _bounceType == BounceRegular))
 										_bounceType = BounceRegular;
 									ToolTip(LangCStr("motion.RegularTT"), &_pLayerMan->_appConfig->_hoverTimer);
-									if (ImGui::Selectable(LangCStr("motion.Once"), _bounceType == BounceOnce))
+									if (ImGui::Selectable(LangCStr("motion.Once", true), _bounceType == BounceOnce))
 										_bounceType = BounceOnce;
 									ToolTip(LangCStr("motion.OnceTT"), &_pLayerMan->_appConfig->_hoverTimer);
 									ImGui::EndCombo();
@@ -6639,17 +6639,17 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 									ImGui::PushID("talkingMotion");
 									AddResetButton("bounceMoveReset", _bounceMove, sf::Vector2f( 0.0, 0.0 ), _pLayerMan->_appConfig, &style);
 									float data[2] = { _bounceMove.x, _bounceMove.y };
-									if (Float2SliderDrag(LangCStr("transform.Move"), data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Move", true), data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 										_bounceMove = { data[0], data[1] };
 									ToolTip(LangCStr("layer.MoveTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("bouncerotatereset", _bounceRotation, 0.0f, _pLayerMan->_appConfig, &style);
-									FloatSliderDrag(LangCStr("transform.Rot"), &_bounceRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
+									FloatSliderDrag(LangCStr("transform.Rot", true), &_bounceRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
 									ToolTip(LangCStr("layer.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("breathscale", _bounceScale, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 									float data2[2] = { _bounceScale.x, _bounceScale.y };
-									if (Float2SliderDrag(LangCStr("transform.Scale"), data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Scale", true), data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 									{
 										if (!_bounceScaleConstrain)
 										{
@@ -6676,7 +6676,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 									if (_bounceType == BounceRegular || _bounceType == BounceOnce)
 									{
 										AddResetButton("bobtime", _bounceFrequency, 0.333f, _pLayerMan->_appConfig, &style);
-										FloatSliderDrag(LangCStr("layer.CycleTime"), &_bounceFrequency, 0.0, 2.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+										FloatSliderDrag(LangCStr("layer.CycleTime", true), &_bounceFrequency, 0.0, 2.0, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
 										ToolTip(LangCStr("layer.CycleTimeTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 									}
 
@@ -6691,7 +6691,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 									};
 
 								ImGui::PushID("TalkSync");
-								LayerSelectCombo(LangCStr("layer.SyncToLayer"), syncName, bounceTimerID, syncComboFilter);
+								LayerSelectCombo(LangCStr("layer.SyncToLayer", true), syncName, bounceTimerID, syncComboFilter);
 								ToolTip(LangCStr("layer.TalkSyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
 								ImGui::PopID();
 
@@ -6708,17 +6708,17 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 								{
 									AddResetButton("breathmove", _breathMove, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 									float data[2] = { _breathMove.x, _breathMove.y };
-									if (Float2SliderDrag(LangCStr("transform.Move"), data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Move", true), data, -100, 100, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 										_breathMove = { data[0], data[1] };
 									ToolTip(LangCStr("layer.MoveTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("breathrotate", _breathRotation, 0.0f, _pLayerMan->_appConfig, &style);
-									FloatSliderDrag(LangCStr("transform.Rot"), &_breathRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
+									FloatSliderDrag(LangCStr("transform.Rot", true), &_breathRotation, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType);
 									ToolTip(LangCStr("layer.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									AddResetButton("breathscale", _breathScale, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 									float data2[2] = { _breathScale.x, _breathScale.y };
-									if (Float2SliderDrag(LangCStr("transform.Scale"), data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+									if (Float2SliderDrag(LangCStr("transform.Scale", true), data2, -1, 1, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 									{
 										if (!_breathScaleConstrain)
 										{
@@ -6748,7 +6748,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 									ToolTip(LangCStr("layer.IdleWhilstTalkingTT"), &_pLayerMan->_appConfig->_hoverTimer);
 
 									AddResetButton("breathfreq", _breathFrequency, 4.f, _pLayerMan->_appConfig, &style);
-									FloatSliderDrag(LangCStr("layer.CycleTime"), &_breathFrequency, 0.0, 10.f, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
+									FloatSliderDrag(LangCStr("layer.CycleTime", true), &_breathFrequency, 0.0, 10.f, "%.2f s", 0, _pLayerMan->_uiConfig->_numberEditType);
 									ToolTip(LangCStr("layer.CycleTimeTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 									ImGui::Checkbox(LangCStr("layer.IdleColor"), &_doBreathTint);
@@ -6768,7 +6768,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 									return (fLayer._id != _id && fLayer.motionTimerID != _id && fLayer._isFolder == false);
 									};
 
-								LayerSelectCombo(LangCStr("layer.SyncToLayer"), syncName, motionTimerID, syncComboFilter);
+								LayerSelectCombo(LangCStr("layer.SyncToLayer", true), syncName, motionTimerID, syncComboFilter);
 								ToolTip(LangCStr("layer.IdleSyncTT"), &_pLayerMan->_appConfig->_hoverTimer);
 								
 								ImGui::PopID(); //IdleMotion
@@ -6788,7 +6788,7 @@ bool LayerManager::LayerInfo::DrawGUI(ImGuiStyle& style, int layerID)
 
 								AddResetButton("rotspeedreset", _constantRot, 0.0, _pLayerMan->_appConfig, &style);
 								float cRot = _constantRot;
-								if (FloatSliderDrag(LangCStr("layer.ConstantRot"), &cRot, -360, 360, "%.1f deg/s", 0, _pLayerMan->_uiConfig->_numberEditType))
+								if (FloatSliderDrag(LangCStr("layer.ConstantRot", true), &cRot, -360, 360, "%.1f deg/s", 0, _pLayerMan->_uiConfig->_numberEditType))
 									_constantRot = cRot;
 								ToolTip(LangCStr("layer.ConstantRotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 								ImGui::EndTabItem();
@@ -7112,7 +7112,7 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 		AddResetButton("pos", _pos, sf::Vector2f(0.0, 0.0), _pLayerMan->_appConfig, &style);
 		float pos[2] = { _pos.x, _pos.y };
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
-		if (Float2SliderDrag(LangCStr("transform.Pos"), pos, -1000.0, 1000.f, "%.0f px", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (Float2SliderDrag(LangCStr("transform.Pos", true), pos, -1000.0, 1000.f, "%.0f px", 0, _pLayerMan->_uiConfig->_numberEditType))
 		{
 			_pos.x = pos[0];
 			_pos.y = pos[1];
@@ -7123,14 +7123,14 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 		AddResetButton("rot", _rot, 0.0, _pLayerMan->_appConfig, &style);
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
 		float rot = _rot;
-		if (FloatSliderDrag(LangCStr("transform.Rot"), &rot, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (FloatSliderDrag(LangCStr("transform.Rot", true), &rot, -180.f, 180.f, "%.1f deg", 0, _pLayerMan->_uiConfig->_numberEditType))
 			_rot = rot;
 		ToolTip(LangCStr("transform.RotTT"), &_pLayerMan->_appConfig->_hoverTimer, true);
 
 		AddResetButton("scale", _scale, sf::Vector2f(1.0, 1.0), _pLayerMan->_appConfig, &style);
 		float scale[2] = { _scale.x, _scale.y };
 		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 30);
-		if (Float2SliderDrag(LangCStr("transform.Scale"), scale, 0.0, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
+		if (Float2SliderDrag(LangCStr("transform.Scale", true), scale, 0.0, 5.f, "%.2f", 0, _pLayerMan->_uiConfig->_numberEditType))
 		{
 			if (!_keepAspect)
 			{
@@ -7177,7 +7177,7 @@ void LayerManager::LayerInfo::DrawTransformsGUI(float indentSize, ImGuiStyle& st
 			}
 
 			ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - style.ItemSpacing.x * 45);
-			if (Float2SliderDrag(LangCStr("transform.PivotPoint"), pivot.data(), pivmin, pivmax, pivfmt.c_str(), 0, _pLayerMan->_uiConfig->_numberEditType))
+			if (Float2SliderDrag(LangCStr("transform.PivotPoint", true), pivot.data(), pivmin, pivmax, pivfmt.c_str(), 0, _pLayerMan->_uiConfig->_numberEditType))
 			{
 				sf::Vector2<double> prevPivot = _pivot;
 
@@ -7246,16 +7246,16 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 
 		if (!isGlobalDialog)
 		{
-			if (ImGui::BeginCombo(LangCStr("track.TrackingType"), LangCStr(g_trackingNames[trackingType])))
+			if (ImGui::BeginCombo(LangCStr("track.TrackingType", true), LangCStr(g_trackingNames[trackingType])))
 			{
 
-				if (ImGui::Selectable(LangCStr("track.Mouse"), trackingType == LayerInfo::TRACKING_MOUSE))
+				if (ImGui::Selectable(LangCStr("track.Mouse", true), trackingType == LayerInfo::TRACKING_MOUSE))
 					trackingType = LayerInfo::TRACKING_MOUSE;
 				ToolTip(LangCStr("track.MouseTT"), &_appConfig->_hoverTimer);
-				if (ImGui::Selectable(LangCStr("track.CtrlAxis"), trackingType == LayerInfo::TRACKING_CONTROLLER))
+				if (ImGui::Selectable(LangCStr("track.CtrlAxis", true), trackingType == LayerInfo::TRACKING_CONTROLLER))
 					trackingType = LayerInfo::TRACKING_CONTROLLER;
 				ToolTip(LangCStr("track.CtrlAxisTT"), &_appConfig->_hoverTimer);
-				if (ImGui::Selectable(LangCStr("track.Combined"), trackingType == LayerInfo::TRACKING_BOTH))
+				if (ImGui::Selectable(LangCStr("track.Combined", true), trackingType == LayerInfo::TRACKING_BOTH))
 					trackingType = LayerInfo::TRACKING_BOTH;
 				ToolTip(LangCStr("track.CombinedTT"), &_appConfig->_hoverTimer);
 				ImGui::EndCombo();
@@ -7264,12 +7264,12 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 			if (layer && trackingType == LayerInfo::TRACKING_BOTH)
 			{
 				AddResetButton("mouseEffect", layer->_mouseEffect, 1.f, _appConfig, &style);
-				FloatSliderDrag(LangCStr("track.MouseEffect"), &layer->_mouseEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
-				ToolTip(LangCStr("track.MouseEffectTT"), &_appConfig->_hoverTimer);
+				FloatSliderDrag(LangCStr("track.MouseEffect", true), &layer->_mouseEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.MouseEffectTT"), &_appConfig->_hoverTimer, true);
 
 				AddResetButton("ctrlEffect", layer->_joypadEffect, 1.f, _appConfig, &style);
-				FloatSliderDrag(LangCStr("track.CtrlEffect"), &layer->_joypadEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
-				ToolTip(LangCStr("track.CtrlEffectTT"), &_appConfig->_hoverTimer);
+				FloatSliderDrag(LangCStr("track.CtrlEffect", true), &layer->_joypadEffect, 0.f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType);
+				ToolTip(LangCStr("track.CtrlEffectTT"), &_appConfig->_hoverTimer, true);
 			}
 
 			if (ImGui::Checkbox(LangCStr("track.GlobalTracking"), &useGlobalTracking))
@@ -7328,7 +7328,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 			{
 				ImGui::SeparatorText(LangCStr("track.Controller"));
 
-				if (ImGui::BeginCombo(LangCStr("track.CtrlSelect"), LangCStr(g_trackingSelectNames[_trackingSettings->_trackingSelect])))
+				if (ImGui::BeginCombo(LangCStr("track.CtrlSelect", true), LangCStr(g_trackingSelectNames[_trackingSettings->_trackingSelect])))
 				{
 					for (int csel = 0; csel < LayerInfo::TRACKINGSELECT_END; csel++)
 					{
@@ -7350,7 +7350,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 					if (_trackingSettings->_trackingJoystick.second.alikeIdx > 0)
 						comboname << " " << _trackingSettings->_trackingJoystick.second.alikeIdx;
 
-					if (ImGui::BeginCombo(LangCStr("track.CtrlName"), comboname.str().c_str()))
+					if (ImGui::BeginCombo(LangCStr("track.CtrlName", true), comboname.str().c_str()))
 					{
 						for (int ctrlr = 0; ctrlr < 8; ctrlr++)
 						{
@@ -7374,7 +7374,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 					ToolTip(LangCStr("track.CtrlNameTT"), &_appConfig->_hoverTimer);
 				}
 
-				if (ImGui::BeginCombo(LangCStr("track.CtrlAxis"), LangCStr(g_trackingAxisNames[_trackingSettings->_trackingAxis])))
+				if (ImGui::BeginCombo(LangCStr("track.CtrlAxis", true), LangCStr(g_trackingAxisNames[_trackingSettings->_trackingAxis])))
 				{
 					for (int ax = 0; ax < LayerInfo::AXIS_END; ax++)
 					{
@@ -7389,21 +7389,21 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 
 				const float deadzoneReset = isGlobalDialog ? 0.f : _globalTracking->_axisDeadzone;
 				AddResetButton("axisDeadzone", _trackingSettings->_axisDeadzone, deadzoneReset, _appConfig, &style);
-				if (FloatSliderDrag(LangCStr("track.Deadzone"), &_trackingSettings->_axisDeadzone, 0.f, 0.99f, "%.2f", 0, _uiConfig->_numberEditType))
+				if (FloatSliderDrag(LangCStr("track.Deadzone", true), &_trackingSettings->_axisDeadzone, 0.f, 0.99f, "%.2f", 0, _uiConfig->_numberEditType))
 					_trackingSettings->_axisDeadzone = Clamp(_trackingSettings->_axisDeadzone, 0.0f, 0.99f);
-				ToolTip(LangCStr("track.DeadzoneTT"), &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.DeadzoneTT"), &_appConfig->_hoverTimer, true);
 
-				if (Float2SliderDrag(LangCStr("track.AxisRangeH"), &_trackingSettings->_axisRangeH.x, -1.0f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType))
+				if (Float2SliderDrag(LangCStr("track.AxisRangeH", true), &_trackingSettings->_axisRangeH.x, -1.0f, 1.0f, "%.3f", 0, _uiConfig->_numberEditType))
 				{
 					_trackingSettings->_axisRangeH = Clamp(_trackingSettings->_axisRangeH, -1.f, 1.f);
 				}
-				ToolTip(LangCStr("track.AxisRangeHTT"), &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.AxisRangeHTT"), &_appConfig->_hoverTimer, true);
 
-				if (Float2SliderDrag(LangCStr("track.AxisRangeV"), &_trackingSettings->_axisRangeV.x, -1.0f, 1.0f, "%.2f", 0, _uiConfig->_numberEditType))
+				if (Float2SliderDrag(LangCStr("track.AxisRangeV", true), &_trackingSettings->_axisRangeV.x, -1.0f, 1.0f, "%.3f", 0, _uiConfig->_numberEditType))
 				{
 					_trackingSettings->_axisRangeV = Clamp(_trackingSettings->_axisRangeV, -1.f, 1.f);
 				}
-				ToolTip(LangCStr("track.AxisRangeVTT"), &_appConfig->_hoverTimer);
+				ToolTip(LangCStr("track.AxisRangeVTT"), &_appConfig->_hoverTimer, true);
 			}
 		}
 
@@ -7421,22 +7421,22 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 		{
 			const float smoothReset = isGlobalDialog ? 0.2f : _globalTrackingMotion->_trackingSmooth;
 			AddResetButton("trackingSmooth", _trackingMotion->_trackingSmooth, smoothReset, _appConfig, &style);
-			FloatSliderDrag(LangCStr("track.Smooth"), &_trackingMotion->_trackingSmooth, 0.f, 1.f, "%.2f", ImGuiInputTextFlags_CharsNoBlank, _uiConfig->_numberEditType);
+			FloatSliderDrag(LangCStr("track.Smooth", true), &_trackingMotion->_trackingSmooth, 0.f, 1.f, "%.2f", ImGuiInputTextFlags_CharsNoBlank, _uiConfig->_numberEditType);
 			ToolTip(LangCStr("track.SmoothTT"), &_appConfig->_hoverTimer);
 
 			const sf::Vector2f moveReset = isGlobalDialog ? sf::Vector2f(50.f, 50.f) : _globalTrackingMotion->_trackingMoveLimits;
 			AddResetButton("moveLimits", _trackingMotion->_trackingMoveLimits, moveReset, _appConfig, &style);
-			Float2SliderDrag(LangCStr("track.MoveLimits"), &_trackingMotion->_trackingMoveLimits.x, -halfFullscreen.x, halfFullscreen.x, "%.1f px", 0, _uiConfig->_numberEditType);
+			Float2SliderDrag(LangCStr("track.MoveLimits", true), &_trackingMotion->_trackingMoveLimits.x, -halfFullscreen.x, halfFullscreen.x, "%.1f px", 0, _uiConfig->_numberEditType);
 			ToolTip(LangCStr("track.MoveLimitsTT"), &_appConfig->_hoverTimer, true);
 
 			const sf::Vector2f rotReset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : _globalTrackingMotion->_trackingRotation;
 			AddResetButton("rotLimits", _trackingMotion->_trackingRotation, rotReset, _appConfig, &style);
-			Float2SliderDrag(LangCStr("track.RotLimits"), &_trackingMotion->_trackingRotation.x, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
+			Float2SliderDrag(LangCStr("track.RotLimits", true), &_trackingMotion->_trackingRotation.x, -180.f, 180.f, "%.1f deg", 0, _uiConfig->_numberEditType);
 			ToolTip(LangCStr("track.RotLimitsTT"), &_appConfig->_hoverTimer, true);
 
 			ImGui::Separator();
 
-			if (ImGui::BeginCombo(LangCStr("track.ScaleType"), LangCStr(g_trackingScaleNames[_trackingMotion->_trackingScaleMode])))
+			if (ImGui::BeginCombo(LangCStr("track.ScaleType", true), LangCStr(g_trackingScaleNames[_trackingMotion->_trackingScaleMode])))
 			{
 				for (int sm = 0; sm < LayerInfo::TRACKINGSCALE_END; sm++)
 				{
@@ -7461,7 +7461,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				const sf::Vector2f reset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : sf::Vector2f(_globalTrackingMotion->_trackingScaleHorizontal.x, _globalTrackingMotion->_trackingScaleVertical.x );
 
 				bool scalereset = AddResetButton("scaleLimits", uniformScale, reset, _appConfig, &style);
-				if (Float2SliderDrag(LangCStr("transform.Scale"), &uniformScale.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType) || scalereset)
+				if (Float2SliderDrag(LangCStr("transform.Scale", true), &uniformScale.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType) || scalereset)
 				{
 					_trackingMotion->_trackingScaleHorizontal = { uniformScale.x, uniformScale.x };
 					_trackingMotion->_trackingScaleVertical = { uniformScale.y, uniformScale.y };
@@ -7473,13 +7473,13 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				const sf::Vector2f limitsHReset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : _globalTrackingMotion->_trackingScaleHorizontal;
 
 				AddResetButton("scaleLimitsHoriz", _trackingMotion->_trackingScaleHorizontal, limitsHReset, _appConfig, &style);
-				Float2SliderDrag(LangCStr("track.ScaleH"), &_trackingMotion->_trackingScaleHorizontal.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
+				Float2SliderDrag(LangCStr("track.ScaleH", true), &_trackingMotion->_trackingScaleHorizontal.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
 				ToolTip(LangCStr("track.ScaleHTT"), &_appConfig->_hoverTimer, true);
 
 				const sf::Vector2f limitsVReset = isGlobalDialog ? sf::Vector2f(0.f, 0.f) : _globalTrackingMotion->_trackingScaleVertical;
 
 				AddResetButton("scaleLimitsVert", _trackingMotion->_trackingScaleVertical, limitsVReset, _appConfig, &style);
-				Float2SliderDrag(LangCStr("track.ScaleV"), &_trackingMotion->_trackingScaleVertical.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
+				Float2SliderDrag(LangCStr("track.ScaleV", true), &_trackingMotion->_trackingScaleVertical.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
 				ToolTip(LangCStr("track.ScaleVTT"), &_appConfig->_hoverTimer, true);
 
 			}
@@ -7499,7 +7499,7 @@ void LayerManager::DrawTrackingGUI(LayerInfo::TrackingSettings* _trackingSetting
 				const sf::Vector2f scaleReset = isGlobalDialog ? sf::Vector2f(-2.f, 2.f) : _globalTrackingMotion->_trackingScaleClamp;
 
 				AddResetButton("scaleClamp", _trackingMotion->_trackingScaleClamp, scaleReset, _appConfig, &style);
-				Float2SliderDrag(LangCStr("track.ScaleClamp"), &_trackingMotion->_trackingScaleClamp.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
+				Float2SliderDrag(LangCStr("track.ScaleClamp", true), &_trackingMotion->_trackingScaleClamp.x, -2.f, 2.f, "%.3f", 0, _uiConfig->_numberEditType);
 				ToolTip(LangCStr("track.ScaleClampTT"), &_appConfig->_hoverTimer, true);
 			}
 
@@ -8145,7 +8145,7 @@ void LayerManager::LayerInfo::OffsetPopup(SpriteSheet& sprite, bool& open, bool&
 
 		ImGui::PushItemWidth(120 * uiScale);
 		AddResetButton("offsetreset", sprite._offsetFromIdle, sf::Vector2f( 0, 0 ), _pLayerMan->_appConfig);
-		Float2SliderDrag(LangCStr("offset.IdleOffset"), &sprite._offsetFromIdle.x, -1000, 1000, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
+		Float2SliderDrag(LangCStr("offset.IdleOffset", true), &sprite._offsetFromIdle.x, -1000, 1000, "%.1f", 0, _pLayerMan->_uiConfig->_numberEditType);
 		ToolTip(LangCStr("offset.IdleOffsetTT"), &_pLayerMan->_appConfig->_hoverTimer);
 		ImGui::PopItemWidth();
 		ImGui::PopStyleVar();

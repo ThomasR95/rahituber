@@ -281,7 +281,7 @@ ImGuiWindowFlags_NoResize |
 ImGuiWindowFlags_NoCollapse |
 ImGuiWindowFlags_NoScrollbar;
 
-file_browser_modal::file_browser_modal(const char* title, bool* mergingPtr, bool* portableFlag, bool* optimiseFlag, bool allowDirChange) :
+file_browser_modal::file_browser_modal(const std::string& title, bool* mergingPtr, bool* portableFlag, bool* optimiseFlag, bool allowDirChange) :
   m_title(title),
   m_oldVisibility(false),
   m_selection(0),
@@ -371,12 +371,12 @@ const bool file_browser_modal::render(const bool isVisible, std::string& outPath
       ImGui::SetNextWindowPos({ wPos.x, wPos.y });
 
       //Make the modal visible.
-      ImGui::OpenPopup(m_title);
+      ImGui::OpenPopup(m_title.c_str());
     }
   }
 
   bool isOpen = true;
-  if (ImGui::BeginPopupModal(m_title, &isOpen, modal_flags)) {
+  if (ImGui::BeginPopupModal(m_title.c_str(), &isOpen, modal_flags)) {
 
     ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, { ceil(4 * uiScale), ceil(2 * uiScale) });
 

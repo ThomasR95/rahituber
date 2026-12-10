@@ -976,7 +976,7 @@ public:
 #ifdef _WIN32
 					ImGui::TableNextColumn();
 					ImGui::SetNextItemWidth(ImGui::CalcTextSize(g_gamepadAPINames[appConfig->_gamepadAPI]).x + UIUnit * 2);
-					if (ImGui::BeginCombo(LangCStr("intg.GamePadAPI"), g_gamepadAPINames[appConfig->_gamepadAPI]))
+					if (ImGui::BeginCombo(LangCStr("intg.GamePadAPI", true), g_gamepadAPINames[appConfig->_gamepadAPI]))
 					{
 						for (int api = 0; api < GAMEPAD_API_END; api++)
 						{	
@@ -994,7 +994,7 @@ public:
 
 					ImGui::TableNextColumn();
 					ImGui::SetNextItemWidth(ImGui::CalcTextSize(g_gamepadAPINames[appConfig->_mouseAPI]).x + UIUnit * 2);
-					if (ImGui::BeginCombo(LangCStr("intg.MouseAPI"), g_gamepadAPINames[appConfig->_mouseAPI]))
+					if (ImGui::BeginCombo(LangCStr("intg.MouseAPI", true), g_gamepadAPINames[appConfig->_mouseAPI]))
 					{
 						for (int api = 0; api < GAMEPAD_API_END; api++)
 						{
@@ -1029,16 +1029,16 @@ public:
 						{
 							bool anyChanged = false;
 
-							anyChanged |= FloatSliderDrag(LangCStr("intg.MReturnSpd"), &appConfig->_mouseReturnSpeed, 10, 10000, "%.0f px/s");
+							anyChanged |= FloatSliderDrag(LangCStr("intg.MReturnSpd"), &appConfig->_mouseReturnSpeed, 10, 10000, "%.0f px/s", true);
 							ToolTip(LangCStr("intg.MReturnSpdTT"), &appConfig->_hoverTimer);
 
-							anyChanged |= FloatSliderDrag(LangCStr("intg.MDelay"), &appConfig->_mouseTimeout, 0, 10, "%.1f s");
+							anyChanged |= FloatSliderDrag(LangCStr("intg.MDelay"), &appConfig->_mouseTimeout, 0, 10, "%.1f s", true);
 							ToolTip(LangCStr("intg.MDelayTT"), &appConfig->_hoverTimer);
 
-							anyChanged |= FloatSliderDrag(LangCStr("intg.MEase"), &appConfig->_mouseEase, 0, 10, "%.1f s");
+							anyChanged |= FloatSliderDrag(LangCStr("intg.MEase"), &appConfig->_mouseEase, 0, 10, "%.1f s", true);
 							ToolTip(LangCStr("intg.MEaseTT"), &appConfig->_hoverTimer);
 
-							anyChanged |= FloatSliderDrag(LangCStr("intg.MDeadzone"), &appConfig->_mouseDeadzone, 0, 50, "%.0f dots");
+							anyChanged |= FloatSliderDrag(LangCStr("intg.MDeadzone"), &appConfig->_mouseDeadzone, 0, 50, "%.0f dots", true);
 							ToolTip(LangCStr("intg.MDeadzoneTT"), &appConfig->_hoverTimer);
 
 							anyChanged |= ImGui::Checkbox(LangCStr("intg.MConstrain"), &appConfig->_mouseConstrain);
@@ -1105,7 +1105,7 @@ public:
 				ToolTip(tooltipMsg.c_str(), &appConfig->_hoverTimer);
 				uiConfig->_advMenuPending_appearanceTab = false;
 
-				if (ImGui::BeginCombo(LangCStr("appr.Theme"), uiConfig->_theme.c_str()))
+				if (ImGui::BeginCombo(LangCStr("appr.Theme", true), uiConfig->_theme.c_str()))
 				{
 					for (auto& theme : uiConfig->_themes)
 						if (ImGui::Selectable(theme.first.c_str(), theme.first == uiConfig->_theme))
@@ -1116,7 +1116,7 @@ public:
 				ToolTip(LangCStr("appr.ThemeTT"), &appConfig->_hoverTimer);
 
 				//ImGui::SetNextItemWidth(-1);
-				if (ImGui::BeginCombo(LangCStr("appr.LayerSetUI"), (uiConfig->_layerUITypeNames[uiConfig->_layersUIType]).c_str()))
+				if (ImGui::BeginCombo(LangCStr("appr.LayerSetUI", true), (uiConfig->_layerUITypeNames[uiConfig->_layersUIType]).c_str()))
 				{
 					for (auto& ltype : uiConfig->_layerUITypeNames)
 						if (ImGui::Selectable(ltype.second.c_str(), uiConfig->_layersUIType == ltype.first))
@@ -1232,7 +1232,7 @@ public:
 					ImGui::EndTable();
 				}
 				ImGui::SetNextItemWidth(UIUnit * 11);
-				FloatSliderDrag(LangCStr("appr.Cutoff"), &appConfig->_alphaClip, 0.001, 1.0, "%.3f", ImGuiSliderFlags_ClampOnInput, uiConfig->_numberEditType);
+				FloatSliderDrag(LangCStr("appr.Cutoff", true), &appConfig->_alphaClip, 0.001, 1.0, "%.3f", ImGuiSliderFlags_ClampOnInput, uiConfig->_numberEditType);
 				ToolTip(LangCStr("appr.CutoffTT"), &appConfig->_hoverTimer);
 
 				ImGui::EndTabItem();
@@ -1375,7 +1375,7 @@ public:
 
 					ImGui::EndTable();
 
-					if (ImGui::BeginCombo(LangCStr("bhv.NumberType"), uiConfig->_numbertypes[uiConfig->_numberEditType].c_str()))
+					if (ImGui::BeginCombo(LangCStr("bhv.NumberType", true), uiConfig->_numbertypes[uiConfig->_numberEditType].c_str()))
 					{
 						for (auto& numType : uiConfig->_numbertypes)
 						{
@@ -1606,7 +1606,7 @@ public:
 			float percentVal = 1.0 / 60.0;
 			float smooth = (61.0 - audioConfig->_smoothFactor) * percentVal;
 			smooth = powf(smooth, 2.f);
-			if (FloatSliderDrag(LangCStr("audio.SoftFall"), &smooth, 0.0, 1.0, "%.2f", 0, uiConfig->_numberEditType))
+			if (FloatSliderDrag(LangCStr("audio.SoftFall", true), &smooth, 0.0, 1.0, "%.2f", 0, uiConfig->_numberEditType))
 			{
 				smooth = Clamp(smooth, 0.0f, 1.0f);
 				smooth = powf(smooth, 0.5);
@@ -1781,7 +1781,7 @@ public:
 			ImGui::Separator();
 			std::string prevName = "";
 			if (uiConfig->_presetNames.size()) prevName = uiConfig->_presetNames[uiConfig->_presetIdx];
-			if (ImGui::BeginCombo(LangCStr("menuP.Preset"), prevName.c_str()))
+			if (ImGui::BeginCombo(LangCStr("menuP.Preset", true), prevName.c_str()))
 			{
 				for (unsigned int p = 0; p < uiConfig->_presetNames.size(); p++)
 				{
@@ -2101,7 +2101,7 @@ public:
 		
 		ImGui::TableNextColumn();
 
-		static imgui_ext::file_browser_modal langBrowser(LangCStr("wnd.Language"), nullptr, nullptr, nullptr, false);
+		static imgui_ext::file_browser_modal langBrowser(LangStr("wnd.Language"), nullptr, nullptr, nullptr, false);
 		langBrowser._acceptedExt = { ".xml" };
 		langBrowser.SetStartingDir(appConfig->_appLocation + "/lang/");
 		float btnSize = UIUnit - style.FramePadding.x*2;

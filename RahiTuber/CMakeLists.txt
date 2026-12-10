@@ -55,6 +55,7 @@ target_sources(RahiTuber PRIVATE
     GamePad.cpp
     ffwdClock.h
     language.h
+    language.cpp
 )
 
 if(WIN32)
